@@ -4,8 +4,8 @@ Thanks for your interest in improving ToastKit. Bug reports, documentation fixes
 
 ## Start a conversation
 
-- Use [GitHub Discussions](https://github.com/DavidRicardoWilde/swiftui-toastkit/discussions) for questions, design ideas, and general feedback.
-- Use [GitHub Issues](https://github.com/DavidRicardoWilde/swiftui-toastkit/issues/new/choose) for reproducible bugs and specific feature requests.
+- Use [GitHub Discussions](https://github.com/DavidRicardoWilde/toastkit/discussions) for questions, design ideas, and general feedback.
+- Use [GitHub Issues](https://github.com/DavidRicardoWilde/toastkit/issues/new/choose) for reproducible bugs and specific feature requests.
 - For a bug, include a minimal Swift example, reproduction steps, actual and expected behavior, screenshots when useful, and your iOS/iPadOS, device or simulator, Xcode, Swift, and ToastKit versions. The example may intentionally be incorrect or fail to compile if that helps explain the problem.
 
 ## Before opening a pull request

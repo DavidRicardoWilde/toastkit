@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="toast_a11y_dismiss">關閉通知</string>
+    <string name="toast_a11y_hint">向左或向右滑動，或按住，以選擇動作</string>
+    <string name="toast_a11y_hint_activate">輕點查看；向左或向右滑動，或按住，以選擇動作</string>
+    <string name="toast_a11y_progress_cancelled">已取消：%1$s</string>
+    <string name="toast_a11y_progress_failed">失敗：%1$s</string>
+    <string name="toast_a11y_progress_milestone">%1$s，百分之 %2$d</string>
+    <string name="toast_a11y_progress_started">已開始：%1$s</string>
+    <string name="toast_a11y_progress_succeeded">已完成：%1$s</string>
+    <string name="toast_action_cancel">取消</string>
+    <string name="toast_a11y_hint_vertical">向上或向下滑動，或按住，以選擇動作</string>
+    <string name="toast_a11y_hint_vertical_activate">輕點查看；向上或向下滑動，或按住，以選擇動作</string>
+    <string name="toast_a11y_hint_any">向任意方向滑動，或按住，以選擇動作</string>
+    <string name="toast_a11y_hint_any_activate">輕點查看；向任意方向滑動，或按住，以選擇動作</string>
+    <string name="toast_action_delete">刪除</string>
+    <string name="toast_action_delete_done">已刪除</string>
+    <string name="toast_action_hide">隱藏</string>
+    <string name="toast_action_later">稍後</string>
+    <string name="toast_action_later_subtitle">下次開啟時</string>
+    <string name="toast_action_later_done">稍後再見</string>
+    <string name="toast_action_open">打開</string>
+    <string name="toast_progress_bytes">%1$s / %2$s</string>
+    <string name="toast_progress_cancelled">已取消</string>
+    <string name="toast_progress_cancelling">正在取消…</string>
+    <string name="toast_progress_confirmCancel">再點一下以取消</string>
+    <string name="toast_progress_done">已完成</string>
+    <string name="toast_progress_failed">未能完成</string>
+    <string name="toast_progress_inProgress">進行中</string>
+    <string name="toast_progress_items">%1$s / %2$s</string>
+    <string name="toast_progress_retry">重試</string>
+    <plurals name="toast_a11y_dismissed">
+        <item quantity="other">已關閉 %1$d 則通知</item>
+    </plurals>
+</resources>

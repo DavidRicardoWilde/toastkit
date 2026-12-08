@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="toast_a11y_dismiss">通知を閉じる</string>
+    <string name="toast_a11y_hint">左右にスワイプするか長押しして、操作を選択</string>
+    <string name="toast_a11y_hint_activate">タップで開く。左右にスワイプするか長押しして、操作を選択</string>
+    <string name="toast_a11y_progress_cancelled">%1$sをキャンセルしました</string>
+    <string name="toast_a11y_progress_failed">%1$sに失敗しました</string>
+    <string name="toast_a11y_progress_milestone">%1$s、%2$d パーセント</string>
+    <string name="toast_a11y_progress_started">%1$sを開始しました</string>
+    <string name="toast_a11y_progress_succeeded">%1$sが完了しました</string>
+    <string name="toast_action_cancel">キャンセル</string>
+    <string name="toast_a11y_hint_vertical">上下にスワイプするか長押しして、操作を選択</string>
+    <string name="toast_a11y_hint_vertical_activate">タップで開く。上下にスワイプするか長押しして、操作を選択</string>
+    <string name="toast_a11y_hint_any">上下左右にスワイプするか長押しして、操作を選択</string>
+    <string name="toast_a11y_hint_any_activate">タップで開く。上下左右にスワイプするか長押しして、操作を選択</string>
+    <string name="toast_action_delete">削除</string>
+    <string name="toast_action_delete_done">削除しました</string>
+    <string name="toast_action_hide">隠す</string>
+    <string name="toast_action_later">あとで</string>
+    <string name="toast_action_later_subtitle">次回開いたとき</string>
+    <string name="toast_action_later_done">またあとで</string>
+    <string name="toast_action_open">開く</string>
+    <string name="toast_progress_bytes">%1$s / %2$s</string>
+    <string name="toast_progress_cancelled">キャンセルしました</string>
+    <string name="toast_progress_cancelling">キャンセル中…</string>
+    <string name="toast_progress_confirmCancel">もう一度タップでキャンセル</string>
+    <string name="toast_progress_done">完了</string>
+    <string name="toast_progress_failed">完了できませんでした</string>
+    <string name="toast_progress_inProgress">処理中</string>
+    <string name="toast_progress_items">%1$s / %2$s</string>
+    <string name="toast_progress_retry">再試行</string>
+    <plurals name="toast_a11y_dismissed">
+        <item quantity="other">%1$d 件の通知を閉じました</item>
+    </plurals>
+</resources>

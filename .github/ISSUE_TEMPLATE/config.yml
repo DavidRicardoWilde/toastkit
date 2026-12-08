@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions, ideas, and general discussion
-    url: https://github.com/DavidRicardoWilde/swiftui-toastkit/discussions
+    url: https://github.com/DavidRicardoWilde/toastkit/discussions
     about: Use GitHub Discussions for questions and open-ended feedback. If Discussions is unavailable, open an issue with the closest matching template.
