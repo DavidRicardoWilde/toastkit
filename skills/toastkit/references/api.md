@@ -1,6 +1,6 @@
 # ToastKit API reference
 
-Swift first; the Kotlin spelling follows the table at the end. Swift 0.2.1-beta.1 and
+Swift first; the Kotlin spelling follows the table at the end. Swift 0.2.0 and
 Android 0.3.0-beta.1 have the same features, except where the Android notes say otherwise.
 
 ## Presenting

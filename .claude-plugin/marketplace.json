@@ -10,7 +10,7 @@
       "name": "toastkit",
       "source": "./",
       "description": "Teaches Claude Code to add toasts and progress toasts with ToastKit, on iOS and Android.",
-      "version": "0.2.1-beta.1",
+      "version": "0.2.0",
       "license": "MIT",
       "homepage": "https://toastkit.studio.gluttongk.com",
       "repository": "https://github.com/DavidRicardoWilde/toastkit",
