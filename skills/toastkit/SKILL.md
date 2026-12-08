@@ -3,7 +3,7 @@ name: toastkit
 description: Adds stacked, swipeable toast notifications and progress toasts to SwiftUI (iOS 17+) and Jetpack Compose (Android 8.0+) apps with ToastKit. Use when the user wants toasts, snackbars, in-app banners, "Saved"/"Undo" messages, swipe-to-dismiss notifications, or upload/sync progress that turns into a result, or mentions ToastKit, ToastCenter or .toasts(_:).
 license: MIT
 metadata:
-  library-version: "0.2.1-beta.1 (Swift), 0.3.0-beta.1 (Android)"
+  library-version: "0.2.0 (Swift), 0.3.0-beta.1 (Android)"
   repository: https://github.com/DavidRicardoWilde/toastkit
 ---
 
@@ -20,9 +20,8 @@ a `ToastStyle` draws each card (frosted glass by default).
    build with Compose means Android. Do both if the app has both.
 2. **Install** (skip if `ToastKit` / `io.github.davidricardowilde.toastkit` is already imported):
    - Swift Package Manager: `https://github.com/DavidRicardoWilde/toastkit.git`,
-     `exact: "0.2.1-beta.1"`, product `ToastKit`, package `toastkit`. Use the exact
-     pre-release: progress toasts, groups, removals and sizes are not in 0.1.x, and SwiftPM
-     never picks a pre-release from a range. For an Xcode project with no `Package.swift`,
+     `.upToNextMinor(from: "0.2.0")`, product `ToastKit`, package `toastkit`. An app on
+     0.1.x has no progress toasts, groups, removals or sizes: raise it to 0.2.0. For an Xcode project with no `Package.swift`,
      tell the user to add it under **File › Add Package Dependencies…** unless you can edit
      the project safely.
    - Gradle: not on Maven Central yet. Clone the repository next to the app, add

@@ -76,7 +76,7 @@ Add the package with Swift Package Manager and depend on the `ToastKit` product:
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/toastkit.git", .upToNextMinor(from: "0.1.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/toastkit.git", .upToNextMinor(from: "0.2.0"))
 ],
 targets: [
     .target(
@@ -99,9 +99,7 @@ Releases follow [semantic versioning](https://semver.org). Before 1.0, a minor r
 change the API, so `.upToNextMinor(from:)` is the safe requirement; patch releases only fix.
 
 Pre-releases, such as `0.2.1-beta.1`, are tagged ahead of a minor release. Swift Package
-Manager never picks one for a range that starts at a plain version, so ask for it exactly.
-Everything this README describes beyond the basics, such as progress toasts, groups,
-removals and sizes, is in `0.2.1-beta.1` and not in `0.1.x`:
+Manager never picks one for a range that starts at a plain version, so ask for it exactly:
 
 ```swift
 .package(url: "https://github.com/DavidRicardoWilde/toastkit.git", exact: "0.2.1-beta.1")

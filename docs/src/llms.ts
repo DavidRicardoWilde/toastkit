@@ -34,7 +34,7 @@ export function llmsIndex(site: URL | undefined): string {
 
 > Stacked, swipeable toast notifications and progress toasts for SwiftUI (iOS 17+) and Jetpack Compose (Android 8.0+). Keep one \`ToastCenter\`, attach the stack with \`.toasts(center)\` or \`Toasts(center) { … }\`, and call \`present(...)\`. Swiping deletes or postpones a toast; progress toasts show a bar, offer Cancel, and turn into their result in place.
 
-Install with Swift Package Manager (\`https://github.com/DavidRicardoWilde/toastkit.git\`, \`exact: "0.2.1-beta.1"\`, product \`ToastKit\`). On Android, build it from the repository (\`includeBuild("../toastkit/android")\`, \`io.github.davidricardowilde:toastkit:0.3.0-beta.1\`). Coding agents should read the full guide first; it starts with the rules that avoid the common integration mistakes.
+Install with Swift Package Manager (\`https://github.com/DavidRicardoWilde/toastkit.git\`, \`.upToNextMinor(from: "0.2.0")\`, product \`ToastKit\`). On Android, build it from the repository (\`includeBuild("../toastkit/android")\`, \`io.github.davidricardowilde:toastkit:0.3.0-beta.1\`). Coding agents should read the full guide first; it starts with the rules that avoid the common integration mistakes.
 
 ## Guides for agents
 
