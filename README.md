@@ -1,6 +1,6 @@
 # ToastKit
 
-Stacked, swipeable toast notifications for SwiftUI.
+Stacked, swipeable toast notifications for SwiftUI and Jetpack Compose.
 
 ToastKit separates what a toast *does* from how it *looks*. The views handle stacking,
 timing, gestures and accessibility, and draw nothing of their own. Every card is drawn by
@@ -27,7 +27,10 @@ a `ToastStyle`: the frosted-glass default, the bare `.plain` style, or your own.
 - **Accessible.** VoiceOver offers every action by name. Reduce Motion, Reduce
   Transparency and Increase Contrast are honoured, and Dynamic Type scales the card.
 
-iOS 17+. Other platforms are not currently supported while testing is limited to iOS. Swift 5.10+. No dependencies beyond SwiftUI.
+- **iOS 17+** with SwiftUI, Swift 5.10+, no dependencies beyond SwiftUI. Other Apple
+  platforms are not currently supported while testing is limited to iOS.
+- **Android 8.0+** with Jetpack Compose, in [`android/`](android/README.md): the same
+  design and API shape in Kotlin. See [Android](#android).
 
 ## Contents
 
@@ -44,6 +47,7 @@ iOS 17+. Other platforms are not currently supported while testing is limited to
 - [Placement](#placement)
 - [Sizing](#sizing)
 - [Accessibility](#accessibility)
+- [Android](#android)
 - [Platforms and localization](#platforms-and-localization)
 - [Testing your code](#testing-your-code)
 - [Architecture](#architecture)
@@ -1161,11 +1165,32 @@ fonts, radius and padding laid over the preset's.
 
 These are read from the SwiftUI environment, so they work on iOS with no setup.
 
-## iOS support and localization
+## Android
 
-ToastKit supports iOS 17 and later, including iPadOS. Other platforms are not currently
-supported while testing is limited to iOS. The package's built-in action titles and
-VoiceOver hints ship in English, Simplified Chinese, Traditional Chinese and Japanese.
+[`android/`](android/README.md) holds a Kotlin and Jetpack Compose port: a library module
+published as `io.github.davidricardowilde:toastkit` and a demo app with the same five tabs.
+It reimplements the same card, glass surface, stack, press-and-hold track, timing,
+removals and progress toasts, and ports the model's unit tests.
+
+```kotlin
+val toasts = remember { ToastCenter() }
+
+Toasts(toasts) {
+    Button(onClick = { toasts.present(ToastStatus.Normal, title = "Saved") }) { Text("Save") }
+}
+```
+
+Everything in this README applies to Android under the Kotlin spelling. The
+[Android README](android/README.md) has installation, a side-by-side API table, and a
+parity table listing what differs: TalkBack custom actions instead of the VoiceOver
+rotor, Android's own accessibility settings, blur only on Android 12 and later, and no
+Foundation `Progress` tracking.
+
+## Platforms and localization
+
+ToastKit supports iOS 17 and later, including iPadOS, and Android 8.0 and later. Other
+Apple platforms are not currently supported while testing is limited to iOS. The built-in action titles and
+screen reader text ship in English, Simplified Chinese, Traditional Chinese and Japanese.
 Your toast text is yours to localize.
 
 ## Testing your code
@@ -1240,7 +1265,8 @@ compile this README's examples against the public API
 - Verified right-to-left mirroring of the swipe sides. Leading and trailing currently
   follow the drag's left and right.
 - A track style, so the press-and-hold band can be redrawn the way cards can.
-- Support for additional platforms after they can be tested reliably.
+- Support for additional Apple platforms after they can be tested reliably.
+- Publishing the Android library to Maven Central.
 
 ## License
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="toast_a11y_dismiss">Dismiss notification</string>
+    <string name="toast_a11y_hint">Swipe left or right, or touch and hold, to choose an action</string>
+    <string name="toast_a11y_hint_activate">Tap to open. Swipe left or right, or touch and hold, to choose an action</string>
+    <string name="toast_a11y_progress_cancelled">%1$s cancelled</string>
+    <string name="toast_a11y_progress_failed">%1$s failed</string>
+    <string name="toast_a11y_progress_milestone">%1$s, %2$d percent</string>
+    <string name="toast_a11y_progress_started">%1$s started</string>
+    <string name="toast_a11y_progress_succeeded">%1$s done</string>
+    <string name="toast_action_cancel">Cancel</string>
+    <string name="toast_a11y_hint_vertical">Swipe up or down, or touch and hold, to choose an action</string>
+    <string name="toast_a11y_hint_vertical_activate">Tap to open. Swipe up or down, or touch and hold, to choose an action</string>
+    <string name="toast_a11y_hint_any">Swipe in any direction, or touch and hold, to choose an action</string>
+    <string name="toast_a11y_hint_any_activate">Tap to open. Swipe in any direction, or touch and hold, to choose an action</string>
+    <string name="toast_action_delete">Delete</string>
+    <string name="toast_action_delete_done">Deleted</string>
+    <string name="toast_action_hide">Hide</string>
+    <string name="toast_action_later">Later</string>
+    <string name="toast_action_later_subtitle">Next visit</string>
+    <string name="toast_action_later_done">See you later</string>
+    <string name="toast_action_open">Open</string>
+    <string name="toast_progress_bytes">%1$s of %2$s</string>
+    <string name="toast_progress_cancelled">Cancelled</string>
+    <string name="toast_progress_cancelling">Cancelling…</string>
+    <string name="toast_progress_confirmCancel">Tap again to cancel</string>
+    <string name="toast_progress_done">Done</string>
+    <string name="toast_progress_failed">Couldn\'t finish</string>
+    <string name="toast_progress_inProgress">In progress</string>
+    <string name="toast_progress_items">%1$s of %2$s</string>
+    <string name="toast_progress_retry">Retry</string>
+    <plurals name="toast_a11y_dismissed">
+        <item quantity="one">%d notification dismissed</item>
+        <item quantity="other">%d notifications dismissed</item>
+    </plurals>
+</resources>

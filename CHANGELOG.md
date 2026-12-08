@@ -2,6 +2,10 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/swiftui-toastkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/swiftui-toastkit/releases) for the canonical release history.
 
+## Unreleased
+
+- Added an Android port in `android/`: a Kotlin and Jetpack Compose library module (`io.github.davidricardowilde:toastkit`) with the same card, stack, gestures, timing, removals and progress toasts, its unit tests, and a five-tab demo app.
+
 ## [v0.2.1-beta.1](https://github.com/DavidRicardoWilde/swiftui-toastkit/tree/v0.2.1-beta.1)
 
 - Added compact, regular, and large `ToastMetrics` presets.
