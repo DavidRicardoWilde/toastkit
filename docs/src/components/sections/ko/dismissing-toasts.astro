@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="dismissing">
-    <div class="section-heading"><span class="section-index">08</span><div><p class="eyebrow">깔끔하게 닫기</p><h2>토스트 닫기</h2></div></div>
+    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">깔끔하게 닫기</p><h2>토스트 닫기</h2></div></div>
     <p>id로 토스트 하나를 닫거나, 맨 앞의 토스트를 닫을 수 있습니다. 여러 개를 한 번에 닫으려면 관련 토스트에 <code>ToastGroup</code>을 지정하거나 클로저로 조건을 지정하세요. 한꺼번에 닫는 작업은 하나의 변경으로 처리되며, 호출마다 닫은 개수를 반환합니다.</p>
     <SimulatorCapture name="08-dismissing" lang="ko" />
     <pre><code>toasts.dismiss(id: savedID)            <span class="comment">// id로 토스트 하나</span>

@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="progress">
-    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">进行中的任务</p><h2>进度 Toast</h2></div></div>
+    <div class="section-heading"><span class="section-index">10</span><div><p class="eyebrow">进行中的任务</p><h2>进度 Toast</h2></div></div>
     <p>上传、同步这类耗时的任务，可以用 <code>track(title:)</code> 显示一张常驻卡片：它展示任务进行到哪里，还能提供取消。任务运行期间，它不会因超时而消失。保留返回的句柄，通过它汇报进度，最后给出唯一的结果。卡片会在原位变成这个结果。</p>
     <SimulatorCapture name="09-progress" lang="zh-cn" />
     <pre><code><span class="kw">let</span> handle = toasts.track(title: <span class="str">"Syncing"</span>, group: <span class="str">"sync"</span>)   <span class="comment">// 在你指定之前为不确定进度</span>

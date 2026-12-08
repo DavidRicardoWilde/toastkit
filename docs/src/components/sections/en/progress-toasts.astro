@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="progress">
-    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">WORK IN PROGRESS</p><h2>Progress toasts</h2></div></div>
+    <div class="section-heading"><span class="section-index">10</span><div><p class="eyebrow">WORK IN PROGRESS</p><h2>Progress toasts</h2></div></div>
     <p>For work that takes a while, such as an upload or a sync, <code>track(title:)</code> presents a card that stays up, shows how far the work has got and can offer Cancel. It is never timed while the work runs. Keep the handle it returns, report through it, and finish with one outcome. The card turns into its result where it stands.</p>
     <SimulatorCapture name="09-progress" lang="en" />
     <pre><code><span class="kw">let</span> handle = toasts.track(title: <span class="str">"Syncing"</span>, group: <span class="str">"sync"</span>)   <span class="comment">// indeterminate until you say otherwise</span>

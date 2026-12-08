@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="dismissing">
-    <div class="section-heading"><span class="section-index">08</span><div><p class="eyebrow">乾淨俐落地收起</p><h2>移除 Toast</h2></div></div>
+    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">乾淨俐落地收起</p><h2>移除 Toast</h2></div></div>
     <p>可以依 id 移除單一 Toast，也可以移除最前面的一個。若要一次移除多個，可以替相關的 Toast 指定 <code>ToastGroup</code>，或用閉包篩選。批次移除算作一次變更，每次呼叫都會回傳移除的數量。</p>
     <SimulatorCapture name="08-dismissing" lang="zh-hant" />
     <pre><code>toasts.dismiss(id: savedID)            <span class="comment">// 依 id 移除單一</span>

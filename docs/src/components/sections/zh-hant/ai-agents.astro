@@ -1,0 +1,33 @@
+<section class="doc-section" id="agents">
+    <div class="section-heading"><span class="section-index">02</span><div><p class="eyebrow">氛圍程式設計</p><h2>搭配 AI 代理使用</h2></div></div>
+    <p>ToastKit 附有寫給 AI 程式設計代理的說明，代理會依照本指南的方式在 iOS 與 Android 上加入Toast，不必去猜 API。</p>
+    <h3>安裝技能（Skill）</h3>
+    <p>技能是一個裝著說明的資料夾，代理在任務需要時才載入。Agent Skills 是開放格式，Claude Code、Codex、Cursor、GitHub Copilot、Gemini CLI 等許多代理都能讀取。在 App 的資料夾中執行第一個指令，它會詢問要為哪些代理安裝。Claude Code 也能將它安裝為外掛。</p>
+    <div class="code-label"><span>Terminal · Claude Code</span><span>SHELL</span></div>
+    <pre><code><span class="comment"># Any agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI…</span>
+npx skills add DavidRicardoWilde/toastkit
+
+<span class="comment"># Claude Code, as a plugin (type it in Claude Code)</span>
+/plugin install toastkit --marketplace DavidRicardoWilde/toastkit</code></pre>
+    <h3>或讓代理直接讀文件</h3>
+    <p>能存取網頁的代理不需安裝。本站提供 <a href="/llms.txt"><code>llms.txt</code></a>（寫給語言模型的索引）與 <a href="/llms-full.txt"><code>llms-full.txt</code></a>（將技能、API 參考與 README 合為一個檔案）。</p>
+    <h3>可直接使用的提示詞</h3>
+    <p>將下列內容貼給代理，並填入角括號中的部分。用中文寫也可以。</p>
+    <div class="code-label"><span>Prompt</span><span>PROMPT</span></div>
+    <pre><code>Add ToastKit (https://github.com/DavidRicardoWilde/toastkit) to this app.
+Read https://toastkit.studio.gluttongk.com/llms-full.txt first and follow it.
+
+Show a toast when &lt;event&gt;, for example "Saved" after the user saves a note,
+and a progress toast while &lt;long task&gt; runs.
+
+Keep the default glass style, localize the text the way the rest of the app does,
+and build the project when you are done.</code></pre>
+    <h3>寫進專案的說明檔</h3>
+    <p>為了讓之後每個工作階段都了解 ToastKit，在 App 的 <code>AGENTS.md</code>（多數代理會讀取的說明檔）中加上幾行。Claude Code 讀取 <code>CLAUDE.md</code>，可在其中寫一行 <code>@AGENTS.md</code> 共用同一個檔案。</p>
+    <div class="code-label"><span>AGENTS.md</span><span>MARKDOWN</span></div>
+    <pre><code><span class="comment">## Toasts</span>
+This app uses ToastKit for toasts and progress toasts.
+Before adding or changing one, read https://toastkit.studio.gluttongk.com/llms-full.txt
+Use the one shared ToastCenter; never attach a second stack to it.</code></pre>
+    <div class="callout"><span>✳</span><p><strong>在 App 中檢查結果。</strong> 先顯示一則 Toast，再向兩側滑動並長按，看看各個操作。若什麼都沒出現，請確認 <code>.toasts(_:)</code> 加在目前畫面上的視圖，且每個 center 只由一個堆疊繪製。</p></div>
+  </section>

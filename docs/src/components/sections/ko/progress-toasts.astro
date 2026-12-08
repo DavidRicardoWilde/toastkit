@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="progress">
-    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">진행 중인 작업</p><h2>진행률 토스트</h2></div></div>
+    <div class="section-heading"><span class="section-index">10</span><div><p class="eyebrow">진행 중인 작업</p><h2>진행률 토스트</h2></div></div>
     <p>업로드나 동기화처럼 시간이 걸리는 작업에는 <code>track(title:)</code>으로 카드를 표시하세요. 카드는 계속 남아 진행 정도를 보여 주고 취소도 제공할 수 있습니다. 작업이 진행되는 동안에는 시간이 지나도 사라지지 않습니다. 반환된 핸들을 보관하고, 핸들로 상태를 알리다가 마지막에 결과를 하나만 전달하세요. 카드는 그 자리에서 결과로 바뀝니다.</p>
     <SimulatorCapture name="09-progress" lang="ko" />
     <pre><code><span class="kw">let</span> handle = toasts.track(title: <span class="str">"Syncing"</span>, group: <span class="str">"sync"</span>)   <span class="comment">// 따로 알려 주기 전까지는 불확정</span>
