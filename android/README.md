@@ -43,7 +43,7 @@ dependencies {
 ```
 
 **As an included build.** Check this repository out next to your app and add
-`includeBuild("../swiftui-toastkit/android")` to your `settings.gradle.kts`; Gradle then
+`includeBuild("../toastkit/android")` to your `settings.gradle.kts`; Gradle then
 substitutes the same coordinates with the source module.
 
 ## Quick start

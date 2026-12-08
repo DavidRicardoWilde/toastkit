@@ -75,19 +75,24 @@ Add the package with Swift Package Manager and depend on the `ToastKit` product:
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/swiftui-toastkit.git", .upToNextMinor(from: "0.1.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/toastkit.git", .upToNextMinor(from: "0.1.0"))
 ],
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "ToastKit", package: "swiftui-toastkit")]
+        dependencies: [.product(name: "ToastKit", package: "toastkit")]
     )
 ]
 ```
 
 In Xcode, use **File › Add Package Dependencies…**, enter
-`https://github.com/DavidRicardoWilde/swiftui-toastkit`, and add the `ToastKit` library to
+`https://github.com/DavidRicardoWilde/toastkit`, and add the `ToastKit` library to
 your app target.
+
+The repository was renamed from `swiftui-toastkit` to `toastkit` when the Android port
+arrived. GitHub redirects the old URL, but Swift Package Manager names a package after its
+URL, so when you switch to the new URL, change `package: "swiftui-toastkit"` to
+`package: "toastkit"` as well.
 
 Releases follow [semantic versioning](https://semver.org). Before 1.0, a minor release may
 change the API, so `.upToNextMinor(from:)` is the safe requirement; patch releases only fix.
@@ -96,7 +101,7 @@ Pre-releases, such as `0.2.0-beta.1`, are tagged ahead of a minor release. Swift
 Manager never picks one for a range that starts at a plain version, so ask for it exactly:
 
 ```swift
-.package(url: "https://github.com/DavidRicardoWilde/swiftui-toastkit.git", exact: "0.2.0-beta.1")
+.package(url: "https://github.com/DavidRicardoWilde/toastkit.git", exact: "0.2.0-beta.1")
 ```
 
 ## Quick start
