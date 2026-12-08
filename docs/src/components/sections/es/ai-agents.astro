@@ -1,0 +1,33 @@
+<section class="doc-section" id="agents">
+    <div class="section-heading"><span class="section-index">02</span><div><p class="eyebrow">VIBE CODING</p><h2>Usar con agentes de IA</h2></div></div>
+    <p>ToastKit incluye instrucciones para agentes de programación con IA, así que un agente añade toasts como describe esta guía, en iOS y Android, sin adivinar la API.</p>
+    <h3>Instala la skill</h3>
+    <p>Una skill es una carpeta de instrucciones que el agente carga cuando una tarea la necesita. Agent Skills es un formato abierto que leen Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI y muchos otros agentes. Ejecuta el primer comando en la carpeta de tu app; te pregunta para qué agentes instalarla. Claude Code también puede instalarla como plugin.</p>
+    <div class="code-label"><span>Terminal · Claude Code</span><span>SHELL</span></div>
+    <pre><code><span class="comment"># Any agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI…</span>
+npx skills add DavidRicardoWilde/toastkit
+
+<span class="comment"># Claude Code, as a plugin (type it in Claude Code)</span>
+/plugin install toastkit --marketplace DavidRicardoWilde/toastkit</code></pre>
+    <h3>O dirige al agente a la documentación</h3>
+    <p>Un agente que puede leer la web no necesita instalar nada. Este sitio publica <a href="/llms.txt"><code>llms.txt</code></a>, un índice pensado para modelos de lenguaje, y <a href="/llms-full.txt"><code>llms-full.txt</code></a>, la skill, su referencia de la API y el README en un solo archivo.</p>
+    <h3>Un prompt para empezar</h3>
+    <p>Pégalo en tu agente y completa lo que va entre ángulos. Puedes escribirlo en español.</p>
+    <div class="code-label"><span>Prompt</span><span>PROMPT</span></div>
+    <pre><code>Add ToastKit (https://github.com/DavidRicardoWilde/toastkit) to this app.
+Read https://toastkit.studio.gluttongk.com/llms-full.txt first and follow it.
+
+Show a toast when &lt;event&gt;, for example "Saved" after the user saves a note,
+and a progress toast while &lt;long task&gt; runs.
+
+Keep the default glass style, localize the text the way the rest of the app does,
+and build the project when you are done.</code></pre>
+    <h3>Déjalo en las instrucciones del proyecto</h3>
+    <p>Para que cada sesión futura conozca ToastKit, añade unas líneas al <code>AGENTS.md</code> de tu app, el archivo de instrucciones que leen la mayoría de los agentes. Claude Code lee <code>CLAUDE.md</code>, que puede contener la línea <code>@AGENTS.md</code> para compartir un único archivo.</p>
+    <div class="code-label"><span>AGENTS.md</span><span>MARKDOWN</span></div>
+    <pre><code><span class="comment">## Toasts</span>
+This app uses ToastKit for toasts and progress toasts.
+Before adding or changing one, read https://toastkit.studio.gluttongk.com/llms-full.txt
+Use the one shared ToastCenter; never attach a second stack to it.</code></pre>
+    <div class="callout"><span>✳</span><p><strong>Comprueba el resultado en la app.</strong> Muestra un toast y deslízalo hacia cada lado o mantenlo pulsado para ver las acciones. Si no aparece nada, comprueba que <code>.toasts(_:)</code> está en una vista en pantalla y que cada center lo dibuja una sola pila.</p></div>
+  </section>

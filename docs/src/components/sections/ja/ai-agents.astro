@@ -1,0 +1,33 @@
+<section class="doc-section" id="agents">
+    <div class="section-heading"><span class="section-index">02</span><div><p class="eyebrow">バイブコーディング</p><h2>AI エージェントと使う</h2></div></div>
+    <p>ToastKit には AI コーディングエージェント向けの説明が付属しています。エージェントは API を推測せず、このガイドのとおりに iOS と Android でToastを追加します。</p>
+    <h3>スキルをインストール</h3>
+    <p>スキルは説明をまとめたフォルダで、エージェントはタスクに必要なときだけ読み込みます。Agent Skills はオープンな形式で、Claude Code、Codex、Cursor、GitHub Copilot、Gemini CLI など多くのエージェントが読み込めます。アプリのフォルダで最初のコマンドを実行すると、どのエージェントに入れるかを尋ねられます。Claude Code ではプラグインとしても入れられます。</p>
+    <div class="code-label"><span>Terminal · Claude Code</span><span>SHELL</span></div>
+    <pre><code><span class="comment"># Any agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI…</span>
+npx skills add DavidRicardoWilde/toastkit
+
+<span class="comment"># Claude Code, as a plugin (type it in Claude Code)</span>
+/plugin install toastkit --marketplace DavidRicardoWilde/toastkit</code></pre>
+    <h3>またはドキュメントを読ませる</h3>
+    <p>Web を読めるエージェントならインストールは不要です。このサイトは、言語モデル向けの索引 <a href="/llms.txt"><code>llms.txt</code></a> と、スキル・API リファレンス・README を 1 つにまとめた <a href="/llms-full.txt"><code>llms-full.txt</code></a> を公開しています。</p>
+    <h3>そのまま使えるプロンプト</h3>
+    <p>これをエージェントに貼り付け、山かっこの部分を埋めてください。日本語で書いてもかまいません。</p>
+    <div class="code-label"><span>Prompt</span><span>PROMPT</span></div>
+    <pre><code>Add ToastKit (https://github.com/DavidRicardoWilde/toastkit) to this app.
+Read https://toastkit.studio.gluttongk.com/llms-full.txt first and follow it.
+
+Show a toast when &lt;event&gt;, for example "Saved" after the user saves a note,
+and a progress toast while &lt;long task&gt; runs.
+
+Keep the default glass style, localize the text the way the rest of the app does,
+and build the project when you are done.</code></pre>
+    <h3>プロジェクトの指示ファイルに残す</h3>
+    <p>以降のセッションでも ToastKit を前提にできるよう、多くのエージェントが読む指示ファイル <code>AGENTS.md</code> に数行加えます。Claude Code は <code>CLAUDE.md</code> を読むので、そこに <code>@AGENTS.md</code> と 1 行書けば同じファイルを共有できます。</p>
+    <div class="code-label"><span>AGENTS.md</span><span>MARKDOWN</span></div>
+    <pre><code><span class="comment">## Toasts</span>
+This app uses ToastKit for toasts and progress toasts.
+Before adding or changing one, read https://toastkit.studio.gluttongk.com/llms-full.txt
+Use the one shared ToastCenter; never attach a second stack to it.</code></pre>
+    <div class="callout"><span>✳</span><p><strong>アプリで結果を確認しましょう。</strong> Toast を 1 つ表示し、左右にスワイプしたり長押ししたりして操作を確かめてください。何も表示されないときは、<code>.toasts(_:)</code> が画面上のビューに付いているか、1 つの center を 1 つのスタックだけが描いているかを確認します。</p></div>
+  </section>

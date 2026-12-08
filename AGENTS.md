@@ -6,7 +6,9 @@ ToastKit is a Swift Package that exposes one `ToastKit` library product. Product
 
 `android/` is a separate Gradle build that ports the package to Kotlin and Jetpack Compose: the `toastkit` library module (`android/toastkit/src/main/kotlin/io/github/davidricardowilde/toastkit/`, tests in `android/toastkit/src/test/`) and the `demo` app. Keep its public API and behaviour in step with the Swift sources, and record any deliberate difference in the parity table in `android/README.md`.
 
-The package supports iOS 17+, macOS 14+, watchOS 10+, and visionOS 1+ with Swift 5.10. It deliberately has no dependencies beyond SwiftUI.
+The package supports iOS 17+ (iPadOS included) with Swift 5.10; `Package.swift` declares no other Apple platform while testing is limited to iOS. It deliberately has no dependencies beyond SwiftUI.
+
+`skills/toastkit/` is an Agent Skill (`SKILL.md` and `references/api.md`) that teaches coding agents in *other* projects to use the library; `.claude-plugin/marketplace.json` publishes the same folder as a Claude Code plugin, and the docs site builds `llms.txt` and `llms-full.txt` from the skill and both READMEs (`docs/src/llms.ts`).
 
 ## Build, Test, and Development Commands
 
@@ -17,6 +19,10 @@ The package supports iOS 17+, macOS 14+, watchOS 10+, and visionOS 1+ with Swift
 - Open `Examples/ToastKitDemo/ToastKitDemo.xcodeproj` and build or run the `ToastKitDemo` or `ToastKitDemoWatch` scheme.
 
 Run `swift test` before opening a pull request. Use an Xcode scheme derived from `Package.swift` when manually exercising gestures or accessibility on a supported simulator or device.
+
+## Keeping the agent docs accurate
+
+When a public API, default, version or install step changes, update the README, `skills/toastkit/SKILL.md`, `skills/toastkit/references/api.md`, and the `version` in `.claude-plugin/marketplace.json` in the same pull request. Every snippet in the skill must compile against the current sources on both platforms. Keep `SKILL.md` under 500 lines and its `name` equal to its folder name. `claude plugin validate .` checks the plugin manifest.
 
 ## Coding Style & Naming Conventions
 

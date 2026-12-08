@@ -1,0 +1,22 @@
+{
+  "name": "toastkit",
+  "description": "The ToastKit skill: stacked, swipeable toasts and progress toasts for SwiftUI and Jetpack Compose.",
+  "owner": {
+    "name": "DavidRicardoWilde",
+    "url": "https://github.com/DavidRicardoWilde"
+  },
+  "plugins": [
+    {
+      "name": "toastkit",
+      "source": "./",
+      "description": "Teaches Claude Code to add toasts and progress toasts with ToastKit, on iOS and Android.",
+      "version": "0.2.1-beta.1",
+      "license": "MIT",
+      "homepage": "https://toastkit.studio.gluttongk.com",
+      "repository": "https://github.com/DavidRicardoWilde/toastkit",
+      "keywords": ["swiftui", "jetpack-compose", "toast", "snackbar", "notifications", "progress"],
+      "skills": ["./skills/toastkit"],
+      "strict": false
+    }
+  ]
+}

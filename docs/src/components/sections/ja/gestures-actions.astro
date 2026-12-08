@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="actions">
-    <div class="section-heading"><span class="section-index">04</span><div><p class="eyebrow">次の操作を明確に</p><h2>ジェスチャと操作</h2></div></div>
+    <div class="section-heading"><span class="section-index">05</span><div><p class="eyebrow">次の操作を明確に</p><h2>ジェスチャと操作</h2></div></div>
     <p>タップ、左右へのスワイプ、長押しが使えます。長押しすると両方のスワイプ操作を確認してから選べます。VoiceOver でも同じ操作を名前から選択できます。</p>
     <SimulatorCapture name="04-actions" lang="ja" />
     <div class="table-wrap"><table><thead><tr><th>ジェスチャ</th><th>既定の動作</th><th>カスタマイズ</th></tr></thead><tbody><tr><td>タップ</td><td>操作なし。背後のコンテンツへ通過</td><td><code>tapAction</code> または <code>onTap</code></td></tr><tr><td>leading 側へスワイプ</td><td>トーストを削除</td><td><code>swipeActions.leading</code></td></tr><tr><td>trailing 側へスワイプ</td><td>次にページを開いたときに再表示</td><td><code>swipeActions.trailing</code></td></tr><tr><td>上へスワイプ</td><td>操作なし</td><td><code>swipeActions.up</code></td></tr><tr><td>下へスワイプ</td><td>操作なし</td><td><code>swipeActions.down</code></td></tr><tr><td>長押し</td><td>すべての操作をプレビュー</td><td>スワイプ操作と同じ設定</td></tr></tbody></table></div>

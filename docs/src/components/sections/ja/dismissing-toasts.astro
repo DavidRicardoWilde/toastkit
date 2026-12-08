@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="dismissing">
-    <div class="section-heading"><span class="section-index">08</span><div><p class="eyebrow">きれいに閉じる</p><h2>Toast を閉じる</h2></div></div>
+    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">きれいに閉じる</p><h2>Toast を閉じる</h2></div></div>
     <p>id を指定して1つ閉じることも、最前面の1つを閉じることもできます。まとめて閉じるには、関連する Toast に <code>ToastGroup</code> を付けるか、クロージャで条件を指定します。まとめて閉じる操作は1回の変更として扱われ、閉じた件数が戻り値で返ります。</p>
     <SimulatorCapture name="08-dismissing" lang="ja" />
     <pre><code>toasts.dismiss(id: savedID)            <span class="comment">// id を指定して1つ</span>

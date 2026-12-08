@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="progress">
-    <div class="section-heading"><span class="section-index">09</span><div><p class="eyebrow">処理の途中経過</p><h2>進捗 Toast</h2></div></div>
+    <div class="section-heading"><span class="section-index">10</span><div><p class="eyebrow">処理の途中経過</p><h2>進捗 Toast</h2></div></div>
     <p>アップロードや同期のように時間のかかる処理には、<code>track(title:)</code> でカードを表示します。カードは残り続け、どこまで進んだかを示し、キャンセルも提供できます。処理中は自動で消えません。返されるハンドルを保持し、それを通じて状況を報告して、最後に結果を1つ伝えます。カードはその場で結果の表示に変わります。</p>
     <SimulatorCapture name="09-progress" lang="ja" />
     <pre><code><span class="kw">let</span> handle = toasts.track(title: <span class="str">"Syncing"</span>, group: <span class="str">"sync"</span>)   <span class="comment">// 指定するまでは不確定</span>

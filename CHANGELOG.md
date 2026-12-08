@@ -4,6 +4,7 @@ This changelog follows the version tags in Git. See [all tags](https://github.co
 
 ## Unreleased
 
+- Added an Agent Skill in `skills/toastkit/` for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents, installable with `npx skills add DavidRicardoWilde/toastkit` or as a Claude Code plugin, plus `llms.txt`, `llms-full.txt` and an AI agents page in every docs language.
 - Added an Android port in `android/`: a Kotlin and Jetpack Compose library module (`io.github.davidricardowilde:toastkit`) with the same card, stack, gestures, timing, removals and progress toasts, its unit tests, and a five-tab demo app.
 - Renamed the repository from `swiftui-toastkit` to `toastkit`. The old URL redirects; Swift Package Manager users who switch to the new URL should change `package: "swiftui-toastkit"` to `package: "toastkit"`.
 

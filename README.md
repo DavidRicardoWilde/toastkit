@@ -37,6 +37,7 @@ a `ToastStyle`: the frosted-glass default, the bare `.plain` style, or your own.
 - [Documentation website](#documentation-website)
 - [Installation](#installation)
 - [Quick start](#quick-start)
+- [Use with AI coding agents](#use-with-ai-coding-agents)
 - [Running the example](#running-the-example)
 - [Presenting toasts](#presenting-toasts)
 - [Dismissing toasts](#dismissing-toasts)
@@ -97,11 +98,13 @@ URL, so when you switch to the new URL, change `package: "swiftui-toastkit"` to
 Releases follow [semantic versioning](https://semver.org). Before 1.0, a minor release may
 change the API, so `.upToNextMinor(from:)` is the safe requirement; patch releases only fix.
 
-Pre-releases, such as `0.2.0-beta.1`, are tagged ahead of a minor release. Swift Package
-Manager never picks one for a range that starts at a plain version, so ask for it exactly:
+Pre-releases, such as `0.2.1-beta.1`, are tagged ahead of a minor release. Swift Package
+Manager never picks one for a range that starts at a plain version, so ask for it exactly.
+Everything this README describes beyond the basics, such as progress toasts, groups,
+removals and sizes, is in `0.2.1-beta.1` and not in `0.1.x`:
 
 ```swift
-.package(url: "https://github.com/DavidRicardoWilde/toastkit.git", exact: "0.2.0-beta.1")
+.package(url: "https://github.com/DavidRicardoWilde/toastkit.git", exact: "0.2.1-beta.1")
 ```
 
 ## Quick start
@@ -126,6 +129,42 @@ struct ContentView: View {
 
 The toast appears at the bottom of the safe area, stays four seconds, and can be swiped
 away. Swipe left to delete it, or right to bring it back the next time the view appears.
+
+## Use with AI coding agents
+
+ToastKit ships an [Agent Skill](skills/toastkit/SKILL.md): instructions that teach a
+coding agent the API and the mistakes to avoid, on iOS and Android. Agent Skills are an
+open format read by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and others.
+Install it from your app's folder:
+
+```sh
+npx skills add DavidRicardoWilde/toastkit
+```
+
+In Claude Code you can install it as a plugin instead:
+
+```
+/plugin install toastkit --marketplace DavidRicardoWilde/toastkit
+```
+
+Agents that read the web need no install. The docs site publishes
+[`llms.txt`](https://toastkit.studio.gluttongk.com/llms.txt) and
+[`llms-full.txt`](https://toastkit.studio.gluttongk.com/llms-full.txt), the skill, its API
+reference and both READMEs in one file. Paste this into your agent to start:
+
+```text
+Add ToastKit (https://github.com/DavidRicardoWilde/toastkit) to this app.
+Read https://toastkit.studio.gluttongk.com/llms-full.txt first and follow it.
+
+Show a toast when <event>, for example "Saved" after the user saves a note,
+and a progress toast while <long task> runs.
+
+Keep the default glass style, localize the text the way the rest of the app does,
+and build the project when you are done.
+```
+
+The [AI agents page](https://toastkit.studio.gluttongk.com/ai-agents/) of the docs has the
+same guide in every language, and lines to add to your app's `AGENTS.md`.
 
 ## Running the example
 

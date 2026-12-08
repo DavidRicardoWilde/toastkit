@@ -3,7 +3,7 @@ import SimulatorCapture from '../../SimulatorCapture.astro';
 ---
 
 <section class="doc-section" id="actions">
-    <div class="section-heading"><span class="section-index">04</span><div><p class="eyebrow">明確的下一步</p><h2>手勢與操作</h2></div></div>
+    <div class="section-heading"><span class="section-index">05</span><div><p class="eyebrow">明確的下一步</p><h2>手勢與操作</h2></div></div>
     <p>使用者可以點擊、向任一方向滑動，或按住提示後先查看兩側操作再做決定。VoiceOver 也會依名稱提供相同操作。</p>
     <SimulatorCapture name="04-actions" lang="zh-hant" />
     <div class="table-wrap"><table><thead><tr><th>手勢</th><th>預設行為</th><th>自訂方式</th></tr></thead><tbody><tr><td>點擊</td><td>沒有操作，點擊會穿透至後方內容</td><td><code>tapAction</code> 或 <code>onTap</code></td></tr><tr><td>向 leading 側滑動</td><td>刪除提示</td><td><code>swipeActions.leading</code></td></tr><tr><td>向 trailing 側滑動</td><td>下次開啟時再次顯示</td><td><code>swipeActions.trailing</code></td></tr><tr><td>向上滑動</td><td>無操作</td><td><code>swipeActions.up</code></td></tr><tr><td>向下滑動</td><td>無操作</td><td><code>swipeActions.down</code></td></tr><tr><td>按住</td><td>預覽所有滑動操作</td><td>重用相同的滑動操作</td></tr></tbody></table></div>
