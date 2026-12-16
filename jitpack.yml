@@ -1,0 +1,5 @@
+# JitPack builds the Android library from the android/ folder.
+jdk:
+  - openjdk17
+install:
+  - cd android && ./gradlew :toastkit:publishToMavenLocal --no-daemon
