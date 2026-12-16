@@ -2,6 +2,10 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/toastkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/toastkit/releases) for the canonical release history.
 
+## [v0.3.0-beta.1](https://github.com/DavidRicardoWilde/toastkit/tree/v0.3.0-beta.1)
+
+- The Android library is now on JitPack as `com.github.DavidRicardoWilde:toastkit:v0.3.0-beta.1`, built from `android/` by the new `jitpack.yml`. No Swift changes since v0.2.0.
+
 ## [v0.2.0](https://github.com/DavidRicardoWilde/toastkit/tree/v0.2.0)
 
 - The first stable 0.2 release: everything in v0.2.0-beta.1 and v0.2.1-beta.1, plus the changes below.

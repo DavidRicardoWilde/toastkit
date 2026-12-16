@@ -16,15 +16,9 @@ AndroidX Startup.
 
 ## Installation
 
-The library is not on Maven Central yet. Until it is, build it from this repository.
+The library is not on Maven Central yet. JitPack builds it from this repository's tags.
 
-**As a local Maven artifact.** From `android/`:
-
-```sh
-./gradlew :toastkit:publishReleasePublicationToMavenLocal
-```
-
-Then, in your app:
+**From JitPack.**
 
 ```kotlin
 // settings.gradle.kts
@@ -32,15 +26,21 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        mavenLocal()
+        maven("https://jitpack.io") {
+            content { includeGroup("com.github.DavidRicardoWilde") }
+        }
     }
 }
 
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.davidricardowilde:toastkit:0.3.0-beta.1")
+    implementation("com.github.DavidRicardoWilde:toastkit:v0.3.0-beta.1")
 }
 ```
+
+**As a local Maven artifact.** From `android/`, run
+`./gradlew :toastkit:publishReleasePublicationToMavenLocal`, add `mavenLocal()` to your
+repositories and depend on `io.github.davidricardowilde:toastkit:0.3.0-beta.1`.
 
 **As an included build.** Check this repository out next to your app and add
 `includeBuild("../toastkit/android")` to your `settings.gradle.kts`; Gradle then
