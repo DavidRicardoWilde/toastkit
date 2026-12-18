@@ -34,13 +34,13 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:toastkit:v0.3.0-beta.1")
+    implementation("com.github.DavidRicardoWilde:toastkit:v0.3.0")
 }
 ```
 
 **As a local Maven artifact.** From `android/`, run
 `./gradlew :toastkit:publishReleasePublicationToMavenLocal`, add `mavenLocal()` to your
-repositories and depend on `io.github.davidricardowilde:toastkit:0.3.0-beta.1`.
+repositories and depend on `io.github.davidricardowilde:toastkit:0.3.0`.
 
 **As an included build.** Check this repository out next to your app and add
 `includeBuild("../toastkit/android")` to your `settings.gradle.kts`; Gradle then

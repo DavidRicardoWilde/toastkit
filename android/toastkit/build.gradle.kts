@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.davidricardowilde"
-version = "0.3.0-beta.1"
+version = "0.3.0"
 
 android {
     namespace = "io.github.davidricardowilde.toastkit"

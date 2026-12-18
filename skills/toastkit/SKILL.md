@@ -3,7 +3,7 @@ name: toastkit
 description: Adds stacked, swipeable toast notifications and progress toasts to SwiftUI (iOS 17+) and Jetpack Compose (Android 8.0+) apps with ToastKit. Use when the user wants toasts, snackbars, in-app banners, "Saved"/"Undo" messages, swipe-to-dismiss notifications, or upload/sync progress that turns into a result, or mentions ToastKit, ToastCenter or .toasts(_:).
 license: MIT
 metadata:
-  library-version: "0.2.0 (Swift), 0.3.0-beta.1 (Android)"
+  library-version: "0.2.0 (Swift), 0.3.0 (Android)"
   repository: https://github.com/DavidRicardoWilde/toastkit
 ---
 
@@ -26,7 +26,7 @@ a `ToastStyle` draws each card (frosted glass by default).
      the project safely.
    - Gradle: not on Maven Central yet. Clone the repository next to the app, add
      `includeBuild("../toastkit/android")` to the app's `settings.gradle.kts`, and depend on
-     `implementation("io.github.davidricardowilde:toastkit:0.3.0-beta.1")`. It needs
+     `implementation("io.github.davidricardowilde:toastkit:0.3.0")`. It needs
      compileSdk 37, Kotlin 2.3 and Compose BOM 2026.09.00 or later; minSdk 26. If the app is
      older, tell the user instead of downgrading the library.
 3. **Create one center** high in the app and share it.
