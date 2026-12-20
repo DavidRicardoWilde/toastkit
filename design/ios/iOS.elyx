@@ -1,0 +1,283 @@
+import "./screens/playground.elyx" as Playground
+import "./screens/styles.elyx" as Styles
+import "./screens/sizes.elyx" as Sizes
+import "./screens/dismissal.elyx" as Dismissal
+import "./screens/progress.elyx" as Progress
+import "./screens/watch.elyx" as Watch
+
+playgroundLight = frame : Playground.playground {
+  left: 0px,
+  top: 0px
+}
+
+playgroundTopLight = frame : Playground.playgroundTop {
+  left: 522px,
+  top: 0px
+}
+
+playgroundHoldLight = frame : Playground.playgroundHold {
+  left: 1044px,
+  top: 0px
+}
+
+playgroundArmedLight = frame : Playground.playgroundArmed {
+  left: 1566px,
+  top: 0px
+}
+
+playgroundVerticalLight = frame : Playground.playgroundVertical {
+  left: 2088px,
+  top: 0px
+}
+
+playgroundTapLight = frame : Playground.playgroundTap {
+  left: 2610px,
+  top: 0px
+}
+
+@with-context(appearance="dark")
+playgroundDark = frame : Playground.playground {
+  left: 0px,
+  top: 2004px
+}
+
+@with-context(appearance="dark")
+playgroundTopDark = frame : Playground.playgroundTop {
+  left: 522px,
+  top: 2004px
+}
+
+@with-context(appearance="dark")
+playgroundHoldDark = frame : Playground.playgroundHold {
+  left: 1044px,
+  top: 2004px
+}
+
+@with-context(appearance="dark")
+playgroundArmedDark = frame : Playground.playgroundArmed {
+  left: 1566px,
+  top: 2004px
+}
+
+@with-context(appearance="dark")
+playgroundVerticalDark = frame : Playground.playgroundVertical {
+  left: 2088px,
+  top: 2004px
+}
+
+@with-context(appearance="dark")
+playgroundTapDark = frame : Playground.playgroundTap {
+  left: 2610px,
+  top: 2004px
+}
+
+stylesLight = frame : Styles.styles {
+  left: 0px,
+  top: 4008px
+}
+
+stylesPlainLight = frame : Styles.stylesPlain {
+  left: 522px,
+  top: 4008px
+}
+
+stylesCustomLight = frame : Styles.stylesCustom {
+  left: 1044px,
+  top: 4008px
+}
+
+stylesBrandLight = frame : Styles.stylesBrand {
+  left: 1566px,
+  top: 4008px
+}
+
+stylesCompactLight = frame : Styles.stylesCompact {
+  left: 2088px,
+  top: 4008px
+}
+
+stylesLargeLight = frame : Styles.stylesLarge {
+  left: 2610px,
+  top: 4008px
+}
+
+@with-context(appearance="dark")
+stylesDark = frame : Styles.styles {
+  left: 0px,
+  top: 5326px
+}
+
+@with-context(appearance="dark")
+stylesPlainDark = frame : Styles.stylesPlain {
+  left: 522px,
+  top: 5326px
+}
+
+@with-context(appearance="dark")
+stylesCustomDark = frame : Styles.stylesCustom {
+  left: 1044px,
+  top: 5326px
+}
+
+@with-context(appearance="dark")
+stylesBrandDark = frame : Styles.stylesBrand {
+  left: 1566px,
+  top: 5326px
+}
+
+@with-context(appearance="dark")
+stylesCompactDark = frame : Styles.stylesCompact {
+  left: 2088px,
+  top: 5326px
+}
+
+@with-context(appearance="dark")
+stylesLargeDark = frame : Styles.stylesLarge {
+  left: 2610px,
+  top: 5326px
+}
+
+sizesLight = frame : Sizes.sizes {
+  left: 0px,
+  top: 6644px
+}
+
+sizesShownLight = frame : Sizes.sizesShown {
+  left: 522px,
+  top: 6644px
+}
+
+sizesExplicitLight = frame : Sizes.sizesExplicit {
+  left: 1044px,
+  top: 6644px
+}
+
+@with-context(appearance="dark")
+sizesDark = frame : Sizes.sizes {
+  left: 0px,
+  top: 7692px
+}
+
+@with-context(appearance="dark")
+sizesShownDark = frame : Sizes.sizesShown {
+  left: 522px,
+  top: 7692px
+}
+
+@with-context(appearance="dark")
+sizesExplicitDark = frame : Sizes.sizesExplicit {
+  left: 1044px,
+  top: 7692px
+}
+
+dismissalLight = frame : Dismissal.dismissal {
+  left: 0px,
+  top: 8740px
+}
+
+dismissalSlideLight = frame : Dismissal.dismissalSlide {
+  left: 522px,
+  top: 8740px
+}
+
+@with-context(appearance="dark")
+dismissalDark = frame : Dismissal.dismissal {
+  left: 0px,
+  top: 10467px
+}
+
+@with-context(appearance="dark")
+dismissalSlideDark = frame : Dismissal.dismissalSlide {
+  left: 522px,
+  top: 10467px
+}
+
+progressLight = frame : Progress.progress {
+  left: 0px,
+  top: 12194px
+}
+
+progressConfirmLight = frame : Progress.progressConfirm {
+  left: 522px,
+  top: 12194px
+}
+
+progressCancellingLight = frame : Progress.progressCancelling {
+  left: 1044px,
+  top: 12194px
+}
+
+progressFailedLight = frame : Progress.progressFailed {
+  left: 1566px,
+  top: 12194px
+}
+
+progressDoneLight = frame : Progress.progressDone {
+  left: 2088px,
+  top: 12194px
+}
+
+@with-context(appearance="dark")
+progressDark = frame : Progress.progress {
+  left: 0px,
+  top: 13616px
+}
+
+@with-context(appearance="dark")
+progressConfirmDark = frame : Progress.progressConfirm {
+  left: 522px,
+  top: 13616px
+}
+
+@with-context(appearance="dark")
+progressCancellingDark = frame : Progress.progressCancelling {
+  left: 1044px,
+  top: 13616px
+}
+
+@with-context(appearance="dark")
+progressFailedDark = frame : Progress.progressFailed {
+  left: 1566px,
+  top: 13616px
+}
+
+@with-context(appearance="dark")
+progressDoneDark = frame : Progress.progressDone {
+  left: 2088px,
+  top: 13616px
+}
+
+watchList = frame : Watch.watchList {
+  left: 0px,
+  top: 15038px
+}
+
+watchSaved = frame : Watch.watchSaved {
+  left: 328px,
+  top: 15038px
+}
+
+watchBurst = frame : Watch.watchBurst {
+  left: 656px,
+  top: 15038px
+}
+
+watchTop = frame : Watch.watchTop {
+  left: 984px,
+  top: 15038px
+}
+
+watchUndo = frame : Watch.watchUndo {
+  left: 1312px,
+  top: 15038px
+}
+
+watchProgress = frame : Watch.watchProgress {
+  left: 1640px,
+  top: 15038px
+}
+
+watchFailed = frame : Watch.watchFailed {
+  left: 1968px,
+  top: 15038px
+}

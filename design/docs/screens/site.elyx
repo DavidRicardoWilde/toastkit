@@ -1,0 +1,2233 @@
+use "design/assets/fonts/dm/DMSans-Variable.ttf"
+use "design/assets/fonts/dm/DMMono-Regular.ttf"
+use "design/assets/fonts/dm/DMMono-Medium.ttf"
+use "design/assets/fonts/playfair/PlayfairDisplay-Italic-Variable.ttf"
+import "design/docs/tokens/colors.elyx" as S
+import "design/docs/components/site.elyx" as D
+import "docs/public/images/demos/07-sizes.png" as sizesShot
+import "design/assets/icons/search.svg" as searchIcon
+
+export home = frame {
+  doc: "Home (index.astro), light, 1440 wide: hero and the About ToastKit section. The table of contents column is hidden on this page.",
+  meta: {code: "docs/src/pages/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [hero, overview, footer],
+
+      hero = frame {
+        width: 100%,
+        min-height: 470px,
+        layout: {stack: {direction: .column}},
+        padding: [39px, 0px, 42px],
+        children: [breadcrumb, kicker, title, copy, actions, art, rule],
+
+        breadcrumb = frame {
+          layout: {stack: {item-gap: 10px}},
+          children: [a, slash, b],
+
+          a = text {
+            fill: #9a9a94,
+            contents: "DOCUMENTATION",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+
+          slash = text {
+            fill: #d2d2cc,
+            contents: "/",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+
+          b = text {
+            fill: #9a9a94,
+            contents: "GUIDES",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        kicker = frame {
+          layout: {stack: {align-items: .center, item-gap: 9px}},
+          padding: [47px, 0px, 13px],
+          children: [pulse, label],
+
+          pulse = frame {
+            width: 6px,
+            height: 6px,
+            fill: S.site.note-dot,
+            corner-radius: 100px
+          }
+
+          label = text {
+            fill: #858680,
+            contents: "SWIFTUI · OPEN SOURCE",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        title = frame {
+          width: 100%,
+          max-width: 520px,
+          layout: {stack: {direction: .column}},
+          children: [line1, line2],
+
+          line1 = text {
+            fill: S.site.ink,
+            contents: "Notifications that",
+            font-size: 55,
+            font-family: "DM Sans",
+            font-style: "SemiBold",
+            letter-spacing: -5.5%,
+            line-height: 1.06
+          }
+
+          line2 = text {
+            fill: S.site.hero-em,
+            contents: "feel at home.",
+            font-size: 55,
+            font-family: "Playfair Display",
+            font-style: "Medium Italic",
+            letter-spacing: -4%,
+            line-height: 1.06
+          }
+        }
+
+        copy = frame {
+          width: 100%,
+          max-width: 430px,
+          layout: {stack: {}},
+          padding: [17px, 0px, 22px],
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "A guide to adding thoughtful, stacked toast notifications to your SwiftUI app — with gestures, timing, and style built in.",
+            font-size: 14,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+
+        actions = frame {
+          layout: {stack: {align-items: .center, item-gap: 18px}},
+          children: [primary, version],
+
+          primary = frame {
+            layout: {stack: {align-items: .center}},
+            fill: S.site.primary-button,
+            corner-radius: 7px,
+            padding: [11px, 15px],
+            shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+            children: [label],
+
+            label = text {
+              fill: S.site.primary-button-text,
+              contents: "Start building ↓",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "SemiBold"
+            }
+          }
+
+          version = text {
+            fill: S.site.text-subtle,
+            contents: "iOS 17+ · Swift 5.10",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            subrange: [{range: [8, 9], fill: #c4c4be}]
+          }
+        }
+
+        art = frame : D.heroArt {
+          ignore-stack: .true,
+          right: 4px,
+          top: 118px
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      overview = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, grid, p2, gap2, p3, gap3, callout, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "00",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "PROJECT OVERVIEW",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "About ToastKit",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastKit is an open-source SwiftUI library for stacked, swipeable toast notifications in iOS apps. It handles presentation, timing, gestures and accessibility, while styles and themes let you shape the cards to fit your app.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 17px
+        }
+
+        grid = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [3px, 0px, 20px],
+          children: [row1, row2],
+
+          row1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [stack, actions],
+
+            stack = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "STACK",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Notifications that stay organized",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "New toasts stack in front, with timing that waits until each card is visible.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            actions = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-amber-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-amber-text,
+                  contents: "ACTIONS",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Gestures with clear choices",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Tap, swipe, or press and hold to reveal named actions before choosing.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+
+          row2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [progress, empty],
+
+            progress = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "PROGRESS",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Work with a result",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Show ongoing work with progress, Cancel and Retry, then turn the same card into its outcome.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            empty = frame {
+              width: 100%
+            }
+          }
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Where it is used: the repository includes ToastKitDemo, a sample iOS app that demonstrates the library. No external adopter projects are currently listed.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [0, 17], fill: S.site.ink, font-style: "SemiBold"}, {range: [42, 54], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+        }
+
+        gap2 = frame {
+          height: 17px
+        }
+
+        p3 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastKit supports iOS 17 and later, including iPadOS. It is built for SwiftUI and has no dependencies beyond SwiftUI.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 19px
+        }
+
+        callout = frame {
+          width: 100%,
+          layout: {stack: {item-gap: 12px}},
+          fill: S.site.callout-bg,
+          border: {color: S.site.callout-border, width: 1px},
+          corner-radius: 8px,
+          padding: [14px, 16px],
+          children: [symbol, words],
+
+          symbol = text {
+            fill: #7762bb,
+            contents: "↗",
+            font-size: 15,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Open source on GitHub. Browse the source, releases and demo project in the ToastKit repository.",
+            font-size: 12,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.65,
+            subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "ToastKit · SwiftUI notifications",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+@with-context(appearance="dark")
+export homeDark = frame {
+  doc: "Home, dark theme (data-theme=dark or System at night).",
+  meta: {code: "docs/src/pages/index.astro"},
+  left: 1640px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [hero, overview, footer],
+
+      hero = frame {
+        width: 100%,
+        min-height: 470px,
+        layout: {stack: {direction: .column}},
+        padding: [39px, 0px, 42px],
+        children: [breadcrumb, kicker, title, copy, actions, art, rule],
+
+        breadcrumb = frame {
+          layout: {stack: {item-gap: 10px}},
+          children: [a, slash, b],
+
+          a = text {
+            fill: #9a9a94,
+            contents: "DOCUMENTATION",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+
+          slash = text {
+            fill: #d2d2cc,
+            contents: "/",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+
+          b = text {
+            fill: #9a9a94,
+            contents: "GUIDES",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        kicker = frame {
+          layout: {stack: {align-items: .center, item-gap: 9px}},
+          padding: [47px, 0px, 13px],
+          children: [pulse, label],
+
+          pulse = frame {
+            width: 6px,
+            height: 6px,
+            fill: S.site.note-dot,
+            corner-radius: 100px
+          }
+
+          label = text {
+            fill: #858680,
+            contents: "SWIFTUI · OPEN SOURCE",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        title = frame {
+          width: 100%,
+          max-width: 520px,
+          layout: {stack: {direction: .column}},
+          children: [line1, line2],
+
+          line1 = text {
+            fill: S.site.ink,
+            contents: "Notifications that",
+            font-size: 55,
+            font-family: "DM Sans",
+            font-style: "SemiBold",
+            letter-spacing: -5.5%,
+            line-height: 1.06
+          }
+
+          line2 = text {
+            fill: S.site.hero-em,
+            contents: "feel at home.",
+            font-size: 55,
+            font-family: "Playfair Display",
+            font-style: "Medium Italic",
+            letter-spacing: -4%,
+            line-height: 1.06
+          }
+        }
+
+        copy = frame {
+          width: 100%,
+          max-width: 430px,
+          layout: {stack: {}},
+          padding: [17px, 0px, 22px],
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "A guide to adding thoughtful, stacked toast notifications to your SwiftUI app — with gestures, timing, and style built in.",
+            font-size: 14,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+
+        actions = frame {
+          layout: {stack: {align-items: .center, item-gap: 18px}},
+          children: [primary, version],
+
+          primary = frame {
+            layout: {stack: {align-items: .center}},
+            fill: S.site.primary-button,
+            corner-radius: 7px,
+            padding: [11px, 15px],
+            shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+            children: [label],
+
+            label = text {
+              fill: S.site.primary-button-text,
+              contents: "Start building ↓",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "SemiBold"
+            }
+          }
+
+          version = text {
+            fill: S.site.text-subtle,
+            contents: "iOS 17+ · Swift 5.10",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            subrange: [{range: [8, 9], fill: #c4c4be}]
+          }
+        }
+
+        art = frame : D.heroArt {
+          ignore-stack: .true,
+          right: 4px,
+          top: 118px
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      overview = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, grid, p2, gap2, p3, gap3, callout, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "00",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "PROJECT OVERVIEW",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "About ToastKit",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastKit is an open-source SwiftUI library for stacked, swipeable toast notifications in iOS apps. It handles presentation, timing, gestures and accessibility, while styles and themes let you shape the cards to fit your app.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 17px
+        }
+
+        grid = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [3px, 0px, 20px],
+          children: [row1, row2],
+
+          row1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [stack, actions],
+
+            stack = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "STACK",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Notifications that stay organized",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "New toasts stack in front, with timing that waits until each card is visible.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            actions = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-amber-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-amber-text,
+                  contents: "ACTIONS",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Gestures with clear choices",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Tap, swipe, or press and hold to reveal named actions before choosing.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+
+          row2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 10px}},
+            children: [progress, empty],
+
+            progress = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: [15px, 16px],
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "PROGRESS",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Work with a result",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Show ongoing work with progress, Cancel and Retry, then turn the same card into its outcome.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            empty = frame {
+              width: 100%
+            }
+          }
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Where it is used: the repository includes ToastKitDemo, a sample iOS app that demonstrates the library. No external adopter projects are currently listed.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [0, 17], fill: S.site.ink, font-style: "SemiBold"}, {range: [42, 54], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+        }
+
+        gap2 = frame {
+          height: 17px
+        }
+
+        p3 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastKit supports iOS 17 and later, including iPadOS. It is built for SwiftUI and has no dependencies beyond SwiftUI.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 19px
+        }
+
+        callout = frame {
+          width: 100%,
+          layout: {stack: {item-gap: 12px}},
+          fill: S.site.callout-bg,
+          border: {color: S.site.callout-border, width: 1px},
+          corner-radius: 8px,
+          padding: [14px, 16px],
+          children: [symbol, words],
+
+          symbol = text {
+            fill: #7762bb,
+            contents: "↗",
+            font-size: 15,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Open source on GitHub. Browse the source, releases and demo project in the ToastKit repository.",
+            font-size: 12,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.65,
+            subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "ToastKit · SwiftUI notifications",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+export homeMobile = frame {
+  doc: "Home under 680 px: the sidebar becomes a scrolling row of section chips, the hero art drops below the copy.",
+  meta: {code: "docs/src/pages/index.astro"},
+  left: 3280px,
+  top: 0px,
+  width: 390px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbarMobile {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [0px, 20px],
+    children: [sidebar, main],
+
+    sidebar = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [14px, 0px],
+      overflow: .clip,
+      children: [search, nav, line],
+
+      search = frame {
+        width: 100%,
+        height: 40px,
+        layout: {stack: {align-items: .center, item-gap: 9px}},
+        fill: S.site.surface-raised,
+        border: {color: S.site.line, width: 1px},
+        corner-radius: 8px,
+        padding: [0px, 10px],
+        children: [badge, placeholder, kbd],
+
+        badge = frame {
+          width: 17px,
+          height: 17px,
+          layout: {stack: {}},
+          children: [lens],
+
+          lens = asset {
+            width: 17px,
+            height: 17px,
+            fill: S.site.text-subtle,
+            contents: searchIcon
+          }
+        }
+
+        placeholder = text {
+          width: 100%,
+          fill: S.site.text-subtle,
+          contents: "Search docs…",
+          font-size: 11,
+          font-family: "DM Sans",
+          font-style: "Regular"
+        }
+
+        kbd = frame {
+          fill: S.site.surface,
+          border: {color: S.site.line, width: 1px},
+          corner-radius: 4px,
+          padding: [3px, 5px],
+          layout: {stack: {}},
+          children: [keys],
+
+          keys = text {
+            fill: S.site.text-subtle,
+            contents: "⌘ K",
+            font-size: 9,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+        }
+      }
+
+      nav = frame {
+        layout: {stack: {item-gap: 5px}},
+        children: [c0, c1, c2, c3],
+
+        c0 = frame {
+          layout: {stack: {}},
+          fill: S.site.selected-bg,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.selected-text,
+            contents: "About ToastKit",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "SemiBold"
+          }
+        }
+
+        c1 = frame {
+          layout: {stack: {}},
+          fill: #00000000,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.text-soft,
+            contents: "Get started",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+        }
+
+        c2 = frame {
+          layout: {stack: {}},
+          fill: #00000000,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.text-soft,
+            contents: "AI agents",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+        }
+
+        c3 = frame {
+          layout: {stack: {}},
+          fill: #00000000,
+          corner-radius: 7px,
+          padding: [8px, 10px],
+          children: [label],
+
+          label = text {
+            fill: S.site.text-soft,
+            contents: "Toast messages",
+            font-size: 11,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+        }
+      }
+
+      line = frame {
+        ignore-stack: .true,
+        left: 0px,
+        bottom: 0px,
+        width: 100%,
+        height: 1px,
+        fill: S.site.line
+      }
+    }
+
+    main = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 32px],
+      children: [hero, overview, footer],
+
+      hero = frame {
+        width: 100%,
+        min-height: 565px,
+        layout: {stack: {direction: .column}},
+        padding: [26px, 0px, 42px],
+        children: [breadcrumb, kicker, title, copy, actions, art, rule],
+
+        breadcrumb = frame {
+          layout: {stack: {item-gap: 10px}},
+          children: [a, slash, b],
+
+          a = text {
+            fill: #9a9a94,
+            contents: "DOCUMENTATION",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+
+          slash = text {
+            fill: #d2d2cc,
+            contents: "/",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular"
+          }
+
+          b = text {
+            fill: #9a9a94,
+            contents: "GUIDES",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        kicker = frame {
+          layout: {stack: {align-items: .center, item-gap: 9px}},
+          padding: [35px, 0px, 13px],
+          children: [pulse, label],
+
+          pulse = frame {
+            width: 6px,
+            height: 6px,
+            fill: S.site.note-dot,
+            corner-radius: 100px
+          }
+
+          label = text {
+            fill: #858680,
+            contents: "SWIFTUI · OPEN SOURCE",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            letter-spacing: 10%
+          }
+        }
+
+        title = frame {
+          width: 100%,
+          max-width: 520px,
+          layout: {stack: {direction: .column}},
+          children: [line1, line2],
+
+          line1 = text {
+            fill: S.site.ink,
+            contents: "Notifications that",
+            font-size: 45,
+            font-family: "DM Sans",
+            font-style: "SemiBold",
+            letter-spacing: -5.5%,
+            line-height: 1.06
+          }
+
+          line2 = text {
+            fill: S.site.hero-em,
+            contents: "feel at home.",
+            font-size: 45,
+            font-family: "Playfair Display",
+            font-style: "Medium Italic",
+            letter-spacing: -4%,
+            line-height: 1.06
+          }
+        }
+
+        copy = frame {
+          width: 100%,
+          max-width: 10000px,
+          layout: {stack: {}},
+          padding: [17px, 0px, 22px],
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "A guide to adding thoughtful, stacked toast notifications to your SwiftUI app — with gestures, timing, and style built in.",
+            font-size: 14,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+
+        actions = frame {
+          layout: {stack: {align-items: .center, item-gap: 18px}},
+          children: [primary, version],
+
+          primary = frame {
+            layout: {stack: {align-items: .center}},
+            fill: S.site.primary-button,
+            corner-radius: 7px,
+            padding: [11px, 15px],
+            shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+            children: [label],
+
+            label = text {
+              fill: S.site.primary-button-text,
+              contents: "Start building ↓",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "SemiBold"
+            }
+          }
+
+          version = text {
+            fill: S.site.text-subtle,
+            contents: "iOS 17+ · Swift 5.10",
+            font-size: 10,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            subrange: [{range: [8, 9], fill: #c4c4be}]
+          }
+        }
+
+        art = frame : D.heroArt {
+          ignore-stack: .true,
+          left: 25px,
+          top: 300px
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      overview = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [36px, 0px, 36px],
+        children: [heading, p1, gap, grid, p2, gap2, p3, gap3, callout, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "00",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "PROJECT OVERVIEW",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "About ToastKit",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastKit is an open-source SwiftUI library for stacked, swipeable toast notifications in iOS apps. It handles presentation, timing, gestures and accessibility, while styles and themes let you shape the cards to fit your app.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap = frame {
+          height: 17px
+        }
+
+        grid = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 7px}},
+          padding: [3px, 0px, 20px],
+          children: [row1, row2],
+
+          row1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 7px}},
+            children: [stack, actions],
+
+            stack = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "STACK",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Notifications that stay organized",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "New toasts stack in front, with timing that waits until each card is visible.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            actions = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-amber-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-amber-text,
+                  contents: "ACTIONS",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Gestures with clear choices",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Tap, swipe, or press and hold to reveal named actions before choosing.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+          }
+
+          row2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 7px}},
+            children: [progress, empty],
+
+            progress = frame {
+              width: 100%,
+              layout: {stack: {direction: .column}},
+              fill: S.site.surface-raised,
+              border: {color: S.site.line, width: 1px},
+              corner-radius: 8px,
+              padding: 12px,
+              children: [pill, gap, title, gap2, body],
+
+              pill = frame {
+                layout: {stack: {}},
+                fill: S.site.pill-neutral-bg,
+                corner-radius: 4px,
+                padding: [4px, 6px],
+                children: [label],
+
+                label = text {
+                  fill: S.site.pill-neutral-text,
+                  contents: "PROGRESS",
+                  font-size: 8,
+                  font-family: "DM Mono",
+                  font-style: "Regular",
+                  letter-spacing: 6%
+                }
+              }
+
+              gap = frame {
+                height: 10px
+              }
+
+              title = text {
+                width: 100%,
+                fill: S.site.ink,
+                contents: "Work with a result",
+                font-size: 12,
+                font-family: "DM Sans",
+                font-style: "Bold"
+              }
+
+              gap2 = frame {
+                height: 4px
+              }
+
+              body = text {
+                width: 100%,
+                fill: S.site.text-soft,
+                contents: "Show ongoing work with progress, Cancel and Retry, then turn the same card into its outcome.",
+                font-size: 11,
+                font-family: "DM Sans",
+                font-style: "Regular",
+                line-height: 1.6
+              }
+            }
+
+            empty = frame {
+              width: 100%
+            }
+          }
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Where it is used: the repository includes ToastKitDemo, a sample iOS app that demonstrates the library. No external adopter projects are currently listed.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [0, 17], fill: S.site.ink, font-style: "SemiBold"}, {range: [42, 54], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+        }
+
+        gap2 = frame {
+          height: 17px
+        }
+
+        p3 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastKit supports iOS 17 and later, including iPadOS. It is built for SwiftUI and has no dependencies beyond SwiftUI.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 19px
+        }
+
+        callout = frame {
+          width: 100%,
+          layout: {stack: {item-gap: 12px}},
+          fill: S.site.callout-bg,
+          border: {color: S.site.callout-border, width: 1px},
+          corner-radius: 8px,
+          padding: [14px, 16px],
+          children: [symbol, words],
+
+          symbol = text {
+            fill: #7762bb,
+            contents: "↗",
+            font-size: 15,
+            font-family: "DM Sans",
+            font-style: "Regular"
+          }
+
+          words = text {
+            width: 100%,
+            fill: S.site.text-soft,
+            contents: "Open source on GitHub. Browse the source, releases and demo project in the ToastKit repository.",
+            font-size: 12,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.65,
+            subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "ToastKit · SwiftUI notifications",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+export sizesPage = frame {
+  doc: "Sizes page (/sizes/): a section with a Simulator capture, code, the preset table and the checklist.",
+  meta: {code: "docs/src/components/sections/en/sizes.astro"},
+  left: 3870px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: S.site.page,
+  overflow: .clip,
+  children: [topbar, line, shell],
+
+  topbar = frame : D.topbar {}
+
+  line = frame {
+    width: 100%,
+    height: 1px,
+    fill: S.site.line
+  }
+
+  shell = frame {
+    width: 1240px,
+    layout: {stack: {item-gap: 72px}},
+    padding: [0px, 32px],
+    children: [sidebar, main],
+
+    sidebar = frame : D.sidebar08 {}
+
+    main = frame {
+      width: 800px,
+      layout: {stack: {direction: .column}},
+      padding: [0px, 0px, 56px],
+      children: [sizes, footer],
+
+      sizes = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        padding: [48px, 0px, 43px],
+        children: [heading, p1, gap, capture, code, gap2, p2, gap3, table, checks, rule],
+
+        heading = frame {
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          padding: [0px, 0px, 21px],
+          children: [index, titles],
+
+          index = frame {
+            width: 34px,
+            height: 34px,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: S.site.surface-raised,
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            children: [number],
+
+            number = text {
+              fill: S.site.index-text,
+              contents: "08",
+              font-size: 10,
+              font-family: "DM Mono",
+              font-style: "Regular"
+            }
+          }
+
+          titles = frame {
+            layout: {stack: {direction: .column, item-gap: 4px}},
+            children: [eyebrow, title],
+
+            eyebrow = text {
+              fill: S.site.text-subtle,
+              contents: "SIZE TO FIT",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Medium",
+              letter-spacing: 13%
+            }
+
+            title = text {
+              fill: S.site.ink,
+              contents: "Sizes",
+              font-size: 22,
+              font-family: "DM Sans",
+              font-style: "SemiBold",
+              letter-spacing: -3.5%
+            }
+          }
+        }
+
+        p1 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "ToastMetrics decides how big a card is: its width, padding, type, icon chip, corner radius and line limits. It is separate from the theme and the style, so they combine freely. Choose a preset, or build your own.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8,
+          subrange: [{range: [0, 12], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+        }
+
+        gap = frame {
+          height: 20px
+        }
+
+        capture = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [3px, 0px, 24px],
+          children: [stage, caption],
+
+          stage = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center, justify-content: .center}},
+            fill: {linear-gradient: {angle: 180deg, stops: [stop(0%, S.site.demo-top), stop(100%, S.site.demo-bottom)]}},
+            border: {color: S.site.line, width: 1px},
+            corner-radius: 9px,
+            padding: 20px,
+            children: [shot],
+
+            shot = asset {
+              width: 756px,
+              height: 533px,
+              contents: sizesShot
+            }
+          }
+
+          caption = text {
+            width: 100%,
+            fill: S.site.text-subtle,
+            contents: "Captured from ToastKitDemo on iPhone 18 Pro · iOS 27.2. Open full screenshot ↗",
+            font-size: 10,
+            font-family: "DM Sans",
+            font-style: "Regular",
+            line-height: 1.6,
+            subrange: [{range: [59, 81], fill: S.site.selected-text}]
+          }
+        }
+
+        code = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          fill: S.site.pre-bg,
+          corner-radius: 9px,
+          padding: [20px, 22px],
+          shadow: {drop-shadow: {color: #21211e0b, offset: point(0px, 3px), blur-radius: 10px}},
+          children: [words],
+
+          words = text {
+            width: 100%,
+            fill: S.site.pre-text,
+            contents: "MyScreen()\n    .toasts(toasts)\n    .toastMetrics(.compact)   // .compact, .regular (the default) or .large\n\n// Your own sizes\nMyScreen()\n    .toasts(toasts)\n    .toastMetrics(ToastMetrics(\n        width: .fraction(0.8),\n        cornerRadius: 12,\n        messageLineLimit: 3,\n        progressBarHeight: 6\n    ))\n\n// An explicit width beats the size’s\nMyScreen()\n    .toasts(toasts, width: .fraction(0.9))\n    .toastMetrics(.large)",
+            font-size: 11,
+            font-family: "DM Mono",
+            font-style: "Regular",
+            line-height: 1.85,
+            subrange: [{range: [61, 106], fill: S.site.syntax-comment}, {range: [108, 125], fill: S.site.syntax-comment}, {range: [175, 187], fill: S.site.syntax-type}, {range: [312, 349], fill: S.site.syntax-comment}]
+          }
+        }
+
+        gap2 = frame {
+          height: 18px
+        }
+
+        p2 = text {
+          width: 100%,
+          fill: S.site.text-soft,
+          contents: "Each cell shows the width and the corner radius.",
+          font-size: 13,
+          font-family: "DM Sans",
+          font-style: "Regular",
+          line-height: 1.8
+        }
+
+        gap3 = frame {
+          height: 17px
+        }
+
+        table = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          border: {color: S.site.line, width: 1px},
+          corner-radius: 8px,
+          overflow: .clip,
+          children: [r0, r1, r2, r3],
+
+          r0 = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center}},
+            fill: S.site.surface-soft,
+            padding: [11px, 13px],
+            children: [a, b, line],
+
+            a = text {
+              width: 100%,
+              fill: S.site.text-subtle,
+              contents: "PRESET",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Regular",
+              letter-spacing: 5%
+            }
+
+            b = text {
+              width: 100%,
+              fill: S.site.text-subtle,
+              contents: "IOS",
+              font-size: 9,
+              font-family: "DM Mono",
+              font-style: "Regular",
+              letter-spacing: 5%
+            }
+
+            line = frame {
+              ignore-stack: .true,
+              left: 0px,
+              bottom: 0px,
+              width: 100%,
+              height: 1px,
+              fill: S.site.line
+            }
+          }
+
+          r1 = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center}},
+            fill: #00000000,
+            padding: [11px, 13px],
+            children: [a, b, line],
+
+            a = frame {
+              width: 100%,
+              layout: {stack: {}},
+              children: [code],
+
+              code = frame {
+                fill: S.site.code-bg,
+                corner-radius: 4px,
+                padding: [3px, 5px],
+                layout: {stack: {}},
+                children: [words],
+
+                words = text {
+                  fill: S.site.code-text,
+                  contents: ".compact",
+                  font-size: 11,
+                  font-family: "DM Mono",
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            b = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "50% · 16",
+              font-size: 11,
+              font-family: "DM Sans",
+              font-style: "Regular"
+            }
+
+            line = frame {
+              ignore-stack: .true,
+              left: 0px,
+              bottom: 0px,
+              width: 100%,
+              height: 1px,
+              fill: S.site.line
+            }
+          }
+
+          r2 = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center}},
+            fill: #00000000,
+            padding: [11px, 13px],
+            children: [a, b, line],
+
+            a = frame {
+              width: 100%,
+              layout: {stack: {}},
+              children: [code],
+
+              code = frame {
+                fill: S.site.code-bg,
+                corner-radius: 4px,
+                padding: [3px, 5px],
+                layout: {stack: {}},
+                children: [words],
+
+                words = text {
+                  fill: S.site.code-text,
+                  contents: ".regular",
+                  font-size: 11,
+                  font-family: "DM Mono",
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            b = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "60% · 22",
+              font-size: 11,
+              font-family: "DM Sans",
+              font-style: "Regular"
+            }
+
+            line = frame {
+              ignore-stack: .true,
+              left: 0px,
+              bottom: 0px,
+              width: 100%,
+              height: 1px,
+              fill: S.site.line
+            }
+          }
+
+          r3 = frame {
+            width: 100%,
+            layout: {stack: {align-items: .center}},
+            fill: #00000000,
+            padding: [11px, 13px],
+            children: [a, b],
+
+            a = frame {
+              width: 100%,
+              layout: {stack: {}},
+              children: [code],
+
+              code = frame {
+                fill: S.site.code-bg,
+                corner-radius: 4px,
+                padding: [3px, 5px],
+                layout: {stack: {}},
+                children: [words],
+
+                words = text {
+                  fill: S.site.code-text,
+                  contents: ".large",
+                  font-size: 11,
+                  font-family: "DM Mono",
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            b = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "80% · 28",
+              font-size: 11,
+              font-family: "DM Sans",
+              font-style: "Regular"
+            }
+          }
+        }
+
+        checks = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          padding: [16px, 0px],
+          children: [i0, i1, i2],
+
+          i0 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "The width: passed to .toasts takes precedence over the preset width.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6,
+              subrange: [{range: [4, 10], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}, {range: [21, 28], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+            }
+          }
+
+          i1 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "Theme values for fonts, corner radius and padding take precedence over preset values.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6
+            }
+          }
+
+          i2 = frame {
+            width: 100%,
+            layout: {stack: {item-gap: 8px}},
+            children: [check, words],
+
+            check = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {align-items: .center, justify-content: .center}},
+              fill: S.site.check-bg,
+              corner-radius: 100px,
+              children: [mark],
+
+              mark = text {
+                fill: S.site.check-text,
+                contents: "✓",
+                font-size: 9,
+                font-family: "DM Sans",
+                font-style: "Regular"
+              }
+            }
+
+            words = text {
+              width: 100%,
+              fill: S.site.text-soft,
+              contents: "Dynamic Type stops at accessibility1; adjust it with maximumDynamicTypeSize.",
+              font-size: 12,
+              font-family: "DM Sans",
+              font-style: "Regular",
+              line-height: 1.6,
+              subrange: [{range: [22, 36], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}, {range: [53, 75], font-family: "DM Mono", font-size: 11, fill: S.site.code-text}]
+            }
+          }
+        }
+
+        rule = frame {
+          ignore-stack: .true,
+          left: 0px,
+          bottom: 0px,
+          width: 100%,
+          height: 1px,
+          fill: S.site.line
+        }
+      }
+
+      footer = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .space-between}},
+        padding: [24px, 0px],
+        children: [left, right],
+
+        left = text {
+          fill: S.site.text-subtle,
+          contents: "ToastKit · SwiftUI notifications",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+
+        right = text {
+          fill: S.site.text-subtle,
+          contents: "View source ↗",
+          font-size: 9,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

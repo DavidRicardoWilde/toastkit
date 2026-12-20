@@ -1,0 +1,504 @@
+import "../tokens/colors.elyx" as C
+import "design/assets/icons/layers.svg" as playgroundIcon
+import "design/assets/icons/palette.svg" as stylesIcon
+import "design/assets/icons/format-size.svg" as sizesIcon
+import "design/assets/icons/delete.svg" as dismissalIcon
+import "design/assets/icons/arrow-upward.svg" as progressIcon
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/chevron-right.svg" as chevronIcon
+
+// The iOS demo app's chrome (ToastKitDemo, iOS 26 on iPhone 17 Pro, 402 × 874 pt):
+// a TabView of five NavigationStacks, each a grouped Form with a large title.
+
+export statusBar = frame {
+  doc: "Status bar, 54 pt.",
+  left: 0px,
+  top: 0px,
+  width: 402px,
+  height: 54px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  padding: [18px, 32px, 0px, 48px],
+  children: [time, indicators],
+
+  time = text {
+    fill: C.ios.label,
+    contents: "9:41",
+    font-size: 17,
+    font-family: "SF Pro",
+    font-style: "Semibold"
+  }
+
+  indicators = frame {
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    children: [signal, battery],
+
+    signal = frame {
+      width: 18px,
+      height: 11px,
+      fill: C.ios.label,
+      corner-radius: 2px
+    }
+
+    battery = frame {
+      width: 27px,
+      height: 13px,
+      layout: {stack: {}},
+      border: opacity(C.ios.label, 40%),
+      corner-radius: 4px,
+      padding: 2px,
+      children: level,
+
+      level = frame {
+        width: 100%,
+        height: 100%,
+        fill: C.ios.label,
+        corner-radius: 2px
+      }
+    }
+  }
+}
+
+export largeTitle = frame {
+  doc: "navigationTitle in the large display mode: 34 pt bold.",
+  left: 0px,
+  top: 80px,
+  width: 402px,
+  layout: {stack: {}},
+  padding: [8px, 16px, 8px, 20px],
+  children: title,
+
+  title = text {
+    fill: C.ios.label,
+    contents: "Playground",
+    font-size: 34,
+    font-family: "SF Pro",
+    font-style: "Bold"
+  }
+}
+
+export sectionHeader = frame {
+  doc: "Form section header: footnote, secondary label, uppercase.",
+  left: 0px,
+  top: 160px,
+  width: 370px,
+  layout: {stack: {}},
+  padding: [0px, 20px, 7px],
+  children: label,
+
+  label = text {
+    fill: C.ios.secondary-label,
+    contents: "STACKING",
+    font-size: 13,
+    font-family: "SF Pro",
+    font-style: "Regular"
+  }
+}
+
+export sectionFooter = frame {
+  doc: "Form section footer: footnote, secondary label.",
+  left: 0px,
+  top: 200px,
+  width: 370px,
+  layout: {stack: {}},
+  padding: [7px, 20px, 0px],
+  children: label,
+
+  label = text {
+    width: 100%,
+    fill: C.ios.secondary-label,
+    contents: "Footer",
+    font-size: 13,
+    font-family: "SF Pro",
+    font-style: "Regular"
+  }
+}
+
+export cellGroup = frame {
+  doc: "The rounded group behind a section's rows. Rows add their own separators.",
+  left: 0px,
+  top: 260px,
+  width: 370px,
+  layout: {stack: {direction: .column}},
+  fill: C.ios.cell,
+  corner-radius: 26px,
+  overflow: .clip
+}
+
+@variants(rowButtonIcon, rowDestructive, rowDisabled)
+export rowButton = frame {
+  doc: "A Button in a Form: accent-tinted text, 52 pt row. A separator is drawn under every row but the last.",
+  left: 0px,
+  top: 340px,
+  width: 370px,
+  height: 52px,
+  layout: {stack: {direction: .column, justify-content: .center}},
+  children: [content, separator],
+
+  content = frame {
+    width: 100%,
+    height: 100%,
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    padding: [0px, 20px],
+    children: title,
+
+    title = text {
+      fill: C.ios.accent,
+      contents: "Burst of 4",
+      font-size: 17,
+      font-family: "SF Pro",
+      font-style: "Regular"
+    }
+  }
+
+  separator = frame {
+    width: 100%,
+    height: 0.5px,
+    layout: {stack: {}},
+    padding: [0px, 0px, 0px, 20px],
+    children: line,
+
+    line = frame {
+      width: 100%,
+      height: 0.5px,
+      fill: C.ios.separator
+    }
+  }
+}
+
+export rowButtonIcon = frame : rowButton {
+  doc: "A Button with a Label: the SF Symbol in the accent colour beside the title.",
+  left: 0px,
+  top: 400px,
+
+  content {
+    overrides: [insert(glyph, after = .nil)],
+
+    title {
+      contents: "Normal"
+    }
+
+    glyph = asset {
+      width: 22px,
+      height: 22px,
+      fill: C.ios.accent,
+      contents: infoIcon
+    }
+  }
+}
+
+export rowDestructive = frame : rowButton {
+  doc: "role: .destructive: red text.",
+  left: 0px,
+  top: 460px,
+
+  content {
+    title {
+      fill[0].color: C.ios.destructive,
+      contents: "Dismiss all"
+    }
+  }
+}
+
+export rowDisabled = frame : rowButton {
+  doc: "A disabled button: tertiary label.",
+  left: 0px,
+  top: 520px,
+
+  content {
+    title {
+      fill[0].color: C.ios.tertiary-label,
+      contents: "Bring back postponed (0)"
+    }
+  }
+}
+
+export rowText = frame : rowButton {
+  doc: "Plain text in a Form row.",
+  left: 0px,
+  top: 580px,
+
+  content {
+    title {
+      fill[0].color: C.ios.secondary-label,
+      contents: "Tap or swipe a toast."
+    }
+  }
+}
+
+@variants(toggleOn)
+export toggle = frame {
+  doc: "Toggle, off. Turn on with toggleOn.",
+  left: 0px,
+  top: 640px,
+  width: 64px,
+  height: 28px,
+  fill: C.ios.switch-off,
+  corner-radius: 100px,
+  children: knob,
+
+  knob = frame {
+    left: 2px,
+    top: 2px,
+    width: 38px,
+    height: 24px,
+    fill: C.ios.switch-knob,
+    corner-radius: 100px,
+    shadow: {drop-shadow: {color: #00000026, offset: point(0px, 2px), blur-radius: 6px}}
+  }
+}
+
+export toggleOn = frame : toggle {
+  top: 640px,
+  left: 80px,
+  fill[0].color: C.ios.switch-on,
+
+  knob {
+    left: 24px
+  }
+}
+
+export rowToggle = frame : rowButton {
+  doc: "A Toggle row: label and switch.",
+  left: 0px,
+  top: 700px,
+
+  content {
+    layout: {stack: {align-items: .center, justify-content: .space-between}},
+    padding: [0px, 16px, 0px, 20px],
+    overrides: [insert(switch, after = rowButton.content.title)],
+
+    title {
+      fill[0].color: C.ios.label,
+      contents: "Show the track as a swipe starts"
+    }
+
+    switch = frame : toggle {}
+  }
+}
+
+export segment = frame {
+  doc: "One segment of a segmented Picker, unselected.",
+  left: 0px,
+  top: 760px,
+  width: 100%,
+  height: 100%,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  corner-radius: 100px,
+  children: label,
+
+  label = text {
+    fill: C.ios.label,
+    contents: "Plain",
+    font-size: 14,
+    font-family: "SF Pro",
+    font-style: "Medium"
+  }
+}
+
+export segmentSelected = frame : segment {
+  doc: "The selected segment: a white thumb.",
+  top: 760px,
+  left: 120px,
+  width: 100px,
+  height: 30px,
+  fill: C.ios.segmented-thumb,
+  shadow: {drop-shadow: {color: #0000001f, offset: point(0px, 2px), blur-radius: 6px}},
+
+  label {
+    contents: "Glass",
+    font-style: "Semibold"
+  }
+}
+
+export segmented = frame {
+  doc: "pickerStyle(.segmented) in a Form row.",
+  left: 0px,
+  top: 820px,
+  width: 370px,
+  height: 56px,
+  layout: {stack: {align-items: .center}},
+  padding: [0px, 16px],
+  children: track,
+
+  track = frame {
+    width: 100%,
+    height: 36px,
+    layout: {stack: {align-items: .center}},
+    fill: C.ios.segmented-track,
+    corner-radius: 100px,
+    padding: 3px
+  }
+}
+
+export rowPicker = frame : rowButton {
+  doc: "A menu-style Picker in a Form: the label, then the value and an up-down chevron in secondary.",
+  left: 0px,
+  top: 900px,
+
+  content {
+    layout: {stack: {align-items: .center, justify-content: .space-between}},
+    overrides: [insert(value, after = rowButton.content.title)],
+
+    title {
+      fill[0].color: C.ios.label,
+      contents: "Scope"
+    }
+
+    value = text {
+      fill: C.ios.secondary-label,
+      contents: "On screen ⌃⌄",
+      font-size: 17,
+      font-family: "SF Pro",
+      font-style: "Regular"
+    }
+  }
+}
+
+export tabItem = frame {
+  doc: "A tab: icon over label. Unselected.",
+  left: 0px,
+  top: 980px,
+  width: 72px,
+  height: 54px,
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 1px
+    }
+  },
+  corner-radius: 100px,
+  children: [glyph, name],
+
+  glyph = asset {
+    width: 24px,
+    height: 24px,
+    fill: C.ios.tab-unselected,
+    contents: playgroundIcon
+  }
+
+  name = text {
+    fill: C.ios.tab-unselected,
+    contents: "Playground",
+    font-size: 10,
+    font-family: "SF Pro",
+    font-style: "Medium"
+  }
+}
+
+export tabBar = frame {
+  doc: "The floating Liquid Glass tab bar: Playground, Styles, Sizes, Dismissal and Progress. The selected tab sits on a pill in the accent colour.",
+  left: 0px,
+  top: 1060px,
+  width: 370px,
+  height: 62px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  fill: {color: C.ios.tab-glass, blur-radius: 24px},
+  border: C.ios.tab-glass-stroke,
+  shadow: {drop-shadow: {color: #00000014, offset: point(0px, 6px), blur-radius: 18px}},
+  corner-radius: 100px,
+  padding: 4px,
+  children: [playground, styles, sizes, dismissal, progress],
+
+  playground = frame : tabItem {
+    fill: C.ios.tab-selected,
+
+    glyph {
+      fill[0].color: C.ios.accent
+    }
+
+    name {
+      fill[0].color: C.ios.accent
+    }
+  }
+
+  styles = frame : tabItem {
+    glyph {
+      contents: stylesIcon
+    }
+
+    name {
+      contents: "Styles"
+    }
+  }
+
+  sizes = frame : tabItem {
+    glyph {
+      contents: sizesIcon
+    }
+
+    name {
+      contents: "Sizes"
+    }
+  }
+
+  dismissal = frame : tabItem {
+    glyph {
+      contents: dismissalIcon
+    }
+
+    name {
+      contents: "Dismissal"
+    }
+  }
+
+  progress = frame : tabItem {
+    glyph {
+      contents: progressIcon
+    }
+
+    name {
+      contents: "Progress"
+    }
+  }
+}
+
+export homeIndicator = frame {
+  left: 0px,
+  top: 1140px,
+  width: 402px,
+  height: 34px,
+  layout: {stack: {justify-content: .center, align-items: .end}},
+  padding: [0px, 0px, 8px],
+  children: bar,
+
+  bar = frame {
+    width: 139px,
+    height: 5px,
+    fill: C.ios.home-indicator,
+    corner-radius: 100px
+  }
+}
+
+export filledButton = frame {
+  doc: "buttonStyle(.borderedProminent).",
+  left: 0px,
+  top: 1200px,
+  height: 34px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: C.ios.accent,
+  corner-radius: 100px,
+  padding: [0px, 14px],
+  children: label,
+
+  label = text {
+    fill: #ffffff,
+    contents: "Show in all",
+    font-size: 15,
+    font-family: "SF Pro",
+    font-style: "Semibold"
+  }
+}
+
+export borderedButton = frame : filledButton {
+  doc: "buttonStyle(.bordered).",
+  top: 1200px,
+  left: 140px,
+  fill[0].color: C.ios.bordered-button,
+
+  label {
+    fill[0].color: C.ios.accent,
+    contents: "Dismiss all"
+  }
+}

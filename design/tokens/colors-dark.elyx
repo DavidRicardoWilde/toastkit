@@ -1,0 +1,39 @@
+import "./colors.elyx" as base
+
+@context(appearance="dark")
+file {}
+
+export toastDark = tokens : base.toast {
+  text-primary: #ffffff,
+  text-secondary: #ebebf599,
+  material: #2a2a2deb,
+  surface-fill: #ffffff0a,
+  opaque-surface-fill: #1c1c1e,
+  border-subtle: #ffffff40,
+  lifted-material: #2a2a2d99,
+  tint-normal: #ebebf599,
+  tint-warning: #ff9f0a,
+  tint-error: #ff453a,
+  tint-notification: #0a84ff,
+  action-destructive: #ff453a,
+  action-standard: #5e5ce6,
+  action-subdued: #8e8e93,
+  action-destructive-label: #a60c01,
+  action-standard-label: #05038d,
+  action-subdued-label: #35353a
+}
+
+// iOS resolves the system colours for dark; Android's demo keeps the light hex values.
+export brandDark = tokens : base.brand {
+  tint-normal: #40c8e0,
+  tint-warning: #ffd60a,
+  tint-error: #ff375f,
+  tint-notification: #bf5af2
+}
+
+export bannerDark = tokens : base.banner {
+  normal: #5e5ce6,
+  warning: #ff9f0a,
+  error: #ff453a,
+  notification: #40c8e0
+}

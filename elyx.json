@@ -1,0 +1,32 @@
+{
+  "name": "ToastKit",
+  "assets": {
+    "include": [
+      "design/assets",
+      "docs/public"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "design/assets/fonts"
+    ]
+  },
+  "files": {
+    "include": [
+      "design"
+    ],
+    "exclude": [
+      "**/.*"
+    ]
+  },
+  "defaults": {
+    "text": {
+      "font": {
+        "family": "Inter"
+      }
+    }
+  },
+  "color": {
+    "encoding": "hex"
+  }
+}

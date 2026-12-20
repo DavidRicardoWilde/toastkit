@@ -1,0 +1,812 @@
+import "design/tokens/fonts.elyx" as F
+import "design/components/card.elyx" as K
+import "design/components/progress.elyx" as PR
+import "design/assets/icons/sync.svg" as syncIcon
+
+// watchOS demo (ToastKitDemoWatch), Apple Watch 46 mm (208 × 248 pt), always dark.
+// Every ToastMetrics preset is full width on the watch; regular is shown.
+
+@with-context(appearance="dark")
+file {}
+
+export watchList = frame {
+  doc: "The watch demo's List: Present, Stack, Actions, Placement, Size, Dismiss and Progress sections. Toasts are always full width on the watch.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 0px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, r3, r4],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Present",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Normal",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Warning",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r3 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Error",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r4 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Notification",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+}
+
+export watchSaved = frame {
+  doc: "'Normal' tapped: Saved, regular metrics, full width at the bottom.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 288px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, r3, r4, toast],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Present",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Normal",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Warning",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r3 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Error",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r4 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Notification",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  toast = frame : K.glassCard {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px
+
+    content {
+      title {
+        contents: "Saved"
+      }
+
+      message {
+        display: .none
+      }
+    }
+  }
+}
+
+export watchBurst = frame {
+  doc: "'Burst of three': New message in front, Battery low and Synced behind.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 576px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, r3, back2, back1, toast],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Stack",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Burst of three",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #ff453a,
+      contents: "Dismiss all",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r3 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #ffffff4d,
+      contents: "Bring back postponed (0)",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  back2 = frame : K.glassCard {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px
+
+    content {
+      title {
+        contents: "Synced"
+      }
+
+      message {
+        display: .none
+      }
+    }
+  }
+  back1 = frame : K.glassWarning {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px
+
+    content {
+      title {
+        contents: "Battery low"
+      }
+
+      message {
+        display: .none
+      }
+    }
+  }
+  toast = frame : K.glassNotification {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px
+
+    content {
+      title {
+        contents: "New message"
+      }
+
+      message {
+        display: .none
+      }
+    }
+  }
+}
+
+export watchTop = frame {
+  doc: "Placement Top: the card hangs below the time.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 864px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, r3, toast],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Placement",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #ffffff,
+      contents: "Placement: Top",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Size",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r3 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #ffffff,
+      contents: "Size: Regular",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  toast = frame : K.glassWarning {
+    ignore-stack: .true,
+    left: 6px,
+    top: 30px,
+    width: 196px
+
+    content {
+      title {
+        contents: "Battery low"
+      }
+
+      message {
+        display: .none
+      }
+    }
+  }
+}
+
+export watchUndo = frame {
+  doc: "'Tap to undo': Moved to Trash; tapping runs Undo and the list shows 'Last: Undo'.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 1152px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, r3, toast],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Actions",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Swipe left or right",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Swipe up or down",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r3 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Tap to undo",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  toast = frame : K.glassTappable {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px
+
+    content {
+      title {
+        contents: "Moved to Trash"
+      }
+
+      message {
+        display: .none
+      }
+    }
+  }
+}
+
+export watchProgress = frame {
+  doc: "'Sync workout': starts as Connecting…, then fills. Cancel is on the card.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 1440px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, toast],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Progress",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Sync workout",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Sync, then fail",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  toast = frame : PR.progressCard {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px,
+
+    glyph {
+      symbol {
+        contents: syncIcon
+      }
+    }
+
+    content {
+      titleRow {
+        title {
+          contents: "Sy…"
+        }
+      }
+
+      message {
+        display: .none
+      }
+
+      detail {
+        display: .none
+      }
+    }
+  }
+}
+
+export watchFailed = frame {
+  doc: "'Sync, then fail': the card turns red with the failure result.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemoWatch/WatchContentView.swift"},
+  left: 1728px,
+  top: 0px,
+  width: 208px,
+  height: 248px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  fill: #000000,
+  corner-radius: 48px,
+  overflow: .clip,
+  padding: [30px, 6px, 0px],
+  children: [time, title, r0, r1, r2, toast],
+
+  time = text {
+    ignore-stack: .true,
+    right: 14px,
+    top: 6px,
+    fill: #ffffff,
+    contents: "10:09",
+    font-size: 15,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  title = text {
+    width: 100%,
+    fill: #ffffff,
+    contents: "ToastKit",
+    font-size: 19,
+    font-family: F.fonts.text,
+    font-style: F.fonts.bold
+  }
+  r0 = text {
+    width: 100%,
+    fill: #ffffff99,
+    contents: "Progress",
+    font-size: 13,
+    font-family: F.fonts.text,
+    font-style: F.fonts.semibold
+  }
+  r1 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Sync workout",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  r2 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    fill: #222223,
+    corner-radius: 22px,
+    padding: [0px, 14px],
+    children: label,
+
+    label = text {
+      width: 100%,
+      fill: #3c9bff,
+      contents: "Sync, then fail",
+      font-size: 16,
+      font-family: F.fonts.text,
+      font-style: F.fonts.regular
+    }
+  }
+  toast = frame : K.glassError {
+    ignore-stack: .true,
+    left: 6px,
+    bottom: 12px,
+    width: 196px
+
+    content {
+      title {
+        contents: "Sync failed"
+      }
+
+      message {
+        contents: "Try again from your phone."
+      }
+    }
+  }
+}

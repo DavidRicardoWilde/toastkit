@@ -1,0 +1,269 @@
+import "./screens/playground.elyx" as Playground
+import "./screens/styles.elyx" as Styles
+import "./screens/sizes.elyx" as Sizes
+import "./screens/dismissal.elyx" as Dismissal
+import "./screens/progress.elyx" as Progress
+
+@with-context(platform="android")
+playgroundLight = frame : Playground.playground {
+  left: 0px,
+  top: 0px
+}
+
+@with-context(platform="android")
+playgroundTopLight = frame : Playground.playgroundTop {
+  left: 532px,
+  top: 0px
+}
+
+@with-context(platform="android")
+playgroundHoldLight = frame : Playground.playgroundHold {
+  left: 1064px,
+  top: 0px
+}
+
+@with-context(platform="android")
+playgroundArmedLight = frame : Playground.playgroundArmed {
+  left: 1596px,
+  top: 0px
+}
+
+@with-context(platform="android")
+playgroundVerticalLight = frame : Playground.playgroundVertical {
+  left: 2128px,
+  top: 0px
+}
+
+@with-context(platform="android")
+playgroundTapLight = frame : Playground.playgroundTap {
+  left: 2660px,
+  top: 0px
+}
+
+@with-context(platform="android", appearance="dark")
+playgroundDark = frame : Playground.playground {
+  left: 0px,
+  top: 1743px
+}
+
+@with-context(platform="android", appearance="dark")
+playgroundTopDark = frame : Playground.playgroundTop {
+  left: 532px,
+  top: 1743px
+}
+
+@with-context(platform="android", appearance="dark")
+playgroundHoldDark = frame : Playground.playgroundHold {
+  left: 1064px,
+  top: 1743px
+}
+
+@with-context(platform="android", appearance="dark")
+playgroundArmedDark = frame : Playground.playgroundArmed {
+  left: 1596px,
+  top: 1743px
+}
+
+@with-context(platform="android", appearance="dark")
+playgroundVerticalDark = frame : Playground.playgroundVertical {
+  left: 2128px,
+  top: 1743px
+}
+
+@with-context(platform="android", appearance="dark")
+playgroundTapDark = frame : Playground.playgroundTap {
+  left: 2660px,
+  top: 1743px
+}
+
+@with-context(platform="android")
+stylesLight = frame : Styles.styles {
+  left: 0px,
+  top: 3486px
+}
+
+@with-context(platform="android")
+stylesPlainLight = frame : Styles.stylesPlain {
+  left: 532px,
+  top: 3486px
+}
+
+@with-context(platform="android")
+stylesCustomLight = frame : Styles.stylesCustom {
+  left: 1064px,
+  top: 3486px
+}
+
+@with-context(platform="android")
+stylesBrandLight = frame : Styles.stylesBrand {
+  left: 1596px,
+  top: 3486px
+}
+
+@with-context(platform="android")
+stylesCompactLight = frame : Styles.stylesCompact {
+  left: 2128px,
+  top: 3486px
+}
+
+@with-context(platform="android")
+stylesLargeLight = frame : Styles.stylesLarge {
+  left: 2660px,
+  top: 3486px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesDark = frame : Styles.styles {
+  left: 0px,
+  top: 4703px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesPlainDark = frame : Styles.stylesPlain {
+  left: 532px,
+  top: 4703px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCustomDark = frame : Styles.stylesCustom {
+  left: 1064px,
+  top: 4703px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesBrandDark = frame : Styles.stylesBrand {
+  left: 1596px,
+  top: 4703px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesCompactDark = frame : Styles.stylesCompact {
+  left: 2128px,
+  top: 4703px
+}
+
+@with-context(platform="android", appearance="dark")
+stylesLargeDark = frame : Styles.stylesLarge {
+  left: 2660px,
+  top: 4703px
+}
+
+@with-context(platform="android")
+sizesLight = frame : Sizes.sizes {
+  left: 0px,
+  top: 5920px
+}
+
+@with-context(platform="android")
+sizesShownLight = frame : Sizes.sizesShown {
+  left: 532px,
+  top: 5920px
+}
+
+@with-context(platform="android")
+sizesExplicitLight = frame : Sizes.sizesExplicit {
+  left: 1064px,
+  top: 5920px
+}
+
+@with-context(platform="android", appearance="dark")
+sizesDark = frame : Sizes.sizes {
+  left: 0px,
+  top: 6938px
+}
+
+@with-context(platform="android", appearance="dark")
+sizesShownDark = frame : Sizes.sizesShown {
+  left: 532px,
+  top: 6938px
+}
+
+@with-context(platform="android", appearance="dark")
+sizesExplicitDark = frame : Sizes.sizesExplicit {
+  left: 1064px,
+  top: 6938px
+}
+
+@with-context(platform="android")
+dismissalLight = frame : Dismissal.dismissal {
+  left: 0px,
+  top: 7956px
+}
+
+@with-context(platform="android")
+dismissalSlideLight = frame : Dismissal.dismissalSlide {
+  left: 532px,
+  top: 7956px
+}
+
+@with-context(platform="android", appearance="dark")
+dismissalDark = frame : Dismissal.dismissal {
+  left: 0px,
+  top: 9757px
+}
+
+@with-context(platform="android", appearance="dark")
+dismissalSlideDark = frame : Dismissal.dismissalSlide {
+  left: 532px,
+  top: 9757px
+}
+
+@with-context(platform="android")
+progressLight = frame : Progress.progress {
+  left: 0px,
+  top: 11558px
+}
+
+@with-context(platform="android")
+progressConfirmLight = frame : Progress.progressConfirm {
+  left: 532px,
+  top: 11558px
+}
+
+@with-context(platform="android")
+progressCancellingLight = frame : Progress.progressCancelling {
+  left: 1064px,
+  top: 11558px
+}
+
+@with-context(platform="android")
+progressFailedLight = frame : Progress.progressFailed {
+  left: 1596px,
+  top: 11558px
+}
+
+@with-context(platform="android")
+progressDoneLight = frame : Progress.progressDone {
+  left: 2128px,
+  top: 11558px
+}
+
+@with-context(platform="android", appearance="dark")
+progressDark = frame : Progress.progress {
+  left: 0px,
+  top: 12801px
+}
+
+@with-context(platform="android", appearance="dark")
+progressConfirmDark = frame : Progress.progressConfirm {
+  left: 532px,
+  top: 12801px
+}
+
+@with-context(platform="android", appearance="dark")
+progressCancellingDark = frame : Progress.progressCancelling {
+  left: 1064px,
+  top: 12801px
+}
+
+@with-context(platform="android", appearance="dark")
+progressFailedDark = frame : Progress.progressFailed {
+  left: 1596px,
+  top: 12801px
+}
+
+@with-context(platform="android", appearance="dark")
+progressDoneDark = frame : Progress.progressDone {
+  left: 2128px,
+  top: 12801px
+}

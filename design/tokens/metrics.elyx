@@ -1,0 +1,102 @@
+// ToastMetrics presets (Sources/ToastKit/ToastMetrics.swift, android/.../ToastMetrics.kt).
+// iOS and Android share every value. Fonts are the default Dynamic Type sizes the presets
+// name (Android spells them out in sp): caption2 11, caption 12, footnote 13,
+// subheadline 15, callout 16, body 17.
+
+export regular = tokens {
+  padding-v: 14px,
+  padding-h: 16px,
+  glyph: 30px,
+  // The symbol inside the chip: side × 0.52.
+  glyph-symbol: 15.6px,
+  glyph-gap: 12px,
+  text-gap: 3px,
+  radius: 22px,
+  bar: 4px,
+  progress-gap: 8px,
+  button: 28px,
+  // side × 0.46
+  button-symbol: 12.9px,
+  // How far each buried card peeks: (top + bottom padding) / 2.
+  peek: 14px
+}
+
+export compact = tokens {
+  padding-v: 10px,
+  padding-h: 12px,
+  glyph: 24px,
+  glyph-symbol: 12.5px,
+  glyph-gap: 8px,
+  text-gap: 2px,
+  radius: 16px,
+  bar: 3px,
+  progress-gap: 8px,
+  button: 28px,
+  button-symbol: 12.9px,
+  peek: 10px
+}
+
+export large = tokens {
+  padding-v: 18px,
+  padding-h: 20px,
+  glyph: 38px,
+  glyph-symbol: 19.8px,
+  glyph-gap: 14px,
+  text-gap: 4px,
+  radius: 28px,
+  bar: 6px,
+  progress-gap: 8px,
+  button: 28px,
+  button-symbol: 12.9px,
+  peek: 18px
+}
+
+// Font sizes per preset. Weights: title medium (large semibold), action title bold,
+// action subtitle medium.
+export regularType = tokens {
+  title: 16,
+  message: 13,
+  action-title: 12,
+  action-subtitle: 11
+}
+
+export compactType = tokens {
+  title: 13,
+  message: 12,
+  action-title: 11,
+  action-subtitle: 11
+}
+
+export largeType = tokens {
+  title: 17,
+  message: 15,
+  action-title: 13,
+  action-subtitle: 12
+}
+
+// The stack and the press-and-hold track (ToastDepthStyle, ToastTrackGeometry).
+export stack = tokens {
+  // ToastTheme.edgeInset: gap between the stack and the edge it hangs from.
+  edge-inset: 8px,
+  // Depth 1 and 2 opacity (1 − 0.16 × depth) and scale (1 − 0.05 × depth).
+  depth1-opacity: 0.84,
+  depth2-opacity: 0.68,
+  depth1-scale: 0.95,
+  depth2-scale: 0.9,
+  // Buried cards get a hair of defocus.
+  buried-blur: 1.4px,
+  // Track: arc radius 900, band 72 thick, track 114 tall, lifted card at half size
+  // 44 pt off the stack's edge, labels 16 pt further.
+  track-radius: 900px,
+  track-band: 72px,
+  track-height: 114px,
+  track-rise: 44px,
+  track-label-lift: 16px,
+  // Vertical track reach.
+  vertical-reach: 104px
+}
+
+// Corner radius 14 and title .headline (17 semibold) in the demo's Brand theme.
+export brandMetrics = tokens {
+  radius: 14px
+}

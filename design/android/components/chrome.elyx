@@ -1,0 +1,499 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+
+import "../tokens/colors.elyx" as C
+import "design/assets/icons/list.svg" as playgroundIcon
+import "design/assets/icons/create.svg" as stylesIcon
+import "design/assets/icons/settings.svg" as sizesIcon
+import "design/assets/icons/delete.svg" as dismissalIcon
+import "design/assets/icons/retry.svg" as progressIcon
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/success.svg" as checkIcon
+
+// The Android demo app's chrome (android/demo): a Scaffold with a TopAppBar, a
+// NavigationBar of five tabs and DemoForm.kt's grouped form. 412 × 915 dp phone,
+// edge to edge, Material 3.
+
+export statusBar = frame {
+  doc: "Status bar, edge to edge.",
+  left: 0px,
+  top: 0px,
+  width: 412px,
+  height: 40px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  padding: [8px, 24px, 0px],
+  children: [time, indicators],
+
+  time = text {
+    fill: C.material.on-surface,
+    contents: "9:41",
+    font-size: 14,
+    font-family: "Roboto",
+    font-style: "Medium"
+  }
+
+  indicators = frame {
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    children: [signal, battery],
+
+    signal = frame {
+      width: 14px,
+      height: 14px,
+      fill: C.material.on-surface,
+      corner-radius: 2px
+    }
+
+    battery = frame {
+      width: 9px,
+      height: 15px,
+      fill: C.material.on-surface,
+      corner-radius: 2px
+    }
+  }
+}
+
+export topAppBar = frame {
+  doc: "TopAppBar: the tab's title, titleLarge (22 sp), on the surface colour.",
+  left: 0px,
+  top: 60px,
+  width: 412px,
+  height: 64px,
+  layout: {stack: {align-items: .center}},
+  padding: [0px, 16px],
+  children: title,
+
+  title = text {
+    fill: C.material.on-surface,
+    contents: "Playground",
+    font-size: 22,
+    font-family: "Roboto",
+    font-style: "Regular"
+  }
+}
+
+export sectionHeader = frame {
+  doc: "FormSection header: labelMedium (12 sp medium), uppercase, onSurfaceVariant, 16 dp in.",
+  left: 0px,
+  top: 140px,
+  width: 380px,
+  layout: {stack: {}},
+  padding: [0px, 16px, 6px],
+  children: label,
+
+  label = text {
+    fill: C.material.on-surface-variant,
+    contents: "STACKING",
+    font-size: 12,
+    font-family: "Roboto",
+    font-style: "Medium",
+    letter-spacing: 4%
+  }
+}
+
+export sectionFooter = frame {
+  doc: "FormSection footer: bodySmall (12 sp), onSurfaceVariant.",
+  left: 0px,
+  top: 180px,
+  width: 380px,
+  layout: {stack: {}},
+  padding: [6px, 16px, 0px],
+  children: label,
+
+  label = text {
+    width: 100%,
+    fill: C.material.on-surface-variant,
+    contents: "Footer",
+    font-size: 12,
+    font-family: "Roboto",
+    font-style: "Regular"
+  }
+}
+
+export card = frame {
+  doc: "Filled Card holding a section's rows: surfaceContainerHighest, 12 dp corners.",
+  left: 0px,
+  top: 240px,
+  width: 380px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface-container-highest,
+  corner-radius: 12px,
+  overflow: .clip
+}
+
+@variants(rowButtonIcon, rowDestructive, rowDisabled, rowText)
+export rowButton = frame {
+  doc: "FormButton: bodyLarge (16 sp) in primary, 48 dp minimum, 16 × 12 dp padding.",
+  left: 0px,
+  top: 320px,
+  width: 380px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  padding: [12px, 16px],
+  children: title,
+
+  title = text {
+    fill: C.material.primary,
+    contents: "Burst of 4",
+    font-size: 16,
+    font-family: "Roboto",
+    font-style: "Regular"
+  }
+}
+
+export rowButtonIcon = frame : rowButton {
+  doc: "FormButton with an icon: 20 dp, primary, 12 dp before the title.",
+  left: 0px,
+  top: 380px,
+  overrides: [insert(glyph, after = .nil)],
+
+  title {
+    contents: "Normal"
+  }
+
+  glyph = asset {
+    width: 20px,
+    height: 20px,
+    fill: C.material.primary,
+    contents: infoIcon
+  }
+}
+
+export rowDestructive = frame : rowButton {
+  doc: "destructive = true: the error colour.",
+  left: 0px,
+  top: 440px,
+
+  title {
+    fill[0].color: C.material.error,
+    contents: "Dismiss all"
+  }
+}
+
+export rowDisabled = frame : rowButton {
+  doc: "enabled = false: 38% alpha.",
+  left: 0px,
+  top: 500px,
+  opacity: 0.38,
+
+  title {
+    contents: "Bring back postponed (0)"
+  }
+}
+
+export rowText = frame : rowButton {
+  doc: "FormText: bodyMedium (14 sp), onSurfaceVariant when secondary.",
+  left: 0px,
+  top: 560px,
+
+  title {
+    fill[0].color: C.material.on-surface-variant,
+    contents: "Tap or swipe a toast.",
+    font-size: 14
+  }
+}
+
+@variants(switchOn)
+export switchOff = frame {
+  doc: "M3 Switch, off: outlined track, small outline thumb.",
+  left: 0px,
+  top: 620px,
+  width: 52px,
+  height: 32px,
+  fill: C.material.surface-container-highest,
+  border: {color: C.material.outline, width: 2px},
+  corner-radius: 100px,
+  children: thumb,
+
+  thumb = frame {
+    left: 8px,
+    top: 8px,
+    width: 16px,
+    height: 16px,
+    fill: C.material.outline,
+    corner-radius: 100px
+  }
+}
+
+export switchOn = frame : switchOff {
+  doc: "M3 Switch, on: primary track, 24 dp onPrimary thumb.",
+  top: 620px,
+  left: 80px,
+  fill[0].color: C.material.primary,
+  border[0].color: C.material.primary,
+
+  thumb {
+    left: 24px,
+    top: 4px,
+    width: 24px,
+    height: 24px,
+    fill[0].color: C.material.on-primary
+  }
+}
+
+export rowToggle = frame {
+  doc: "FormToggle: bodyLarge title and a Switch, 16 × 8 dp padding.",
+  left: 0px,
+  top: 680px,
+  width: 380px,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  padding: [8px, 16px],
+  children: [title, switch],
+
+  title = text {
+    width: 100%,
+    fill: C.material.on-surface,
+    contents: "Show the track as a swipe starts",
+    font-size: 16,
+    font-family: "Roboto",
+    font-style: "Regular"
+  }
+
+  switch = frame : switchOff {}
+}
+
+export segment = frame {
+  doc: "One SegmentedButton, unselected: outlined, labelLarge.",
+  left: 0px,
+  top: 760px,
+  width: 100%,
+  height: 40px,
+  layout: {stack: {justify-content: .center, align-items: .center, item-gap: 8px}},
+  border: {color: C.material.outline, width: 1px},
+  children: label,
+
+  label = text {
+    fill: C.material.on-surface,
+    contents: "Plain",
+    font-size: 14,
+    font-family: "Roboto",
+    font-style: "Medium"
+  }
+}
+
+export segmentSelected = frame : segment {
+  doc: "The selected SegmentedButton: secondaryContainer with a check.",
+  top: 760px,
+  left: 140px,
+  width: 120px,
+  fill: C.material.secondary-container,
+  overrides: [insert(check, after = .nil)],
+
+  label {
+    fill[0].color: C.material.on-secondary-container
+  }
+
+  check = asset {
+    width: 18px,
+    height: 18px,
+    fill: C.material.on-secondary-container,
+    contents: checkIcon
+  }
+}
+
+export segmented = frame {
+  doc: "FormSegmented: a SingleChoiceSegmentedButtonRow, 12 × 10 dp padding. The first and last segments round their outer corners fully.",
+  left: 0px,
+  top: 820px,
+  width: 380px,
+  layout: {stack: {}},
+  padding: [10px, 12px],
+  children: row,
+
+  row = frame {
+    width: 100%,
+    layout: {stack: {}},
+    corner-radius: 100px,
+    overflow: .clip
+  }
+}
+
+export rowChoice = frame {
+  doc: "FormChoiceList row: a radio-style choice, ✓ in primary on the selected one.",
+  left: 0px,
+  top: 900px,
+  width: 380px,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  padding: [12px, 16px],
+  children: [title, check],
+
+  title = text {
+    fill: C.material.on-surface,
+    contents: "Toward edge",
+    font-size: 16,
+    font-family: "Roboto",
+    font-style: "Regular"
+  }
+
+  check = text {
+    fill: C.material.primary,
+    contents: "✓",
+    font-size: 16,
+    font-family: "Roboto",
+    font-style: "Regular",
+    display: .hidden
+  }
+}
+
+export navItem = frame {
+  doc: "NavigationBarItem, unselected: 24 dp icon in a 64 × 32 indicator slot, labelMedium below.",
+  left: 0px,
+  top: 960px,
+  width: 76px,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: 4px
+    }
+  },
+  children: [indicator, name],
+
+  indicator = frame {
+    width: 64px,
+    height: 32px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    corner-radius: 100px,
+    children: glyph,
+
+    glyph = asset {
+      width: 24px,
+      height: 24px,
+      fill: C.material.on-surface-variant,
+      contents: playgroundIcon
+    }
+  }
+
+  name = text {
+    fill: C.material.on-surface-variant,
+    contents: "Playground",
+    font-size: 12,
+    font-family: "Roboto",
+    font-style: "Medium"
+  }
+}
+
+export navBar = frame {
+  doc: "NavigationBar: surfaceContainer, 80 dp plus the gesture inset. Playground, Styles, Sizes, Dismissal, Progress.",
+  left: 0px,
+  top: 1040px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface-container,
+  children: [items, gesture],
+
+  items = frame {
+    width: 100%,
+    height: 80px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding: [12px, 8px, 16px],
+    children: [playground, styles, sizes, dismissal, progress],
+
+    playground = frame : navItem {
+      indicator {
+        fill: C.material.secondary-container,
+
+        glyph {
+          fill[0].color: C.material.on-secondary-container
+        }
+      }
+
+      name {
+        fill[0].color: C.material.on-surface
+      }
+    }
+
+    styles = frame : navItem {
+      indicator {
+        glyph {
+          contents: stylesIcon
+        }
+      }
+
+      name {
+        contents: "Styles"
+      }
+    }
+
+    sizes = frame : navItem {
+      indicator {
+        glyph {
+          contents: sizesIcon
+        }
+      }
+
+      name {
+        contents: "Sizes"
+      }
+    }
+
+    dismissal = frame : navItem {
+      indicator {
+        glyph {
+          contents: dismissalIcon
+        }
+      }
+
+      name {
+        contents: "Dismissal"
+      }
+    }
+
+    progress = frame : navItem {
+      indicator {
+        glyph {
+          contents: progressIcon
+        }
+      }
+
+      name {
+        contents: "Progress"
+      }
+    }
+  }
+
+  gesture = frame {
+    width: 100%,
+    height: 24px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: handle,
+
+    handle = frame {
+      width: 108px,
+      height: 4px,
+      fill: C.material.on-surface,
+      corner-radius: 100px
+    }
+  }
+}
+
+export filledButton = frame {
+  doc: "Button (filled): primary, labelLarge.",
+  left: 0px,
+  top: 1180px,
+  height: 40px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: C.material.primary,
+  corner-radius: 100px,
+  padding: [0px, 24px],
+  children: label,
+
+  label = text {
+    fill: C.material.on-primary,
+    contents: "Show in all",
+    font-size: 14,
+    font-family: "Roboto",
+    font-style: "Medium"
+  }
+}
+
+export outlinedButton = frame : filledButton {
+  doc: "OutlinedButton.",
+  top: 1180px,
+  left: 160px,
+  fill: #00000000,
+  border: {color: C.material.outline, width: 1px},
+
+  label {
+    fill[0].color: C.material.primary,
+    contents: "Dismiss all"
+  }
+}

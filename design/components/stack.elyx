@@ -1,0 +1,154 @@
+import "../tokens/colors.elyx" as C
+import "../tokens/metrics.elyx" as M
+import "../tokens/widths.elyx" as W
+import "./card.elyx" as K
+
+// ToastStack: the newest card in front, older ones peeking behind it. Only visibleDepth
+// cards (3 by default) are drawn; the next one waits at depth 3, invisible, so a card
+// pushed out of the window fades rather than vanishes. Each buried card is scaled
+// (1 − 0.05 × depth) toward the edge the stack hangs from, moved away from it by the peek
+// ((top + bottom padding) ÷ 2 = 14 pt for the regular preset), faded (1 − 0.16 × depth)
+// and blurred 1.4 pt. Only the front card counts down; the rest wait.
+@variants(stackTop, stackLifted, stackCompact, stackLarge)
+export stackBottom = frame {
+  doc: "Bottom placement (the default), three visible cards from the Playground's 'Burst of 4'. Toast #1 is held behind the window.",
+  meta: {code: "Sources/ToastKit/ToastStack.swift, ToastDepthStyle.swift"},
+  left: 0px,
+  top: 0px,
+  width: W.widths.regular,
+  height: 102px,
+  children: [depth2, depth1, front],
+
+  depth2 = frame : K.glassWarning {
+    left: 12.05px,
+    top: 0.2px,
+    opacity: M.stack.depth2-opacity,
+    filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+    transform: [0.9, 0, 0, 0, 0.9, 0],
+
+    content {
+      title {
+        contents: "Toast #2"
+      }
+
+      message {
+        contents: "Only the front card counts down."
+      }
+    }
+  }
+
+  depth1 = frame : K.glassError {
+    left: 6.03px,
+    top: 10.1px,
+    opacity: M.stack.depth1-opacity,
+    filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+    transform: [0.95, 0, 0, 0, 0.95, 0],
+
+    content {
+      title {
+        contents: "Toast #3"
+      }
+
+      message {
+        contents: "Only the front card counts down."
+      }
+    }
+  }
+
+  front = frame : K.glassNotification {
+    left: 0px,
+    top: 20px,
+
+    content {
+      title {
+        contents: "Toast #4"
+      }
+
+      message {
+        contents: "Only the front card counts down."
+      }
+    }
+  }
+}
+
+export stackTop = frame : stackBottom {
+  doc: "Top placement: the mirror image. Buried cards scale toward the top edge and peek out below the front card.",
+  top: 0px,
+  left: 480px,
+
+  depth2 {
+    top: 28px
+  }
+
+  depth1 {
+    top: 14px
+  }
+
+  front {
+    top: 0px
+  }
+}
+
+export stackLifted = frame : stackBottom {
+  doc: "While the front card rides its track, the cards behind it fade out of the way.",
+  top: 0px,
+  left: 960px,
+
+  depth2 {
+    opacity: 0
+  }
+
+  depth1 {
+    opacity: 0
+  }
+}
+
+export stackCompact = frame : stackBottom {
+  doc: "Compact preset: a 10 pt peek.",
+  left: 0px,
+  top: 200px,
+  width: W.widths.compact,
+  height: 88px,
+
+  @with-variant(K.glassCompactWarning)
+  depth2 {
+    left: 10.05px,
+    top: 0px
+  }
+
+  @with-variant(K.glassCompactError)
+  depth1 {
+    left: 5.03px,
+    top: 7px
+  }
+
+  @with-variant(K.glassCompactNotification)
+  front {
+    top: 14px
+  }
+}
+
+export stackLarge = frame : stackBottom {
+  doc: "Large preset: an 18 pt peek.",
+  left: 480px,
+  top: 200px,
+  width: W.widths.large,
+  height: 128px,
+
+  @with-variant(K.glassLargeWarning)
+  depth2 {
+    left: 16.1px,
+    top: 0px
+  }
+
+  @with-variant(K.glassLargeError)
+  depth1 {
+    left: 8.05px,
+    top: 13px
+  }
+
+  @with-variant(K.glassLargeNotification)
+  front {
+    top: 26px
+  }
+}

@@ -1,0 +1,1475 @@
+import "design/android/tokens/colors.elyx" as C
+import "design/android/components/chrome.elyx" as UI
+import "design/tokens/colors.elyx" as TC
+import "design/tokens/metrics.elyx" as M
+import "design/tokens/fonts.elyx" as F
+import "design/components/card.elyx" as K
+import "design/components/progress.elyx" as PR
+import "design/components/removal.elyx" as RM
+import "design/android/components/track.elyx" as TR
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/error.svg" as errorIcon
+import "design/assets/icons/notification.svg" as notificationIcon
+import "design/assets/icons/success.svg" as successIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/event.svg" as eventIcon
+import "design/assets/icons/delete.svg" as deleteIcon
+import "design/assets/icons/upload.svg" as uploadIcon
+import "design/assets/icons/photo.svg" as photoIcon
+import "design/assets/icons/videocam.svg" as videoIcon
+import "design/assets/icons/sync.svg" as syncIcon
+import "design/assets/icons/copy.svg" as copyIcon
+import "design/assets/icons/format-size.svg" as sizeIcon
+
+@with-context(platform="android")
+file {}
+
+export progress = frame {
+  doc: "Running work: the photo upload (bytes, 42%) in front, the library sync (indeterminate) and a burst copy (items) behind. The stack holds five progress cards.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/ProgressScreen.kt"},
+  left: 0px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Progress"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RUN"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Photo upload"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Video upload (Cancel cancels the Job)"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Sync that fails, then Retry"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The photo upload reports bytes from withProgress. The video upload is a Job handed to the handle with cancels(job), so Cancel stops it. The sync fails on its first attempt; Retry starts a new run on the same card."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACK"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 6"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe to hide, then fail"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Cancel the burst"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The stack holds five, so the burst hides its oldest running card instead of losing it. Hiding never cancels. Swipe the second button's card away, and the failure brings it back."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "OPTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Swipe left cancels"
+        }
+      }
+
+      r1 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Confirm Cancel"
+        }
+
+        @with-variant(UI.switchOn)
+        switch {}
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "A swipe only hides a running card unless Swipe left cancels is on. Confirm Cancel asks for a second tap on Cancel. Both apply to the next progress toast."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [cells, footer],
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Dismissing running cards hides them; the work goes on."
+      }
+    }
+  }
+
+  toasts = frame {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px,
+    width: 247px,
+    height: 111.85px,
+    children: [depth2, depth1, front],
+
+    depth2 = frame : PR.progressItems {
+      left: 12.35px,
+      top: 7.35px,
+      opacity: M.stack.depth2-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.9, 0, 0, 0, 0.9, 0]
+    }
+
+    depth1 = frame : PR.progressIndeterminate {
+      left: 6.18px,
+      top: 0px,
+      opacity: M.stack.depth1-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.95, 0, 0, 0, 0.95, 0]
+    }
+
+    front = frame : PR.progressCard {
+      left: 0px,
+      top: 8.85px
+    }
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+    }
+  }
+}
+
+export progressConfirm = frame {
+  doc: "Confirm Cancel on: the first tap on Cancel arms it for three seconds.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/ProgressScreen.kt"},
+  left: 812px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Progress"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RUN"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Photo upload"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Video upload (Cancel cancels the Job)"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Sync that fails, then Retry"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The photo upload reports bytes from withProgress. The video upload is a Job handed to the handle with cancels(job), so Cancel stops it. The sync fails on its first attempt; Retry starts a new run on the same card."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACK"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 6"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe to hide, then fail"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Cancel the burst"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The stack holds five, so the burst hides its oldest running card instead of losing it. Hiding never cancels. Swipe the second button's card away, and the failure brings it back."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "OPTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Swipe left cancels"
+        }
+      }
+
+      r1 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Confirm Cancel"
+        }
+
+        @with-variant(UI.switchOn)
+        switch {}
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "A swipe only hides a running card unless Swipe left cancels is on. Confirm Cancel asks for a second tap on Cancel. Both apply to the next progress toast."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [cells, footer],
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Dismissing running cards hides them; the work goes on."
+      }
+    }
+  }
+
+  toasts = frame : PR.progressConfirmCancel {
+    ignore-stack: .true,
+    left: 41px,
+    bottom: 112px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+    }
+  }
+}
+
+export progressCancelling = frame {
+  doc: "Cancelling the video upload: the bar sweeps and the button dims until the Task stops.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/ProgressScreen.kt"},
+  left: 1624px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Progress"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RUN"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Photo upload"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Video upload (Cancel cancels the Job)"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Sync that fails, then Retry"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The photo upload reports bytes from withProgress. The video upload is a Job handed to the handle with cancels(job), so Cancel stops it. The sync fails on its first attempt; Retry starts a new run on the same card."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACK"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 6"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe to hide, then fail"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Cancel the burst"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The stack holds five, so the burst hides its oldest running card instead of losing it. Hiding never cancels. Swipe the second button's card away, and the failure brings it back."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "OPTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Swipe left cancels"
+        }
+      }
+
+      r1 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Confirm Cancel"
+        }
+
+        @with-variant(UI.switchOn)
+        switch {}
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "A swipe only hides a running card unless Swipe left cancels is on. Confirm Cancel asks for a second tap on Cancel. Both apply to the next progress toast."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [cells, footer],
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Dismissing running cards hides them; the work goes on."
+      }
+    }
+  }
+
+  toasts = frame : PR.progressCancelling {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+    }
+  }
+}
+
+export progressFailed = frame {
+  doc: "The sync fails on its first attempt: the card turns red and offers Retry, which starts attempt 2 on the same card.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/ProgressScreen.kt"},
+  left: 2436px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Progress"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RUN"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Photo upload"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Video upload (Cancel cancels the Job)"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Sync that fails, then Retry"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The photo upload reports bytes from withProgress. The video upload is a Job handed to the handle with cancels(job), so Cancel stops it. The sync fails on its first attempt; Retry starts a new run on the same card."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACK"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 6"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe to hide, then fail"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Cancel the burst"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The stack holds five, so the burst hides its oldest running card instead of losing it. Hiding never cancels. Swipe the second button's card away, and the failure brings it back."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "OPTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Swipe left cancels"
+        }
+      }
+
+      r1 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Confirm Cancel"
+        }
+
+        @with-variant(UI.switchOn)
+        switch {}
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "A swipe only hides a running card unless Swipe left cancels is on. Confirm Cancel asks for a second tap on Cancel. Both apply to the next progress toast."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [cells, footer],
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Dismissing running cards hides them; the work goes on."
+      }
+    }
+  }
+
+  toasts = frame : PR.progressFailedRetry {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+    }
+  }
+}
+
+export progressDone = frame {
+  doc: "Finished in place: 'Photo uploaded' times out like any toast.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/ProgressScreen.kt"},
+  left: 3248px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Progress"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RUN"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Photo upload"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Video upload (Cancel cancels the Job)"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Sync that fails, then Retry"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The photo upload reports bytes from withProgress. The video upload is a Job handed to the handle with cancels(job), so Cancel stops it. The sync fails on its first attempt; Retry starts a new run on the same card."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACK"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 6"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe to hide, then fail"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Cancel the burst"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The stack holds five, so the burst hides its oldest running card instead of losing it. Hiding never cancels. Swipe the second button's card away, and the failure brings it back."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "OPTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Swipe left cancels"
+        }
+      }
+
+      r1 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Confirm Cancel"
+        }
+
+        @with-variant(UI.switchOn)
+        switch {}
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "A swipe only hides a running card unless Swipe left cancels is on. Confirm Cancel asks for a second tap on Cancel. Both apply to the next progress toast."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [cells, footer],
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Dismissing running cards hides them; the work goes on."
+      }
+    }
+  }
+
+  toasts = frame : PR.progressSucceeded {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+    }
+  }
+}

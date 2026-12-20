@@ -10,6 +10,8 @@ The package supports iOS 17+ (iPadOS included) with Swift 5.10; `Package.swift` 
 
 `skills/toastkit/` is an Agent Skill (`SKILL.md` and `references/api.md`) that teaches coding agents in *other* projects to use the library; `.claude-plugin/marketplace.json` publishes the same folder as a Claude Code plugin, and the docs site builds `llms.txt` and `llms-full.txt` from the skill and both READMEs (`docs/src/llms.ts`).
 
+`design/` is an Elyx project (`elyx.json` at the root) that redraws the library, both demo apps and the docs site: shared tokens and toast components, iOS and Android chrome and demo screens, and one canvas per platform. See `design/README.md`. When a default, colour, metric or demo screen changes, update the matching design file in the same pull request and run `npx @elyx-design/cli diagnostics`.
+
 ## Build, Test, and Development Commands
 
 - `swift build` — compile the library and catch public-API build errors.

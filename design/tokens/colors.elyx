@@ -1,0 +1,70 @@
+import "./colors-dark.elyx" as dark
+
+// ToastTheme.standard, as GlassToastStyle draws it. Light values; dark ones are in
+// colors-dark.elyx. Mirrors ToastPalette in android/.../ToastTheme.kt, which spells out
+// the system colours SwiftUI resolves (.primary, .secondary, .orange, .red, .accentColor).
+@variants(dark.toastDark)
+export toast = tokens {
+  text-primary: #000000,
+  // .secondary
+  text-secondary: #3c3c4399,
+  // .regularMaterial, approximated as an opaque-ish blur fill.
+  material: #f8f8faeb,
+  // Color.primary.opacity(0.04)
+  surface-fill: #0000000a,
+  // .background, used under Reduce Transparency.
+  opaque-surface-fill: #ffffff,
+  // Color.primary.opacity(0.25), the Increase Contrast border of a normal toast.
+  border-subtle: #00000040,
+  // .ultraThinMaterial, the card while it rides the action track.
+  lifted-material: #ffffff99,
+  // ToastTheme.standardTint: normal = .secondary, warning = .orange, error = .red,
+  // notification = .accentColor.
+  tint-normal: #3c3c4399,
+  tint-warning: #ff9500,
+  tint-error: #ff3b30,
+  tint-notification: #007aff,
+  // ToastTheme.standardActionTint.
+  action-destructive: #ff3b30,
+  action-standard: #5856d6,
+  action-subdued: #8e8e93,
+  // Track labels at rest: the role colour with brightness −0.35.
+  action-destructive-label: #a60000,
+  action-standard-label: #00007d,
+  action-subdued-label: #35353a,
+  // ToastTheme.shadow: black 12%, radius 28, y 12.
+  shadow: #0000001f,
+  // Lifted shadow: black 10%, radius 9, y 6.
+  lifted-shadow: #0000001a,
+  // The specular edge: white 55% top-leading, fading to the status edge tint.
+  edge-highlight: #ffffff8c,
+  // Normal toasts end the edge in white 10%.
+  edge-normal: #ffffff1a,
+  // Sheen: white 34% at the top, 5% at a quarter, clear by the centre.
+  sheen-top: #ffffff57,
+  sheen-mid: #ffffff0d,
+  // The action track's neutral band: white 34%.
+  track-band: #ffffff57,
+  // Track label shadow while lit: black 35%.
+  track-label-shadow: #00000059
+}
+
+// The demo's Brand theme: ToastTheme.statusTint(normal: .teal, warning: .yellow,
+// error: .pink, notification: .purple), title .headline, corner radius 14.
+@variants(dark.brandDark)
+export brand = tokens {
+  tint-normal: #30b0c7,
+  tint-warning: #ffcc00,
+  tint-error: #ff2d55,
+  tint-notification: #af52de
+}
+
+// The demo's custom BannerToastStyle: a solid colour per status, white text.
+@variants(dark.bannerDark)
+export banner = tokens {
+  normal: #5856d6,
+  warning: #ff9500,
+  error: #ff3b30,
+  notification: #30b0c7,
+  content: #ffffff
+}
