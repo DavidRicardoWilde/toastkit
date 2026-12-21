@@ -177,6 +177,8 @@ changes appear in the demo on the next build. The iOS demo includes playground, 
 sizing, dismissal and progress examples. To run on a physical device, choose your team
 under **Signing & Capabilities** and change the bundle identifier to one you own.
 
+See [Recording ToastKitDemo](CONTRIBUTING.md#recording-toastkitdemo) to capture a simulator demo or convert a video to a GIF.
+
 ## Presenting toasts
 
 A toast is a `ToastMessage`: what it says, how long it stays, and what tapping or swiping
