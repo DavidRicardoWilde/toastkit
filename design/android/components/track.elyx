@@ -1,0 +1,1129 @@
+import "design/tokens/colors.elyx" as C
+import "design/tokens/metrics.elyx" as M
+import "design/tokens/widths.elyx" as W
+import "design/components/type.elyx" as T
+import "design/components/card.elyx" as K
+import "design/assets/icons/delete.svg" as deleteIcon
+import "design/assets/icons/later.svg" as laterIcon
+import "design/assets/icons/hide.svg" as hideIcon
+import "design/assets/icons/favorite.svg" as favoriteIcon
+import "design/assets/icons/share.svg" as shareIcon
+import "design/assets/icons/archive.svg" as archiveIcon
+import "design/assets/icons/photo.svg" as photoIcon
+import "design/assets/icons/event.svg" as eventIcon
+
+@with-context(platform="android")
+file {}
+
+
+export trackResting = frame {
+  doc: "Press and hold lifts the card onto a band across the stack's full width, bent toward the stack's edge on an arc of radius 900. The card shrinks to half size and rides 44 pt off the edge; each action's label sits between it and the side, 16 pt further out. Both ends at rest: the role colour at 45%, solid for the outer third, then an eased fade to the centre. Default actions: Delete (leading) and Later, 'Next visit' (trailing).",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 0px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-destructive, 45%)),
+            stop(16.67%, opacity(C.toast.action-destructive, 45%)),
+            stop(23.33%, opacity(C.toast.action-destructive, 40.32%)),
+            stop(30%, opacity(C.toast.action-destructive, 29.16%)),
+            stop(36.67%, opacity(C.toast.action-destructive, 15.84%)),
+            stop(43.33%, opacity(C.toast.action-destructive, 4.68%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(56.67%, opacity(C.toast.action-standard, 4.68%)),
+            stop(63.33%, opacity(C.toast.action-standard, 15.84%)),
+            stop(70%, opacity(C.toast.action-standard, 29.16%)),
+            stop(76.67%, opacity(C.toast.action-standard, 40.32%)),
+            stop(83.33%, opacity(C.toast.action-standard, 45%)),
+            stop(100%, opacity(C.toast.action-standard, 45%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-destructive-label,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-destructive-label,
+        contents: "Delete"
+      }
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Later"
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: C.toast.action-standard-label,
+      contents: "Next visit"
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 11px,
+    transform: [0.5, -0, 61.75, 0, 0.5, 16.5],
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackArmedLeading = frame {
+  doc: "Carried 64 pt or more toward Delete: that end arms at 90% and its label turns white with a shadow; the other end dims to 14% and its label to 50%. A selection haptic plays.",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 170px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-destructive, 90%)),
+            stop(16.67%, opacity(C.toast.action-destructive, 90%)),
+            stop(23.33%, opacity(C.toast.action-destructive, 80.64%)),
+            stop(30%, opacity(C.toast.action-destructive, 58.32%)),
+            stop(36.67%, opacity(C.toast.action-destructive, 31.68%)),
+            stop(43.33%, opacity(C.toast.action-destructive, 9.36%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(56.67%, opacity(C.toast.action-standard, 1.46%)),
+            stop(63.33%, opacity(C.toast.action-standard, 4.93%)),
+            stop(70%, opacity(C.toast.action-standard, 9.07%)),
+            stop(76.67%, opacity(C.toast.action-standard, 12.54%)),
+            stop(83.33%, opacity(C.toast.action-standard, 14%)),
+            stop(100%, opacity(C.toast.action-standard, 14%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: #ffffff,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: #ffffff,
+        contents: "Delete",
+        shadow: {drop-shadow: {color: C.toast.track-label-shadow, blur-radius: 2px}}
+      }
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    opacity: 0.5,
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Later"
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: C.toast.action-standard-label,
+      contents: "Next visit"
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: -30.38px,
+    top: 19.43px,
+    transform: [0.5, 0.07, 60.08, -0.07, 0.5, 25.09],
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackArmedTrailing = frame {
+  doc: "Armed toward Later.",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 340px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-destructive, 14%)),
+            stop(16.67%, opacity(C.toast.action-destructive, 14%)),
+            stop(23.33%, opacity(C.toast.action-destructive, 12.54%)),
+            stop(30%, opacity(C.toast.action-destructive, 9.07%)),
+            stop(36.67%, opacity(C.toast.action-destructive, 4.93%)),
+            stop(43.33%, opacity(C.toast.action-destructive, 1.46%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(56.67%, opacity(C.toast.action-standard, 9.36%)),
+            stop(63.33%, opacity(C.toast.action-standard, 31.68%)),
+            stop(70%, opacity(C.toast.action-standard, 58.32%)),
+            stop(76.67%, opacity(C.toast.action-standard, 80.64%)),
+            stop(83.33%, opacity(C.toast.action-standard, 90%)),
+            stop(100%, opacity(C.toast.action-standard, 90%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    opacity: 0.5,
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-destructive-label,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-destructive-label,
+        contents: "Delete"
+      }
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: #ffffff,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: #ffffff,
+        contents: "Later",
+        shadow: {drop-shadow: {color: C.toast.track-label-shadow, blur-radius: 2px}}
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: #ffffff,
+      contents: "Next visit",
+        shadow: {drop-shadow: {color: C.toast.track-label-shadow, blur-radius: 2px}}
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 215.38px,
+    top: 19.43px,
+    transform: [0.5, -0.07, 64.58, 0.07, 0.5, 8.22],
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackChosen = frame {
+  doc: "Released over Delete: the label shows the confirmation ('Deleted') and the card drops into it at 12% scale and fades. A heavy impact plays for destructive actions, success otherwise.",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 510px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-destructive, 90%)),
+            stop(16.67%, opacity(C.toast.action-destructive, 90%)),
+            stop(23.33%, opacity(C.toast.action-destructive, 80.64%)),
+            stop(30%, opacity(C.toast.action-destructive, 58.32%)),
+            stop(36.67%, opacity(C.toast.action-destructive, 31.68%)),
+            stop(43.33%, opacity(C.toast.action-destructive, 9.36%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(56.67%, opacity(C.toast.action-standard, 1.46%)),
+            stop(63.33%, opacity(C.toast.action-standard, 4.93%)),
+            stop(70%, opacity(C.toast.action-standard, 9.07%)),
+            stop(76.67%, opacity(C.toast.action-standard, 12.54%)),
+            stop(83.33%, opacity(C.toast.action-standard, 14%)),
+            stop(100%, opacity(C.toast.action-standard, 14%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: #ffffff,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: #ffffff,
+        contents: "Deleted",
+        shadow: {drop-shadow: {color: C.toast.track-label-shadow, blur-radius: 2px}}
+      }
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    opacity: 0.5,
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Later"
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: C.toast.action-standard-label,
+      contents: "Next visit"
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 11px,
+    transform: [0.5, -0, 61.75, 0, 0.5, 16.5],
+    opacity: 0,
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackTop = frame {
+  doc: "A stack on the top edge is the exact mirror: the band bends up and the card drops 44 pt.",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 680px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: -1766px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: -1766px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-destructive, 45%)),
+            stop(16.67%, opacity(C.toast.action-destructive, 45%)),
+            stop(23.33%, opacity(C.toast.action-destructive, 40.32%)),
+            stop(30%, opacity(C.toast.action-destructive, 29.16%)),
+            stop(36.67%, opacity(C.toast.action-destructive, 15.84%)),
+            stop(43.33%, opacity(C.toast.action-destructive, 4.68%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(56.67%, opacity(C.toast.action-standard, 4.68%)),
+            stop(63.33%, opacity(C.toast.action-standard, 15.84%)),
+            stop(70%, opacity(C.toast.action-standard, 29.16%)),
+            stop(76.67%, opacity(C.toast.action-standard, 40.32%)),
+            stop(83.33%, opacity(C.toast.action-standard, 45%)),
+            stop(100%, opacity(C.toast.action-standard, 45%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 61.14px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-destructive-label,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-destructive-label,
+        contents: "Delete"
+      }
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 61.14px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Later"
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: C.toast.action-standard-label,
+      contents: "Next visit"
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 37px,
+    transform: [0.5, 0, 61.75, -0, 0.5, 16.5],
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackCustom = frame {
+  doc: "The Playground's custom actions: Delete, 'Gone for good' (destructive) and Archive, 'Keeps a copy' (standard).",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 850px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-destructive, 45%)),
+            stop(16.67%, opacity(C.toast.action-destructive, 45%)),
+            stop(23.33%, opacity(C.toast.action-destructive, 40.32%)),
+            stop(30%, opacity(C.toast.action-destructive, 29.16%)),
+            stop(36.67%, opacity(C.toast.action-destructive, 15.84%)),
+            stop(43.33%, opacity(C.toast.action-destructive, 4.68%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(56.67%, opacity(C.toast.action-standard, 4.68%)),
+            stop(63.33%, opacity(C.toast.action-standard, 15.84%)),
+            stop(70%, opacity(C.toast.action-standard, 29.16%)),
+            stop(76.67%, opacity(C.toast.action-standard, 40.32%)),
+            stop(83.33%, opacity(C.toast.action-standard, 45%)),
+            stop(100%, opacity(C.toast.action-standard, 45%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-destructive-label,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-destructive-label,
+        contents: "Delete"
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: C.toast.action-destructive-label,
+      contents: "Gone for good"
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    children: [row, subtitle],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: archiveIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Archive"
+      }
+    }
+
+    subtitle = text : T.actionSubtitle {
+      fill[0].color: C.toast.action-standard-label,
+      contents: "Keeps a copy"
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 11px,
+    transform: [0.5, -0, 61.75, 0, 0.5, 16.5],
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackProgress = frame {
+  doc: "A running progress toast: Hide on both ends (subdued gray). Hiding never cancels; with 'Swipe left cancels' the leading end is Cancel.",
+  meta: {code: "Sources/ToastKit/ToastActionTrack.swift, ToastTrackGeometry.swift"},
+  left: 0px,
+  top: 1020px,
+  width: 432px,
+  height: 114px,
+  overflow: .clip,
+  children: [band, wash, leadingLabel, trailingLabel, card],
+
+  band = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {color: C.toast.track-band, width: 72px}
+  }
+
+  wash = shape {
+    type: .ellipse,
+    left: -720px,
+    top: 8px,
+    width: 1872px,
+    height: 1872px,
+    border: {
+      linear-gradient: {
+        from: point(38.46%, 50%),
+        to: point(61.54%, 50%),
+        stops: [
+            stop(0%, opacity(C.toast.action-subdued, 45%)),
+            stop(16.67%, opacity(C.toast.action-subdued, 45%)),
+            stop(23.33%, opacity(C.toast.action-subdued, 40.32%)),
+            stop(30%, opacity(C.toast.action-subdued, 29.16%)),
+            stop(36.67%, opacity(C.toast.action-subdued, 15.84%)),
+            stop(43.33%, opacity(C.toast.action-subdued, 4.68%)),
+            stop(50%, opacity(C.toast.action-subdued, 0%)),
+            stop(50%, opacity(C.toast.action-subdued, 0%)),
+            stop(56.67%, opacity(C.toast.action-subdued, 4.68%)),
+            stop(63.33%, opacity(C.toast.action-subdued, 15.84%)),
+            stop(70%, opacity(C.toast.action-subdued, 29.16%)),
+            stop(76.67%, opacity(C.toast.action-subdued, 40.32%)),
+            stop(83.33%, opacity(C.toast.action-subdued, 45%)),
+            stop(100%, opacity(C.toast.action-subdued, 45%))
+        ]
+      },
+      width: 72px
+    }
+  }
+
+  leadingLabel = frame {
+    left: 16px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, 0.15, -1.48, -0.15, 0.99, 10.07],
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-subdued-label,
+        contents: hideIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-subdued-label,
+        contents: "Hide"
+      }
+    }
+  }
+
+  trailingLabel = frame {
+    left: 281.75px,
+    top: 22.86px,
+    width: 134.25px,
+    height: 30px,
+    layout: {stack: {direction: .column, justify-content: .center, align-items: .center, item-gap: 1px}},
+    transform: [0.99, -0.15, 2.95, 0.15, 0.99, -9.75],
+    children: [row],
+
+    row = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-subdued-label,
+        contents: hideIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-subdued-label,
+        contents: "Hide"
+      }
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 11px,
+    transform: [0.5, -0, 61.75, 0, 0.5, 16.5],
+
+    content {
+      message {
+        contents: "Swipe left or right."
+      }
+    }
+  }
+}
+
+export trackVertical = frame {
+  doc: "Up and down actions (ToastSwipeActions.vertical): a straight band through the lifted card, 104 pt each way, with pill labels on the leading side, clear of the thumb. Snooze up, Dismiss down.",
+  meta: {code: "ToastVerticalActionTrack in Sources/ToastKit/ToastActionTrack.swift"},
+  left: 0px,
+  top: 1190px,
+  width: 432px,
+  height: 208px,
+  children: [band, wash, upLabel, downLabel, card],
+
+  band = frame {
+    left: 180px,
+    top: 0px,
+    width: 72px,
+    height: 208px,
+    fill: C.toast.track-band
+  }
+
+  wash = frame {
+    left: 180px,
+    top: 0px,
+    width: 72px,
+    height: 208px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+            stop(0%, opacity(C.toast.action-standard, 45%)),
+            stop(16.67%, opacity(C.toast.action-standard, 45%)),
+            stop(23.33%, opacity(C.toast.action-standard, 40.32%)),
+            stop(30%, opacity(C.toast.action-standard, 29.16%)),
+            stop(36.67%, opacity(C.toast.action-standard, 15.84%)),
+            stop(43.33%, opacity(C.toast.action-standard, 4.68%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(56.67%, opacity(C.toast.action-destructive, 4.68%)),
+            stop(63.33%, opacity(C.toast.action-destructive, 15.84%)),
+            stop(70%, opacity(C.toast.action-destructive, 29.16%)),
+            stop(76.67%, opacity(C.toast.action-destructive, 40.32%)),
+            stop(83.33%, opacity(C.toast.action-destructive, 45%)),
+            stop(100%, opacity(C.toast.action-destructive, 45%))
+        ]
+      }
+    }
+  }
+
+  upLabel = frame {
+    left: 16px,
+    top: 11px,
+    width: 134.25px,
+    layout: {stack: {justify-content: .end}},
+    children: pill,
+
+    pill = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      fill: [C.toast.track-band, opacity(C.toast.action-standard, 45%)],
+      corner-radius: 100px,
+      padding: [4px, 8px],
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Snooze"
+      }
+    }
+  }
+
+  downLabel = frame {
+    left: 16px,
+    top: 171px,
+    width: 134.25px,
+    layout: {stack: {justify-content: .end}},
+    children: pill,
+
+    pill = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      fill: [C.toast.track-band, opacity(C.toast.action-destructive, 45%)],
+      corner-radius: 100px,
+      padding: [4px, 8px],
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-destructive-label,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-destructive-label,
+        contents: "Dismiss"
+      }
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 71px,
+    transform: [0.5, 0, 61.75, 0, 0.5, 16.5],
+
+    glyph {
+      symbol {
+        contents: eventIcon
+      }
+    }
+
+    content {
+      title {
+        contents: "Meeting in 5 minutes"
+      }
+
+      message {
+        contents: "Swipe up to snooze, down to dismiss."
+      }
+    }
+  }
+}
+
+export trackVerticalArmed = frame {
+  doc: "Carried down toward Dismiss.",
+  meta: {code: "ToastVerticalActionTrack in Sources/ToastKit/ToastActionTrack.swift"},
+  left: 0px,
+  top: 1450px,
+  width: 432px,
+  height: 208px,
+  children: [band, wash, upLabel, downLabel, card],
+
+  band = frame {
+    left: 180px,
+    top: 0px,
+    width: 72px,
+    height: 208px,
+    fill: C.toast.track-band
+  }
+
+  wash = frame {
+    left: 180px,
+    top: 0px,
+    width: 72px,
+    height: 208px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+            stop(0%, opacity(C.toast.action-standard, 14%)),
+            stop(16.67%, opacity(C.toast.action-standard, 14%)),
+            stop(23.33%, opacity(C.toast.action-standard, 12.54%)),
+            stop(30%, opacity(C.toast.action-standard, 9.07%)),
+            stop(36.67%, opacity(C.toast.action-standard, 4.93%)),
+            stop(43.33%, opacity(C.toast.action-standard, 1.46%)),
+            stop(50%, opacity(C.toast.action-standard, 0%)),
+            stop(50%, opacity(C.toast.action-destructive, 0%)),
+            stop(56.67%, opacity(C.toast.action-destructive, 9.36%)),
+            stop(63.33%, opacity(C.toast.action-destructive, 31.68%)),
+            stop(70%, opacity(C.toast.action-destructive, 58.32%)),
+            stop(76.67%, opacity(C.toast.action-destructive, 80.64%)),
+            stop(83.33%, opacity(C.toast.action-destructive, 90%)),
+            stop(100%, opacity(C.toast.action-destructive, 90%))
+        ]
+      }
+    }
+  }
+
+  upLabel = frame {
+    left: 16px,
+    top: 11px,
+    width: 134.25px,
+    layout: {stack: {justify-content: .end}},
+    opacity: 0.5,
+    children: pill,
+
+    pill = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      fill: [C.toast.track-band, opacity(C.toast.action-standard, 14%)],
+      corner-radius: 100px,
+      padding: [4px, 8px],
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: C.toast.action-standard-label,
+        contents: laterIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: C.toast.action-standard-label,
+        contents: "Snooze"
+      }
+    }
+  }
+
+  downLabel = frame {
+    left: 16px,
+    top: 171px,
+    width: 134.25px,
+    layout: {stack: {justify-content: .end}},
+    children: pill,
+
+    pill = frame {
+      layout: {stack: {align-items: .center, item-gap: 4px}},
+      fill: [C.toast.track-band, opacity(C.toast.action-destructive, 90%)],
+      corner-radius: 100px,
+      padding: [4px, 8px],
+      shadow: {drop-shadow: {color: C.toast.track-label-shadow, blur-radius: 2px}},
+      children: [glyph, title],
+
+      glyph = asset {
+        width: 11px,
+        height: 11px,
+        fill: #ffffff,
+        contents: deleteIcon
+      }
+
+      title = text : T.actionTitle {
+        fill[0].color: #ffffff,
+        contents: "Dismiss"
+      }
+    }
+  }
+
+  card = frame : K.glassLifted {
+    left: 92.5px,
+    top: 143px,
+    transform: [0.5, 0, 61.75, 0, 0.5, 16.5],
+
+    glyph {
+      symbol {
+        contents: eventIcon
+      }
+    }
+
+    content {
+      title {
+        contents: "Meeting in 5 minutes"
+      }
+
+      message {
+        contents: "Swipe up to snooze, down to dismiss."
+      }
+    }
+  }
+}

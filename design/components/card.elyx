@@ -1,0 +1,721 @@
+import "../tokens/colors.elyx" as C
+import "../tokens/metrics.elyx" as M
+import "../tokens/widths.elyx" as W
+import "./type.elyx" as T
+import "./glyph.elyx" as G
+import "../tokens/fonts.elyx" as F
+import "design/assets/icons/delete.svg" as deleteIcon
+import "design/assets/icons/chevron-right.svg" as chevronIcon
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/error.svg" as errorIcon
+import "design/assets/icons/notification.svg" as notificationIcon
+
+@variants(
+  glassWarning,
+  glassError,
+  glassNotification,
+  glassCompact,
+  glassLarge,
+  glassLifted,
+  glassContrast,
+  glassOpaque,
+  glassTappable,
+  brandCard
+)
+export glassCard = frame {
+  doc: "GlassToastStyle, the default. Regular preset, normal status: frosted material, a 4% primary fill, no status wash, a sheen over the top half, a white-to-clear gradient edge and the theme shadow. Width is ToastWidth.default, 0.6 of the safe area.",
+  meta: {code: "Sources/ToastKit/ToastStyle.swift, android/toastkit/.../ToastStyle.kt"},
+  left: 0px,
+  top: 0px,
+  width: W.widths.regular,
+  layout: {stack: {align-items: .start, item-gap: M.regular.glyph-gap}},
+  fill: [
+    {color: C.toast.material, blur-radius: 30px},
+    C.toast.surface-fill,
+    #00000000,
+    {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, C.toast.sheen-top), stop(25%, C.toast.sheen-mid), stop(50%, #ffffff00)]
+      }
+    }
+  ],
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, C.toast.edge-normal)]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: #00000000, offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+  corner-radius: M.regular.radius,
+  padding: [M.regular.padding-v, M.regular.padding-h],
+  children: [glyph, content],
+
+  glyph = frame : G.glyph {}
+
+  content = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: M.regular.text-gap}},
+    children: [title, message],
+
+    title = text : T.title {
+      width: 100%,
+      contents: "Changes saved"
+    }
+
+    message = text : T.message {
+      width: 100%,
+      contents: "Your work is safe and sound."
+    }
+  }
+}
+
+export glassWarning = frame : glassCard {
+  doc: "Warning status: tint 16% wash, edge fading to tint 45%, a tint 30% glow under the card.",
+  left: 0px,
+  top: 120px,
+  fill[2].color: opacity(C.toast.tint-warning, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-warning, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-warning, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  @with-variant(G.glyphWarning)
+  glyph {}
+
+  content {
+    title {
+      contents: "Battery low"
+    }
+
+    message {
+      contents: "Swipe right to snooze it until later."
+    }
+  }
+}
+
+export glassError = frame : glassCard {
+  doc: "Error status: tint 16% wash, edge fading to tint 45%, a tint 30% glow under the card.",
+  left: 0px,
+  top: 240px,
+  fill[2].color: opacity(C.toast.tint-error, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-error, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-error, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  @with-variant(G.glyphError)
+  glyph {}
+
+  content {
+    title {
+      contents: "Sync failed"
+    }
+
+    message {
+      contents: "Stays until you swipe it away."
+    }
+  }
+}
+
+export glassNotification = frame : glassCard {
+  doc: "Notification status: tint 14% wash, edge fading to tint 45%, a tint 30% glow under the card.",
+  left: 0px,
+  top: 360px,
+  fill[2].color: opacity(C.toast.tint-notification, 14%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-notification, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-notification, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  @with-variant(G.glyphNotification)
+  glyph {}
+
+  content {
+    title {
+      contents: "New message"
+    }
+
+    message {
+      contents: "Swipe left or right, or press and hold to see both actions."
+    }
+  }
+}
+
+@variants(glassCompactWarning, glassCompactError, glassCompactNotification)
+export glassCompact = frame : glassCard {
+  doc: "Compact preset (ToastMetrics.compact).",
+  left: 0px,
+  top: 500px,
+  width: W.widths.compact,
+  layout: {stack: {align-items: .start, item-gap: M.compact.glyph-gap}},
+  corner-radius: M.compact.radius,
+  padding: [M.compact.padding-v, M.compact.padding-h],
+
+  @with-variant(G.glyphCompact)
+  glyph {}
+
+  content {
+    layout: {stack: {direction: .column, item-gap: M.compact.text-gap}},
+
+    title {
+      contents: "Compact toast",
+      font-size: M.compactType.title
+    }
+
+    message {
+      contents: "Width, padding and type follow the preset.",
+      font-size: M.compactType.message
+    }
+  }
+}
+
+export glassCompactWarning = frame : glassCompact {
+  doc: "Compact preset, warning status.",
+  left: 0px,
+  top: 640px,
+  fill[2].color: opacity(C.toast.tint-warning, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-warning, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-warning, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-warning, 18%),
+    border[0].color: opacity(C.toast.tint-warning, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-warning,
+      contents: warningIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Battery low"
+    }
+
+    message {
+      contents: "Swipe right to snooze it until later."
+    }
+  }
+}
+
+export glassCompactError = frame : glassCompact {
+  doc: "Compact preset, error status.",
+  left: 0px,
+  top: 780px,
+  fill[2].color: opacity(C.toast.tint-error, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-error, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-error, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-error, 18%),
+    border[0].color: opacity(C.toast.tint-error, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-error,
+      contents: errorIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Sync failed"
+    }
+
+    message {
+      contents: "Stays until you swipe it away."
+    }
+  }
+}
+
+export glassCompactNotification = frame : glassCompact {
+  doc: "Compact preset, notification status.",
+  left: 0px,
+  top: 920px,
+  fill[2].color: opacity(C.toast.tint-notification, 14%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-notification, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-notification, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-notification, 18%),
+    border[0].color: opacity(C.toast.tint-notification, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-notification,
+      contents: notificationIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "New message"
+    }
+
+    message {
+      contents: "Swipe left or right, or press and hold to see both actions."
+    }
+  }
+}
+
+@variants(glassLargeWarning, glassLargeError, glassLargeNotification)
+export glassLarge = frame : glassCard {
+  doc: "Large preset (ToastMetrics.large).",
+  left: 0px,
+  top: 1060px,
+  width: W.widths.large,
+  layout: {stack: {align-items: .start, item-gap: M.large.glyph-gap}},
+  corner-radius: M.large.radius,
+  padding: [M.large.padding-v, M.large.padding-h],
+
+  @with-variant(G.glyphLarge)
+  glyph {}
+
+  content {
+    layout: {stack: {direction: .column, item-gap: M.large.text-gap}},
+
+    title {
+      contents: "Large toast",
+      font-size: M.largeType.title
+    }
+
+    message {
+      contents: "Width, padding and type follow the preset.",
+      font-size: M.largeType.message
+    }
+  }
+}
+
+export glassLargeWarning = frame : glassLarge {
+  doc: "Large preset, warning status.",
+  left: 0px,
+  top: 1200px,
+  fill[2].color: opacity(C.toast.tint-warning, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-warning, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-warning, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-warning, 18%),
+    border[0].color: opacity(C.toast.tint-warning, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-warning,
+      contents: warningIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Battery low"
+    }
+
+    message {
+      contents: "Swipe right to snooze it until later."
+    }
+  }
+}
+
+export glassLargeError = frame : glassLarge {
+  doc: "Large preset, error status.",
+  left: 0px,
+  top: 1340px,
+  fill[2].color: opacity(C.toast.tint-error, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-error, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-error, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-error, 18%),
+    border[0].color: opacity(C.toast.tint-error, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-error,
+      contents: errorIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Sync failed"
+    }
+
+    message {
+      contents: "Stays until you swipe it away."
+    }
+  }
+}
+
+export glassLargeNotification = frame : glassLarge {
+  doc: "Large preset, notification status.",
+  left: 0px,
+  top: 1480px,
+  fill[2].color: opacity(C.toast.tint-notification, 14%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-notification, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-notification, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-notification, 18%),
+    border[0].color: opacity(C.toast.tint-notification, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-notification,
+      contents: notificationIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "New message"
+    }
+
+    message {
+      contents: "Swipe left or right, or press and hold to see both actions."
+    }
+  }
+}
+
+export glassLifted = frame : glassCard {
+  doc: "While a long press carries the card on its action track: the thinner lifted material, no sheen, a softer shadow (black 10%, radius 9, y 6). The kit also scales it to half size.",
+  left: 0px,
+  top: 1640px,
+  fill: [{color: C.toast.lifted-material, blur-radius: 12px}, #00000000],
+  shadow: {drop-shadow: {color: C.toast.lifted-shadow, offset: point(0px, 6px), blur-radius: 9px}}
+}
+
+export glassContrast = frame : glassCard {
+  doc: "Increase Contrast: the gradient edge becomes a solid 1 pt border, borderSubtle for normal and the tint for other statuses.",
+  left: 0px,
+  top: 1760px,
+  border: {color: C.toast.border-subtle, width: 1px}
+}
+
+export glassOpaque = frame : glassCard {
+  doc: "Reduce Transparency: the material, fill and sheen give way to the opaque background. The status wash stays on top.",
+  left: 0px,
+  top: 1880px,
+  fill: [C.toast.opaque-surface-fill, #00000000]
+}
+
+export glassTappable = frame : glassCard {
+  doc: "A toast with a tapAction. Glass draws it like any other card; VoiceOver adds 'Tap to open'.",
+  left: 0px,
+  top: 2000px,
+
+  glyph {
+    symbol {
+      contents: deleteIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Moved to Trash"
+    }
+
+    message {
+      contents: "Tap to undo"
+    }
+  }
+}
+
+@variants(brandWarning, brandError, brandNotification)
+export brandCard = frame : glassCard {
+  doc: "The demo's Brand theme on the glass style: teal, yellow, pink and purple tints, a .headline title and corner radius 14.",
+  left: 0px,
+  top: 2120px,
+  corner-radius: M.brandMetrics.radius,
+
+  glyph {
+    fill[0].color: opacity(C.brand.tint-normal, 18%),
+    border[0].color: opacity(C.brand.tint-normal, 30%),
+
+    symbol {
+      fill[0].color: C.brand.tint-normal
+    }
+  }
+
+  content {
+    title {
+      contents: "Normal",
+      font-size: 17,
+      font-style: F.fonts.semibold
+    }
+
+    message {
+      contents: "Glass style, Brand theme"
+    }
+  }
+}
+
+export brandWarning = frame : brandCard {
+  left: 0px,
+  top: 2240px,
+  fill[2].color: opacity(C.brand.tint-warning, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.brand.tint-warning, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.brand.tint-warning, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.brand.tint-warning, 18%),
+    border[0].color: opacity(C.brand.tint-warning, 30%),
+
+    symbol {
+      fill[0].color: C.brand.tint-warning,
+      contents: warningIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Warning"
+    }
+  }
+}
+
+export brandError = frame : brandCard {
+  left: 0px,
+  top: 2360px,
+  fill[2].color: opacity(C.brand.tint-error, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.brand.tint-error, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.brand.tint-error, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.brand.tint-error, 18%),
+    border[0].color: opacity(C.brand.tint-error, 30%),
+
+    symbol {
+      fill[0].color: C.brand.tint-error,
+      contents: errorIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Error"
+    }
+  }
+}
+
+export brandNotification = frame : brandCard {
+  left: 0px,
+  top: 2480px,
+  fill[2].color: opacity(C.brand.tint-notification, 14%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.brand.tint-notification, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.brand.tint-notification, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.brand.tint-notification, 18%),
+    border[0].color: opacity(C.brand.tint-notification, 30%),
+
+    symbol {
+      fill[0].color: C.brand.tint-notification,
+      contents: notificationIcon
+    }
+  }
+
+  content {
+    title {
+      contents: "Notification"
+    }
+  }
+}
+
+@variants(plainTappable)
+export plainCard = frame {
+  doc: "PlainToastStyle: icon, title and message with no surface, no colour and no fixed type (body text, primary colour). The starting point for a custom style. Shown here on a neutral backdrop.",
+  meta: {code: "PlainToastStyle in Sources/ToastKit/ToastStyle.swift"},
+  left: 0px,
+  top: 2640px,
+  width: W.widths.regular,
+  layout: {stack: {align-items: .start, item-gap: 8px}},
+  children: [glyph, content],
+
+  glyph = asset {
+    width: 18px,
+    height: 18px,
+    fill: C.toast.text-primary,
+    contents: infoIcon
+  }
+
+  content = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [title, message],
+
+    title = text : T.title {
+      width: 100%,
+      contents: "Normal",
+      font-size: 17,
+      font-style: F.fonts.regular
+    }
+
+    message = text : T.title {
+      width: 100%,
+      contents: "Plain style, Standard theme",
+      font-size: 17,
+      font-style: F.fonts.regular
+    }
+  }
+}
+
+export plainTappable = frame : plainCard {
+  left: 0px,
+  top: 2730px,
+
+  glyph {
+    contents: deleteIcon
+  }
+
+  content {
+    title {
+      contents: "Moved to Trash"
+    }
+
+    message {
+      contents: "Tap to undo"
+    }
+  }
+}
+
+@variants(bannerWarning, bannerError, bannerNotification, bannerTappable)
+export bannerCard = frame {
+  doc: "The demo's custom BannerToastStyle (DemoStyles.swift / DemoStyles.kt): a solid colour per status, white icon at .title3, bold title, footnote message, padding 14, radius 14. Ignores ToastTheme.",
+  meta: {code: "Examples/ToastKitDemo/ToastKitDemo/DemoStyles.swift"},
+  left: 0px,
+  top: 2820px,
+  width: W.widths.regular,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  fill: C.banner.normal,
+  corner-radius: 14px,
+  padding: 14px,
+  children: [glyph, content],
+
+  glyph = asset {
+    width: 22px,
+    height: 22px,
+    fill: C.banner.content,
+    contents: infoIcon
+  }
+
+  content = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [title, message],
+
+    title = text : T.title {
+      width: 100%,
+      fill[0].color: C.banner.content,
+      contents: "Normal",
+      font-size: 16,
+      font-style: F.fonts.semibold
+    }
+
+    message = text : T.message {
+      width: 100%,
+      fill[0].color: C.banner.content,
+      contents: "Custom style"
+    }
+  }
+}
+
+export bannerWarning = frame : bannerCard {
+  left: 0px,
+  top: 2910px,
+  fill[0].color: C.banner.warning,
+
+  glyph {
+    contents: warningIcon
+  }
+
+  content {
+    title {
+      contents: "Warning"
+    }
+  }
+}
+
+export bannerError = frame : bannerCard {
+  left: 0px,
+  top: 3000px,
+  fill[0].color: C.banner.error,
+
+  glyph {
+    contents: errorIcon
+  }
+
+  content {
+    title {
+      contents: "Error"
+    }
+  }
+}
+
+export bannerNotification = frame : bannerCard {
+  left: 0px,
+  top: 3090px,
+  fill[0].color: C.banner.notification,
+
+  glyph {
+    contents: notificationIcon
+  }
+
+  content {
+    title {
+      contents: "Notification"
+    }
+  }
+}
+
+export bannerTappable = frame : bannerCard {
+  doc: "With a tap action the banner adds a chevron.",
+  left: 0px,
+  top: 3180px,
+  overrides: [insert(chevron, after = bannerCard.content)],
+
+  glyph {
+    contents: deleteIcon
+  }
+
+  content {
+    title {
+      contents: "Moved to Trash"
+    }
+
+    message {
+      contents: "Tap to undo"
+    }
+  }
+
+  chevron = asset {
+    width: 16px,
+    height: 16px,
+    fill: C.banner.content,
+    contents: chevronIcon
+  }
+}

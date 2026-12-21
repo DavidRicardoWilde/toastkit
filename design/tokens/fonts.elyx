@@ -1,0 +1,13 @@
+import "./fonts-android.elyx" as android
+
+// Font families and style names. iOS draws with the system font (SF Pro); the Android
+// port draws with Roboto, the Compose default. Canvases pick one with
+// @with-context(platform="android"). Style names differ in case between the two families.
+@variants(android.fontsAndroid)
+export fonts = tokens {
+  text: "SF Pro",
+  regular: "Regular",
+  medium: "Medium",
+  semibold: "Semibold",
+  bold: "Bold"
+}

@@ -1,0 +1,605 @@
+import "../tokens/colors.elyx" as C
+import "../tokens/metrics.elyx" as M
+import "../tokens/widths.elyx" as W
+import "./type.elyx" as T
+import "./glyph.elyx" as G
+import "./card.elyx" as K
+import "../tokens/fonts.elyx" as F
+import "design/assets/icons/close.svg" as closeIcon
+import "design/assets/icons/retry.svg" as retryIcon
+import "design/assets/icons/photo.svg" as photoIcon
+import "design/assets/icons/videocam.svg" as videoIcon
+import "design/assets/icons/sync.svg" as syncIcon
+import "design/assets/icons/copy.svg" as copyIcon
+import "design/assets/icons/upload.svg" as uploadIcon
+import "design/assets/icons/success.svg" as successIcon
+import "design/assets/icons/cancel.svg" as cancelIcon
+import "design/assets/icons/error.svg" as errorIcon
+
+// ToastProgressBar: a capsule track in the tint at 20%, filled with the tint. A progress
+// toast is .normal while it runs, so the kit tints the bar with the normal tint (.secondary).
+@variants(
+  progressBarIndeterminate,
+  progressBarReduceMotion,
+  progressBarCompact,
+  progressBarLarge,
+  progressBarAccent
+)
+export progressBar = frame {
+  doc: "Determinate, 42%. Regular preset: 4 pt tall (5 on visionOS). The fill animates linearly over 0.2 s.",
+  left: 0px,
+  top: 0px,
+  width: 180px,
+  height: M.regular.bar,
+  fill: opacity(C.toast.tint-normal, 20%),
+  corner-radius: 100px,
+  overflow: .clip,
+  children: value,
+
+  value = frame {
+    left: 0px,
+    top: 0px,
+    width: 42%,
+    height: 100%,
+    fill: C.toast.tint-normal,
+    corner-radius: 100px
+  }
+}
+
+export progressBarIndeterminate = frame : progressBar {
+  doc: "Indeterminate: a segment 30% of the width sweeps across every 1.4 s. Also drawn while cancelling.",
+  left: 0px,
+  top: 100px,
+
+  value {
+    left: 38%,
+    width: 30%
+  }
+}
+
+export progressBarReduceMotion = frame : progressBar {
+  doc: "Indeterminate under Reduce Motion: no sweep, the whole track at tint 50%. The detail line says 'In progress' instead.",
+  left: 0px,
+  top: 200px,
+
+  value {
+    width: 100%,
+    fill[0].color: opacity(C.toast.tint-normal, 50%)
+  }
+}
+
+export progressBarCompact = frame : progressBar {
+  doc: "Compact preset: 3 pt.",
+  left: 0px,
+  top: 300px,
+  height: M.compact.bar
+}
+
+export progressBarLarge = frame : progressBar {
+  doc: "Large preset: 6 pt.",
+  left: 0px,
+  top: 400px,
+  height: M.large.bar
+}
+
+export progressBarAccent = frame : progressBar {
+  doc: "The public ToastProgressBar(value:) for custom styles, tinted with the accent colour.",
+  left: 0px,
+  top: 500px,
+  fill[0].color: opacity(C.toast.tint-notification, 20%),
+
+  value {
+    fill[0].color: C.toast.tint-notification
+  }
+}
+
+// ToastProgressButton: a 28 pt circle (22 on macOS, 32 on watchOS and visionOS) in the
+// tint at 18%, inside a 44 pt hit target.
+@variants(retryButton, cancelArmed, cancelWinding)
+export cancelButton = frame {
+  doc: "Cancel: xmark. Hidden from VoiceOver; Cancel is a named action on the card.",
+  left: 0px,
+  top: 600px,
+  width: 44px,
+  height: 44px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  children: chip,
+
+  chip = frame {
+    width: M.regular.button,
+    height: M.regular.button,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: opacity(C.toast.tint-normal, 18%),
+    corner-radius: 100px,
+    children: symbol,
+
+    symbol = asset {
+      width: M.regular.button-symbol,
+      height: M.regular.button-symbol,
+      fill: C.toast.tint-normal,
+      contents: closeIcon
+    }
+  }
+}
+
+export retryButton = frame : cancelButton {
+  top: 710px,
+  doc: "Retry: arrow.clockwise, on a failed card whose work can start again.",
+  left: 0px,
+
+  chip {
+    fill[0].color: opacity(C.toast.tint-error, 18%),
+
+    symbol {
+      fill[0].color: C.toast.tint-error,
+      contents: retryIcon
+    }
+  }
+}
+
+export cancelArmed = frame : cancelButton {
+  top: 820px,
+  doc: "With confirmsCancel, the first tap arms the button for 3 s: a capsule that reads 'Tap again to cancel'.",
+  left: 0px,
+  width: .auto,
+  overrides: [remove(cancelButton.chip), insert(capsule, after = .nil)],
+
+  capsule = frame {
+    height: M.regular.button,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: opacity(C.toast.tint-normal, 18%),
+    corner-radius: 100px,
+    padding: [0px, 8px],
+    children: label,
+
+    label = text : T.confirmCancel {
+      fill[0].color: C.toast.tint-normal
+    }
+  }
+}
+
+export cancelWinding = frame : cancelButton {
+  top: 930px,
+  doc: "While cancelling the button dims to 40% and stops taking taps.",
+  left: 0px,
+  opacity: 0.4
+}
+
+// A glass card with work behind it. The glyph and text centre vertically; the title and
+// percent share a row; the detail slot is always reserved while the work runs so the bar
+// never jumps; the button sits at the trailing edge.
+@variants(
+  progressIndeterminate,
+  progressItems,
+  progressCancelling,
+  progressConfirmCancel,
+  progressFailedRetry,
+  progressCompact,
+  progressLarge
+)
+export progressCard = frame : K.glassCard {
+  doc: "Running, determinate: ToastCenter.withProgress reporting bytes. Title and percent on one row (the title keeps to 1 line and truncates at the regular width), the message, a monospaced detail line, then the bar 5 pt lower.",
+  meta: {code: "Sources/ToastKit/ToastCenter+Progress.swift"},
+  left: 0px,
+  top: 1040px,
+  width: W.widths.regular,
+  layout: {stack: {align-items: .center, item-gap: M.regular.glyph-gap}},
+  overrides: [insert(trailing, after = K.glassCard.content)],
+
+  glyph {
+    symbol {
+      contents: photoIcon
+    }
+  }
+
+  content {
+    overrides: [
+      remove(K.glassCard.content.title),
+      insert(titleRow, after = .nil),
+      move(K.glassCard.content.message, after = titleRow),
+      insert(detail, after = K.glassCard.content.message),
+      insert(bar, after = detail)
+    ],
+
+    message {
+      contents: "IMG_2041.heic"
+    }
+
+    titleRow = frame {
+      width: 100%,
+      layout: {stack: {align-items: .end, item-gap: 8px}},
+      children: [title, percent],
+
+      title = text : T.title {
+        width: 100%,
+        contents: "Uploading…"
+      }
+
+      percent = text : T.percent {}
+    }
+
+    detail = text : T.detail {
+      width: 100%
+    }
+
+    bar = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [5px, 0px, 0px],
+      children: track,
+
+      track = frame : progressBar {
+        width: 100%
+      }
+    }
+  }
+
+  trailing = frame : cancelButton {}
+}
+
+export progressIndeterminate = frame : progressCard {
+  doc: "Running, indeterminate: no percent. With no detail of its own the line says 'In progress'.",
+  left: 0px,
+  top: 1240px,
+
+  glyph {
+    symbol {
+      contents: syncIcon
+    }
+  }
+
+  content {
+    message {
+      contents: "Preparing…"
+    }
+
+    titleRow {
+      title {
+        contents: "Syncing library"
+      }
+
+      percent {
+        display: .none
+      }
+    }
+
+    detail {
+      contents: "In progress"
+    }
+
+    bar {
+      @with-variant(progressBarIndeterminate)
+      track {}
+    }
+  }
+}
+
+export progressItems = frame : progressCard {
+  doc: "Running, counted in items: ToastProgress.items(3, of: 6). The burst on the Progress demo.",
+  left: 0px,
+  top: 1440px,
+
+  glyph {
+    symbol {
+      contents: copyIcon
+    }
+  }
+
+  content {
+    overrides: [remove(K.glassCard.content.message)],
+
+    titleRow {
+      title {
+        contents: "Copying fil…"
+      }
+
+      percent {
+        contents: "50%"
+      }
+    }
+
+    detail {
+      contents: "3 of 6"
+    }
+
+    bar {
+      track {
+        value {
+          width: 50%
+        }
+      }
+    }
+  }
+}
+
+export progressCancelling = frame : progressCard {
+  doc: "Cancelling: the bar sweeps, the detail says 'Cancelling…', the button dims until the work stops.",
+  left: 0px,
+  top: 1640px,
+
+  glyph {
+    symbol {
+      contents: videoIcon
+    }
+  }
+
+  content {
+    message {
+      contents: "Holiday.mov"
+    }
+
+    titleRow {
+      title {
+        contents: "Uploading…"
+      }
+
+      percent {
+        contents: "63%"
+      }
+    }
+
+    detail {
+      contents: "Cancelling…"
+    }
+
+    bar {
+      @with-variant(progressBarIndeterminate)
+      track {}
+    }
+  }
+
+  @with-variant(cancelWinding)
+  trailing {}
+}
+
+export progressConfirmCancel = frame : progressCard {
+  doc: "Confirm Cancel on: after the first tap the button reads 'Tap again to cancel' for 3 seconds.",
+  left: 0px,
+  top: 1840px,
+  width: W.widths.large,
+
+  glyph {
+    symbol {
+      contents: videoIcon
+    }
+  }
+
+  content {
+    message {
+      contents: "Holiday.mov"
+    }
+
+    titleRow {
+      title {
+        contents: "Uploading video"
+      }
+
+      percent {
+        contents: "18%"
+      }
+    }
+
+    detail {
+      contents: "92 MB of 512 MB"
+    }
+
+    bar {
+      track {
+        value {
+          width: 18%
+        }
+      }
+    }
+  }
+
+  @with-variant(cancelArmed)
+  trailing {}
+}
+
+export progressFailedRetry = frame : progressCard {
+  doc: "Failed, with Retry: the card turns .error, the bar, percent and detail go, and Retry starts a new run on the same card.",
+  left: 0px,
+  top: 2040px,
+  fill[2].color: opacity(C.toast.tint-error, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-error, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-error, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  glyph {
+    fill[0].color: opacity(C.toast.tint-error, 18%),
+    border[0].color: opacity(C.toast.tint-error, 30%),
+
+    symbol {
+      fill[0].color: C.toast.tint-error,
+      contents: errorIcon
+    }
+  }
+
+  content {
+    overrides: [remove(progressCard.detail), remove(progressCard.bar)],
+
+    message {
+      contents: "The server went away. Try again."
+    }
+
+    titleRow {
+      title {
+        contents: "Sync failed"
+      }
+
+      percent {
+        display: .none
+      }
+    }
+  }
+
+  @with-variant(retryButton)
+  trailing {}
+}
+
+export progressCompact = frame : progressCard {
+  doc: "Compact preset: 3 pt bar, compact type and padding.",
+  left: 0px,
+  top: 2240px,
+  width: W.widths.compact,
+  layout: {stack: {align-items: .center, item-gap: M.compact.glyph-gap}},
+  corner-radius: M.compact.radius,
+  padding: [M.compact.padding-v, M.compact.padding-h],
+
+  @with-variant(G.glyphCompact)
+  glyph {
+    symbol {
+      contents: photoIcon
+    }
+  }
+
+  content {
+    layout: {stack: {direction: .column, item-gap: M.compact.text-gap}},
+
+    message {
+      font-size: M.compactType.message
+    }
+
+    titleRow {
+      title {
+        contents: "Uploadi…",
+        font-size: M.compactType.title
+      }
+
+      percent {
+        font-size: M.compactType.message
+      }
+    }
+
+    detail {
+      contents: "4.2 MB of…",
+      font-size: M.compactType.message
+    }
+
+    bar {
+      padding: [6px, 0px, 0px],
+
+      track {
+        height: M.compact.bar
+      }
+    }
+  }
+}
+
+export progressLarge = frame : progressCard {
+  doc: "Large preset: 6 pt bar; the title may take 2 lines while running.",
+  left: 0px,
+  top: 2440px,
+  width: W.widths.large,
+  layout: {stack: {align-items: .center, item-gap: M.large.glyph-gap}},
+  corner-radius: M.large.radius,
+  padding: [M.large.padding-v, M.large.padding-h],
+
+  @with-variant(G.glyphLarge)
+  glyph {
+    symbol {
+      contents: photoIcon
+    }
+  }
+
+  content {
+    layout: {stack: {direction: .column, item-gap: M.large.text-gap}},
+
+    message {
+      font-size: M.largeType.message
+    }
+
+    titleRow {
+      title {
+        contents: "Uploading photo",
+        font-size: M.largeType.title,
+        font-style: F.fonts.semibold
+      }
+
+      percent {
+        font-size: M.largeType.message
+      }
+    }
+
+    detail {
+      font-size: M.largeType.message
+    }
+
+    bar {
+      padding: [4px, 0px, 0px],
+
+      track {
+        height: M.large.bar
+      }
+    }
+  }
+}
+
+// Finished cards keep the glass layout with no progress parts. Succeeded keeps .normal
+// with checkmark.circle.fill; Cancelled keeps .normal with xmark.circle.fill.
+@variants(progressCancelled, progressFailed)
+export progressSucceeded = frame : K.glassCard {
+  doc: "Succeeded: the card finishes in place as the result ('Photo uploaded'), then times out like any toast.",
+  left: 0px,
+  top: 2640px,
+
+  @with-variant(G.glyphSucceeded)
+  glyph {}
+
+  content {
+    title {
+      contents: "Photo uploaded"
+    }
+
+    message {
+      contents: "IMG_2041.heic"
+    }
+  }
+}
+
+export progressCancelled = frame : progressSucceeded {
+  doc: "Cancelled: 'Cancelled' with no message.",
+  left: 0px,
+  top: 2840px,
+  overrides: [],
+
+  @with-variant(G.glyphCancelled)
+  glyph {}
+
+  content {
+    title {
+      contents: "Cancelled"
+    }
+
+    message {
+      display: .none
+    }
+  }
+}
+
+export progressFailed = frame : progressSucceeded {
+  doc: "Failed with no retry: an ordinary error card ('Export failed').",
+  left: 0px,
+  top: 3040px,
+  fill[2].color: opacity(C.toast.tint-error, 16%),
+  border: {linear-gradient: {angle: 135deg, stops: [stop(0%, C.toast.edge-highlight), stop(100%, opacity(C.toast.tint-error, 45%))]}, width: 0.9px},
+  shadow: [
+    {drop-shadow: {color: C.toast.shadow, offset: point(0px, 12px), blur-radius: 28px}},
+    {drop-shadow: {color: opacity(C.toast.tint-error, 30%), offset: point(0px, 6px), blur-radius: 18px}}
+  ],
+
+  @with-variant(G.glyphError)
+  glyph {}
+
+  content {
+    title {
+      contents: "Export failed"
+    }
+
+    message {
+      contents: "The disk is full."
+    }
+  }
+}

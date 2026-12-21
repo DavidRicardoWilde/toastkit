@@ -1,0 +1,29 @@
+import "./colors-dark.elyx" as dark
+
+// iOS system colours the demo app's Form, navigation and tab bar resolve to.
+@variants(dark.iosDark)
+export ios = tokens {
+  grouped-background: #f2f2f7,
+  cell: #ffffff,
+  label: #000000,
+  secondary-label: #3c3c4399,
+  tertiary-label: #3c3c434d,
+  separator: #3c3c434a,
+  // The demo's AccentColor set is empty, so the tint is system blue.
+  accent: #007aff,
+  destructive: #ff3b30,
+  segmented-track: #7676801f,
+  segmented-thumb: #ffffff,
+  switch-on: #34c759,
+  switch-off: #78788029,
+  switch-knob: #ffffff,
+  // Floating Liquid Glass tab bar (iOS 26).
+  tab-glass: #f9f9f9cc,
+  tab-glass-stroke: #ffffffb3,
+  tab-selected: #0000000f,
+  tab-unselected: #1c1c1e,
+  // .quaternary fill of a Sizes pane.
+  quaternary-fill: #74748014,
+  bordered-button: #7878801f,
+  home-indicator: #000000
+}

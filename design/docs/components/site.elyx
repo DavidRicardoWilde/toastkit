@@ -1,0 +1,1643 @@
+use "design/assets/fonts/dm/DMSans-Variable.ttf"
+use "design/assets/fonts/dm/DMMono-Regular.ttf"
+use "design/assets/fonts/dm/DMMono-Medium.ttf"
+use "design/assets/fonts/playfair/PlayfairDisplay-Italic-Variable.ttf"
+import "design/docs/tokens/colors.elyx" as S
+import "design/assets/icons/search.svg" as searchIcon
+
+// Building blocks of the ToastKit docs site (docs/src/components/DocPage.astro and
+// docs/src/styles/global.css). Pages in ../screens instance these.
+
+export brandMark = frame {
+  doc: "The brand mark: favicon.svg, an italic serif 't' on #242321 with 300/1024 corner radius.",
+  meta: {code: "docs/public/favicon.svg"},
+  left: 0px,
+  top: 0px,
+  width: 29px,
+  height: 29px,
+  layout: {stack: {align-items: .center, justify-content: .center}},
+  fill: #242321,
+  corner-radius: 9px,
+  children: [t],
+
+  t = text {
+    fill: #ffffff,
+    contents: "t",
+    font-size: 18,
+    font-family: "Playfair Display",
+    font-style: "Bold Italic"
+  }
+}
+
+export topbar = frame {
+  doc: "Top bar, desktop: 68 px, sticky, header-bg with a 16 px backdrop blur. GitHub link, theme menu (◐: Light, Dark, System) and the language menu.",
+  meta: {code: "docs/src/components/DocPage.astro"},
+  left: 0px,
+  top: 80px,
+  width: 100%,
+  height: 68px,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  fill: S.site.header-bg,
+  padding: [0px, 100px],
+  children: [brand, links],
+
+  brand = frame {
+    layout: {stack: {align-items: .center, item-gap: 11px}},
+    children: [mark, name],
+
+    mark = frame {
+      width: 29px,
+      height: 29px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: #242321,
+      corner-radius: 9px,
+      children: [t],
+
+      t = text {
+        fill: #ffffff,
+        contents: "t",
+        font-size: 18,
+        font-family: "Playfair Display",
+        font-style: "Bold Italic"
+      }
+    }
+
+    name = text {
+      fill: S.site.ink,
+      contents: "ToastKit / Docs",
+      font-size: 16,
+      font-family: "DM Sans",
+      font-style: "Bold",
+      letter-spacing: -3%,
+      subrange: [{range: [8, 15], fill: S.site.text-subtle, font-style: "Medium"}]
+    }
+  }
+
+  links = frame {
+    layout: {stack: {align-items: .center, item-gap: 28px}},
+    children: [github, theme, locale],
+
+    github = text {
+      fill: S.site.text-soft,
+      contents: "GitHub ↗",
+      font-size: 13,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+
+    theme = frame {
+      width: 34px,
+      height: 34px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: S.site.surface,
+      border: {color: S.site.control-border, width: 1px},
+      corner-radius: 7px,
+      children: [glyph],
+
+      glyph = text {
+        fill: S.site.control-text,
+        contents: "◐",
+        font-size: 16,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    locale = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      fill: S.site.surface,
+      border: {color: S.site.control-border, width: 1px},
+      corner-radius: 7px,
+      padding: [7px, 10px],
+      children: [label, chevron],
+
+      label = text {
+        fill: S.site.control-text,
+        contents: "EN",
+        font-size: 12,
+        font-family: "DM Sans",
+        font-style: "SemiBold"
+      }
+
+      chevron = text {
+        fill: S.site.text-subtle,
+        contents: "⌄",
+        font-size: 12,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+  }
+}
+
+export topbarMobile = frame {
+  doc: "Top bar under 680 px: 58 px tall, 18 px sides, the GitHub link hidden.",
+  left: 0px,
+  top: 200px,
+  width: 100%,
+  height: 58px,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  fill: S.site.header-bg,
+  padding: [0px, 18px],
+  children: [brand, links],
+
+  brand = frame {
+    layout: {stack: {align-items: .center, item-gap: 11px}},
+    children: [mark, name],
+
+    mark = frame {
+      width: 29px,
+      height: 29px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: #242321,
+      corner-radius: 9px,
+      children: [t],
+
+      t = text {
+        fill: #ffffff,
+        contents: "t",
+        font-size: 18,
+        font-family: "Playfair Display",
+        font-style: "Bold Italic"
+      }
+    }
+
+    name = text {
+      fill: S.site.ink,
+      contents: "ToastKit / Docs",
+      font-size: 15,
+      font-family: "DM Sans",
+      font-style: "Bold",
+      letter-spacing: -3%,
+      subrange: [{range: [8, 15], fill: S.site.text-subtle, font-style: "Medium"}]
+    }
+  }
+
+  links = frame {
+    layout: {stack: {align-items: .center, item-gap: 14px}},
+    children: [theme, locale],
+
+    theme = frame {
+      width: 34px,
+      height: 34px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: S.site.surface,
+      border: {color: S.site.control-border, width: 1px},
+      corner-radius: 7px,
+      children: [glyph],
+
+      glyph = text {
+        fill: S.site.control-text,
+        contents: "◐",
+        font-size: 16,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    locale = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      fill: S.site.surface,
+      border: {color: S.site.control-border, width: 1px},
+      corner-radius: 7px,
+      padding: [7px, 10px],
+      children: [label, chevron],
+
+      label = text {
+        fill: S.site.control-text,
+        contents: "EN",
+        font-size: 12,
+        font-family: "DM Sans",
+        font-style: "SemiBold"
+      }
+
+      chevron = text {
+        fill: S.site.text-subtle,
+        contents: "⌄",
+        font-size: 12,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+  }
+}
+
+export sidebar = frame {
+  doc: "Sidebar, 220 px: search (⌘K), GUIDES and the 14 sections numbered 00–13; the current page is selected. The note sits at the bottom of the sticky column.",
+  left: 0px,
+  top: 320px,
+  width: 220px,
+  height: 790px,
+  layout: {stack: {direction: .column}},
+  padding: [54px, 0px, 0px],
+  children: [search, eyebrow, nav, spacer, note],
+
+  search = frame {
+    width: 100%,
+    height: 40px,
+    layout: {stack: {align-items: .center, item-gap: 9px}},
+    fill: S.site.surface-raised,
+    border: {color: S.site.line, width: 1px},
+    corner-radius: 8px,
+    padding: [0px, 10px],
+    children: [badge, placeholder, kbd],
+
+    badge = frame {
+      width: 17px,
+      height: 17px,
+      layout: {stack: {}},
+      children: [lens],
+
+      lens = asset {
+        width: 17px,
+        height: 17px,
+        fill: S.site.text-subtle,
+        contents: searchIcon
+      }
+    }
+
+    placeholder = text {
+      width: 100%,
+      fill: S.site.text-subtle,
+      contents: "Search docs…",
+      font-size: 11,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+
+    kbd = frame {
+      fill: S.site.surface,
+      border: {color: S.site.line, width: 1px},
+      corner-radius: 4px,
+      padding: [3px, 5px],
+      layout: {stack: {}},
+      children: [keys],
+
+      keys = text {
+        fill: S.site.text-subtle,
+        contents: "⌘ K",
+        font-size: 9,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+    }
+  }
+
+  eyebrow = text {
+    fill: S.site.text-subtle,
+    contents: "GUIDES",
+    font-size: 10,
+    font-family: "DM Mono",
+    font-style: "Medium",
+    letter-spacing: 13%
+  }
+
+  nav = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 5px}},
+    padding: [17px, 0px, 0px],
+    children: [l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13],
+
+    l0 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: S.site.selected-bg,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.index-text,
+        contents: "00",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.selected-text,
+        contents: "About ToastKit",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "SemiBold"
+      }
+    }
+
+    l1 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "01",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Get started",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l2 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "02",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "AI agents",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l3 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "03",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Toast messages",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l4 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "04",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Display duration",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l5 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "05",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Gestures & actions",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l6 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "06",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Styles & themes",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l7 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "07",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Placement & width",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l8 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "08",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Sizes",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l9 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "09",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Dismissing toasts",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l10 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "10",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Progress toasts",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l11 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "11",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Accessibility",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l12 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "12",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "App localization",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l13 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "13",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Project & community",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 100%
+  }
+
+  note = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 5px}},
+    padding: [16px, 4px, 23px, 20px],
+    children: [rule, dot, title, platforms],
+
+    rule = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 1px,
+      fill: S.site.line
+    }
+
+    dot = frame {
+      ignore-stack: .true,
+      left: 2px,
+      top: 21px,
+      width: 7px,
+      height: 7px,
+      fill: S.site.note-dot,
+      border: {color: S.site.note-ring, width: 3px, position: .outside},
+      corner-radius: 100px
+    }
+
+    title = text {
+      fill: S.site.ink,
+      contents: "Built for SwiftUI",
+      font-size: 12,
+      font-family: "DM Sans",
+      font-style: "SemiBold"
+    }
+
+    platforms = text {
+      fill: #999999,
+      contents: "iOS 17+ · iPadOS 17+",
+      font-size: 10,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+  }
+}
+
+export sidebar08 = frame {
+  doc: "Sidebar with Sizes (08) selected.",
+  left: 280px,
+  top: 320px,
+  width: 220px,
+  height: 790px,
+  layout: {stack: {direction: .column}},
+  padding: [54px, 0px, 0px],
+  children: [search, eyebrow, nav, spacer, note],
+
+  search = frame {
+    width: 100%,
+    height: 40px,
+    layout: {stack: {align-items: .center, item-gap: 9px}},
+    fill: S.site.surface-raised,
+    border: {color: S.site.line, width: 1px},
+    corner-radius: 8px,
+    padding: [0px, 10px],
+    children: [badge, placeholder, kbd],
+
+    badge = frame {
+      width: 17px,
+      height: 17px,
+      layout: {stack: {}},
+      children: [lens],
+
+      lens = asset {
+        width: 17px,
+        height: 17px,
+        fill: S.site.text-subtle,
+        contents: searchIcon
+      }
+    }
+
+    placeholder = text {
+      width: 100%,
+      fill: S.site.text-subtle,
+      contents: "Search docs…",
+      font-size: 11,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+
+    kbd = frame {
+      fill: S.site.surface,
+      border: {color: S.site.line, width: 1px},
+      corner-radius: 4px,
+      padding: [3px, 5px],
+      layout: {stack: {}},
+      children: [keys],
+
+      keys = text {
+        fill: S.site.text-subtle,
+        contents: "⌘ K",
+        font-size: 9,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+    }
+  }
+
+  eyebrow = text {
+    fill: S.site.text-subtle,
+    contents: "GUIDES",
+    font-size: 10,
+    font-family: "DM Mono",
+    font-style: "Medium",
+    letter-spacing: 13%
+  }
+
+  nav = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 5px}},
+    padding: [17px, 0px, 0px],
+    children: [l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13],
+
+    l0 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "00",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "About ToastKit",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l1 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "01",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Get started",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l2 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "02",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "AI agents",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l3 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "03",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Toast messages",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l4 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "04",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Display duration",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l5 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "05",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Gestures & actions",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l6 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "06",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Styles & themes",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l7 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "07",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Placement & width",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l8 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: S.site.selected-bg,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.index-text,
+        contents: "08",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.selected-text,
+        contents: "Sizes",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "SemiBold"
+      }
+    }
+
+    l9 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "09",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Dismissing toasts",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l10 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "10",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Progress toasts",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l11 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "11",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Accessibility",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l12 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "12",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "App localization",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    l13 = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: #00000000,
+      corner-radius: 7px,
+      padding: [10px, 11px],
+      children: [number, label],
+
+      number = text {
+        fill: S.site.nav-number,
+        contents: "13",
+        font-size: 10,
+        font-family: "DM Mono",
+        font-style: "Regular"
+      }
+
+      label = text {
+        fill: S.site.text-soft,
+        contents: "Project & community",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 100%
+  }
+
+  note = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 5px}},
+    padding: [16px, 4px, 23px, 20px],
+    children: [rule, dot, title, platforms],
+
+    rule = frame {
+      ignore-stack: .true,
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 1px,
+      fill: S.site.line
+    }
+
+    dot = frame {
+      ignore-stack: .true,
+      left: 2px,
+      top: 21px,
+      width: 7px,
+      height: 7px,
+      fill: S.site.note-dot,
+      border: {color: S.site.note-ring, width: 3px, position: .outside},
+      corner-radius: 100px
+    }
+
+    title = text {
+      fill: S.site.ink,
+      contents: "Built for SwiftUI",
+      font-size: 12,
+      font-family: "DM Sans",
+      font-style: "SemiBold"
+    }
+
+    platforms = text {
+      fill: #999999,
+      contents: "iOS 17+ · iPadOS 17+",
+      font-size: 10,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+  }
+}
+
+export heroArt = frame {
+  doc: "Hero art: a soft violet glow, 'Sync complete' tilted 5° at 64% and 'Changes saved' tilted −3° in front, with a handwritten-style caption.",
+  left: 560px,
+  top: 320px,
+  width: 300px,
+  height: 253px,
+  children: [glow, back, front, caption],
+
+  glow = shape {
+    type: .ellipse,
+    ignore-stack: .true,
+    left: 40px,
+    top: 18px,
+    width: 230px,
+    height: 190px,
+    fill: {radial-gradient: {stops: [stop(0%, S.site.glow-center), stop(38%, S.site.glow-edge), stop(72%, opacity(S.site.glow-edge, 0%))]}},
+    filter: {type: .gaussian-blur, radius: 7px}
+  }
+
+  back = frame {
+    ignore-stack: .true,
+    left: 47px,
+    top: 36px,
+    width: 250px,
+    opacity: 0.64,
+    transform: [0.9962, -0.0872, 2.92, 0.0872, 0.9962, -10.79],
+    layout: {stack: {align-items: .center, item-gap: 11px}},
+    fill: S.site.toast-card,
+    border: {color: S.site.toast-card-border, width: 1px},
+    corner-radius: 13px,
+    padding: [13px, 14px],
+    shadow: {drop-shadow: {color: S.site.toast-card-shadow, offset: point(0px, 14px), blur-radius: 36px}},
+    children: [badge, words],
+
+    badge = frame {
+      width: 28px,
+      height: 28px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: S.site.mini-icon-muted,
+      corner-radius: 9px,
+      children: [glyph],
+
+      glyph = text {
+        fill: S.site.mini-icon-muted-text,
+        contents: "↻",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Bold"
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [title, message],
+
+      title = text {
+        fill: S.site.ink,
+        contents: "Sync complete",
+        font-size: 12,
+        font-family: "DM Sans",
+        font-style: "SemiBold"
+      }
+
+      message = text {
+        fill: S.site.text-subtle,
+        contents: "Everything is up to date",
+        font-size: 10,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+  }
+
+  front = frame {
+    ignore-stack: .true,
+    left: 2px,
+    top: 104px,
+    width: 250px,
+    transform: [0.9986, 0.0523, -1.29, -0.0523, 0.9986, 6.58],
+    layout: {stack: {align-items: .center, item-gap: 11px}},
+    fill: S.site.toast-card,
+    border: {color: S.site.toast-card-border, width: 1px},
+    corner-radius: 13px,
+    padding: [13px, 14px],
+    shadow: {drop-shadow: {color: S.site.toast-card-shadow, offset: point(0px, 14px), blur-radius: 36px}},
+    opacity: 1,
+    children: [badge, words, spark],
+
+    badge = frame {
+      width: 28px,
+      height: 28px,
+      layout: {stack: {align-items: .center, justify-content: .center}},
+      fill: S.site.mini-icon,
+      corner-radius: 9px,
+      children: [glyph],
+
+      glyph = text {
+        fill: S.site.mini-icon-text,
+        contents: "✓",
+        font-size: 13,
+        font-family: "DM Sans",
+        font-style: "Bold"
+      }
+    }
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 3px}},
+      children: [title, message],
+
+      title = text {
+        fill: S.site.ink,
+        contents: "Changes saved",
+        font-size: 12,
+        font-family: "DM Sans",
+        font-style: "SemiBold"
+      }
+
+      message = text {
+        fill: S.site.text-subtle,
+        contents: "Your work is safe and sound.",
+        font-size: 10,
+        font-family: "DM Sans",
+        font-style: "Regular"
+      }
+    }
+
+    spark = text {
+      fill: S.site.spark,
+      contents: "✦",
+      font-size: 17,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+  }
+
+  caption = text {
+    ignore-stack: .true,
+    right: 8px,
+    bottom: 6px,
+    transform: [0.9994, 0.0349, -0.15, -0.0349, 0.9994, 3.32],
+    fill: #9c9b95,
+    contents: "A little feedback goes a long way ✳",
+    font-size: 9,
+    font-family: "DM Mono",
+    font-style: "Regular",
+    subrange: [{range: [34, 35], fill: S.site.caption-accent, font-size: 14, font-family: "DM Sans"}]
+  }
+}
+
+export primaryButton = frame {
+  doc: "Primary button: #292824, 12 px semibold, radius 7. Hover turns violet and lifts 1 px. Dark: #eeeee9 with dark text.",
+  left: 560px,
+  top: 640px,
+  layout: {stack: {align-items: .center}},
+  fill: S.site.primary-button,
+  corner-radius: 7px,
+  padding: [11px, 15px],
+  shadow: {drop-shadow: {color: #25221d1c, offset: point(0px, 3px), blur-radius: 8px}},
+  children: [label],
+
+  label = text {
+    fill: S.site.primary-button-text,
+    contents: "Start building ↓",
+    font-size: 12,
+    font-family: "DM Sans",
+    font-style: "SemiBold"
+  }
+}
+
+export callout = frame {
+  doc: "Callout: violet tint, 1 px border, radius 8.",
+  left: 900px,
+  top: 320px,
+  width: 800px,
+  layout: {stack: {item-gap: 12px}},
+  fill: S.site.callout-bg,
+  border: {color: S.site.callout-border, width: 1px},
+  corner-radius: 8px,
+  padding: [14px, 16px],
+  children: [symbol, words],
+
+  symbol = text {
+    fill: #7762bb,
+    contents: "↗",
+    font-size: 15,
+    font-family: "DM Sans",
+    font-style: "Regular"
+  }
+
+  words = text {
+    width: 100%,
+    fill: S.site.text-soft,
+    contents: "Open source on GitHub. Browse the source, releases and demo project in the ToastKit repository.",
+    font-size: 12,
+    font-family: "DM Sans",
+    font-style: "Regular",
+    line-height: 1.65,
+    subrange: [{range: [0, 22], fill: S.site.ink, font-style: "SemiBold"}]
+  }
+}
+
+export infoCard = frame {
+  doc: "Info card in the two-column grid, with a pill: neutral, amber, red or violet.",
+  left: 900px,
+  top: 420px,
+  width: 395px,
+  layout: {stack: {direction: .column}},
+  fill: S.site.surface-raised,
+  border: {color: S.site.line, width: 1px},
+  corner-radius: 8px,
+  padding: [15px, 16px],
+  children: [pill, gap, title, gap2, body],
+
+  pill = frame {
+    layout: {stack: {}},
+    fill: S.site.pill-amber-bg,
+    corner-radius: 4px,
+    padding: [4px, 6px],
+    children: [label],
+
+    label = text {
+      fill: S.site.pill-amber-text,
+      contents: "ACTIONS",
+      font-size: 8,
+      font-family: "DM Mono",
+      font-style: "Regular",
+      letter-spacing: 6%
+    }
+  }
+
+  gap = frame {
+    height: 10px
+  }
+
+  title = text {
+    width: 100%,
+    fill: S.site.ink,
+    contents: "Gestures with clear choices",
+    font-size: 12,
+    font-family: "DM Sans",
+    font-style: "Bold"
+  }
+
+  gap2 = frame {
+    height: 4px
+  }
+
+  body = text {
+    width: 100%,
+    fill: S.site.text-soft,
+    contents: "Tap, swipe, or press and hold to reveal named actions before choosing.",
+    font-size: 11,
+    font-family: "DM Sans",
+    font-style: "Regular",
+    line-height: 1.6
+  }
+}
+
+export codeBlock = frame {
+  doc: "Code block: #242522 in both themes, DM Mono 11/1.85; keywords #c7a8ff, types #9ecce2, strings #afd0a2, comments #969992.",
+  left: 900px,
+  top: 560px,
+  width: 800px,
+  layout: {stack: {direction: .column}},
+  fill: S.site.pre-bg,
+  corner-radius: 9px,
+  padding: [20px, 22px],
+  shadow: {drop-shadow: {color: #21211e0b, offset: point(0px, 3px), blur-radius: 10px}},
+  children: [words],
+
+  words = text {
+    width: 100%,
+    fill: S.site.pre-text,
+    contents: "MyScreen()\n    .toasts(toasts)\n    .toastMetrics(.compact)   // .compact, .regular (the default) or .large\n\n// Your own sizes\nMyScreen()\n    .toasts(toasts)\n    .toastMetrics(ToastMetrics(\n        width: .fraction(0.8),\n        cornerRadius: 12,\n        messageLineLimit: 3,\n        progressBarHeight: 6\n    ))\n\n// An explicit width beats the size’s\nMyScreen()\n    .toasts(toasts, width: .fraction(0.9))\n    .toastMetrics(.large)",
+    font-size: 11,
+    font-family: "DM Mono",
+    font-style: "Regular",
+    line-height: 1.85,
+    subrange: [{range: [61, 106], fill: S.site.syntax-comment}, {range: [108, 125], fill: S.site.syntax-comment}, {range: [175, 187], fill: S.site.syntax-type}, {range: [312, 349], fill: S.site.syntax-comment}]
+  }
+}
+
+export table = frame {
+  doc: "Table: mono uppercase header on surface-soft, 1 px rules.",
+  left: 900px,
+  top: 1040px,
+  width: 800px,
+  layout: {stack: {direction: .column}},
+  border: {color: S.site.line, width: 1px},
+  corner-radius: 8px,
+  overflow: .clip,
+  children: [r0, r1, r2, r3],
+
+  r0 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    fill: S.site.surface-soft,
+    padding: [11px, 13px],
+    children: [a, b, line],
+
+    a = text {
+      width: 100%,
+      fill: S.site.text-subtle,
+      contents: "PRESET",
+      font-size: 9,
+      font-family: "DM Mono",
+      font-style: "Regular",
+      letter-spacing: 5%
+    }
+
+    b = text {
+      width: 100%,
+      fill: S.site.text-subtle,
+      contents: "IOS",
+      font-size: 9,
+      font-family: "DM Mono",
+      font-style: "Regular",
+      letter-spacing: 5%
+    }
+
+    line = frame {
+      ignore-stack: .true,
+      left: 0px,
+      bottom: 0px,
+      width: 100%,
+      height: 1px,
+      fill: S.site.line
+    }
+  }
+
+  r1 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    fill: #00000000,
+    padding: [11px, 13px],
+    children: [a, b, line],
+
+    a = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [code],
+
+      code = frame {
+        fill: S.site.code-bg,
+        corner-radius: 4px,
+        padding: [3px, 5px],
+        layout: {stack: {}},
+        children: [words],
+
+        words = text {
+          fill: S.site.code-text,
+          contents: ".compact",
+          font-size: 11,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+
+    b = text {
+      width: 100%,
+      fill: S.site.text-soft,
+      contents: "50% · 16",
+      font-size: 11,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+
+    line = frame {
+      ignore-stack: .true,
+      left: 0px,
+      bottom: 0px,
+      width: 100%,
+      height: 1px,
+      fill: S.site.line
+    }
+  }
+
+  r2 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    fill: #00000000,
+    padding: [11px, 13px],
+    children: [a, b, line],
+
+    a = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [code],
+
+      code = frame {
+        fill: S.site.code-bg,
+        corner-radius: 4px,
+        padding: [3px, 5px],
+        layout: {stack: {}},
+        children: [words],
+
+        words = text {
+          fill: S.site.code-text,
+          contents: ".regular",
+          font-size: 11,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+
+    b = text {
+      width: 100%,
+      fill: S.site.text-soft,
+      contents: "60% · 22",
+      font-size: 11,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+
+    line = frame {
+      ignore-stack: .true,
+      left: 0px,
+      bottom: 0px,
+      width: 100%,
+      height: 1px,
+      fill: S.site.line
+    }
+  }
+
+  r3 = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center}},
+    fill: #00000000,
+    padding: [11px, 13px],
+    children: [a, b],
+
+    a = frame {
+      width: 100%,
+      layout: {stack: {}},
+      children: [code],
+
+      code = frame {
+        fill: S.site.code-bg,
+        corner-radius: 4px,
+        padding: [3px, 5px],
+        layout: {stack: {}},
+        children: [words],
+
+        words = text {
+          fill: S.site.code-text,
+          contents: ".large",
+          font-size: 11,
+          font-family: "DM Mono",
+          font-style: "Regular"
+        }
+      }
+    }
+
+    b = text {
+      width: 100%,
+      fill: S.site.text-soft,
+      contents: "80% · 28",
+      font-size: 11,
+      font-family: "DM Sans",
+      font-style: "Regular"
+    }
+  }
+}

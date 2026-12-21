@@ -1,0 +1,2023 @@
+import "./components/type.elyx" as Type
+import "./components/glyph.elyx" as Glyph
+import "./components/card.elyx" as Card
+import "./components/progress.elyx" as Progress
+import "./components/track.elyx" as Track
+import "./components/stack.elyx" as Stack
+import "./components/removal.elyx" as Removal
+import "./android/components/track.elyx" as AndroidTrack
+
+typeTitle = text : Type.title {
+  left: 0px,
+  top: 0px
+}
+
+typeMessage = text : Type.message {
+  left: 0px,
+  top: 40px
+}
+
+typePercent = text : Type.percent {
+  left: 0px,
+  top: 80px
+}
+
+typeDetail = text : Type.detail {
+  left: 0px,
+  top: 120px
+}
+
+typeCompactMessage = text : Type.compactMessage {
+  left: 0px,
+  top: 160px
+}
+
+typeLargeMessage = text : Type.largeMessage {
+  left: 0px,
+  top: 200px
+}
+
+typeCompactTitle = text : Type.compactTitle {
+  left: 0px,
+  top: 240px
+}
+
+typeLargeTitle = text : Type.largeTitle {
+  left: 0px,
+  top: 280px
+}
+
+typeBrandTitle = text : Type.brandTitle {
+  left: 0px,
+  top: 320px
+}
+
+typeActionTitle = text : Type.actionTitle {
+  left: 0px,
+  top: 360px
+}
+
+typeActionSubtitle = text : Type.actionSubtitle {
+  left: 0px,
+  top: 400px
+}
+
+typeCompactActionTitle = text : Type.compactActionTitle {
+  left: 0px,
+  top: 440px
+}
+
+typeLargeActionTitle = text : Type.largeActionTitle {
+  left: 0px,
+  top: 480px
+}
+
+typeConfirmCancel = text : Type.confirmCancel {
+  left: 0px,
+  top: 520px
+}
+
+@with-context(appearance="dark")
+typeTitleDark = text : Type.title {
+  left: 702px,
+  top: 0px
+}
+
+@with-context(appearance="dark")
+typeMessageDark = text : Type.message {
+  left: 702px,
+  top: 40px
+}
+
+@with-context(appearance="dark")
+typePercentDark = text : Type.percent {
+  left: 702px,
+  top: 80px
+}
+
+@with-context(appearance="dark")
+typeDetailDark = text : Type.detail {
+  left: 702px,
+  top: 120px
+}
+
+@with-context(appearance="dark")
+typeCompactMessageDark = text : Type.compactMessage {
+  left: 702px,
+  top: 160px
+}
+
+@with-context(appearance="dark")
+typeLargeMessageDark = text : Type.largeMessage {
+  left: 702px,
+  top: 200px
+}
+
+@with-context(appearance="dark")
+typeCompactTitleDark = text : Type.compactTitle {
+  left: 702px,
+  top: 240px
+}
+
+@with-context(appearance="dark")
+typeLargeTitleDark = text : Type.largeTitle {
+  left: 702px,
+  top: 280px
+}
+
+@with-context(appearance="dark")
+typeBrandTitleDark = text : Type.brandTitle {
+  left: 702px,
+  top: 320px
+}
+
+@with-context(appearance="dark")
+typeActionTitleDark = text : Type.actionTitle {
+  left: 702px,
+  top: 360px
+}
+
+@with-context(appearance="dark")
+typeActionSubtitleDark = text : Type.actionSubtitle {
+  left: 702px,
+  top: 400px
+}
+
+@with-context(appearance="dark")
+typeCompactActionTitleDark = text : Type.compactActionTitle {
+  left: 702px,
+  top: 440px
+}
+
+@with-context(appearance="dark")
+typeLargeActionTitleDark = text : Type.largeActionTitle {
+  left: 702px,
+  top: 480px
+}
+
+@with-context(appearance="dark")
+typeConfirmCancelDark = text : Type.confirmCancel {
+  left: 702px,
+  top: 520px
+}
+
+@with-context(platform="android")
+typeTitleAndroid = text : Type.title {
+  left: 0px,
+  top: 933px
+}
+
+@with-context(platform="android")
+typeMessageAndroid = text : Type.message {
+  left: 0px,
+  top: 973px
+}
+
+@with-context(platform="android")
+typePercentAndroid = text : Type.percent {
+  left: 0px,
+  top: 1013px
+}
+
+@with-context(platform="android")
+typeDetailAndroid = text : Type.detail {
+  left: 0px,
+  top: 1053px
+}
+
+@with-context(platform="android")
+typeCompactMessageAndroid = text : Type.compactMessage {
+  left: 0px,
+  top: 1093px
+}
+
+@with-context(platform="android")
+typeLargeMessageAndroid = text : Type.largeMessage {
+  left: 0px,
+  top: 1133px
+}
+
+@with-context(platform="android")
+typeCompactTitleAndroid = text : Type.compactTitle {
+  left: 0px,
+  top: 1173px
+}
+
+@with-context(platform="android")
+typeLargeTitleAndroid = text : Type.largeTitle {
+  left: 0px,
+  top: 1213px
+}
+
+@with-context(platform="android")
+typeBrandTitleAndroid = text : Type.brandTitle {
+  left: 0px,
+  top: 1253px
+}
+
+@with-context(platform="android")
+typeActionTitleAndroid = text : Type.actionTitle {
+  left: 0px,
+  top: 1293px
+}
+
+@with-context(platform="android")
+typeActionSubtitleAndroid = text : Type.actionSubtitle {
+  left: 0px,
+  top: 1333px
+}
+
+@with-context(platform="android")
+typeCompactActionTitleAndroid = text : Type.compactActionTitle {
+  left: 0px,
+  top: 1373px
+}
+
+@with-context(platform="android")
+typeLargeActionTitleAndroid = text : Type.largeActionTitle {
+  left: 0px,
+  top: 1413px
+}
+
+@with-context(platform="android")
+typeConfirmCancelAndroid = text : Type.confirmCancel {
+  left: 0px,
+  top: 1453px
+}
+
+@with-context(platform="android", appearance="dark")
+typeTitleAndroidDark = text : Type.title {
+  left: 679px,
+  top: 933px
+}
+
+@with-context(platform="android", appearance="dark")
+typeMessageAndroidDark = text : Type.message {
+  left: 679px,
+  top: 973px
+}
+
+@with-context(platform="android", appearance="dark")
+typePercentAndroidDark = text : Type.percent {
+  left: 679px,
+  top: 1013px
+}
+
+@with-context(platform="android", appearance="dark")
+typeDetailAndroidDark = text : Type.detail {
+  left: 679px,
+  top: 1053px
+}
+
+@with-context(platform="android", appearance="dark")
+typeCompactMessageAndroidDark = text : Type.compactMessage {
+  left: 679px,
+  top: 1093px
+}
+
+@with-context(platform="android", appearance="dark")
+typeLargeMessageAndroidDark = text : Type.largeMessage {
+  left: 679px,
+  top: 1133px
+}
+
+@with-context(platform="android", appearance="dark")
+typeCompactTitleAndroidDark = text : Type.compactTitle {
+  left: 679px,
+  top: 1173px
+}
+
+@with-context(platform="android", appearance="dark")
+typeLargeTitleAndroidDark = text : Type.largeTitle {
+  left: 679px,
+  top: 1213px
+}
+
+@with-context(platform="android", appearance="dark")
+typeBrandTitleAndroidDark = text : Type.brandTitle {
+  left: 679px,
+  top: 1253px
+}
+
+@with-context(platform="android", appearance="dark")
+typeActionTitleAndroidDark = text : Type.actionTitle {
+  left: 679px,
+  top: 1293px
+}
+
+@with-context(platform="android", appearance="dark")
+typeActionSubtitleAndroidDark = text : Type.actionSubtitle {
+  left: 679px,
+  top: 1333px
+}
+
+@with-context(platform="android", appearance="dark")
+typeCompactActionTitleAndroidDark = text : Type.compactActionTitle {
+  left: 679px,
+  top: 1373px
+}
+
+@with-context(platform="android", appearance="dark")
+typeLargeActionTitleAndroidDark = text : Type.largeActionTitle {
+  left: 679px,
+  top: 1413px
+}
+
+@with-context(platform="android", appearance="dark")
+typeConfirmCancelAndroidDark = text : Type.confirmCancel {
+  left: 679px,
+  top: 1453px
+}
+
+glyphGlyph = frame : Glyph.glyph {
+  left: 0px,
+  top: 1866px
+}
+
+glyphGlyphWarning = frame : Glyph.glyphWarning {
+  left: 50px,
+  top: 1866px
+}
+
+glyphGlyphError = frame : Glyph.glyphError {
+  left: 100px,
+  top: 1866px
+}
+
+glyphGlyphNotification = frame : Glyph.glyphNotification {
+  left: 150px,
+  top: 1866px
+}
+
+glyphGlyphSucceeded = frame : Glyph.glyphSucceeded {
+  left: 200px,
+  top: 1866px
+}
+
+glyphGlyphCancelled = frame : Glyph.glyphCancelled {
+  left: 250px,
+  top: 1866px
+}
+
+glyphGlyphCompact = frame : Glyph.glyphCompact {
+  left: 0px,
+  top: 1916px
+}
+
+glyphGlyphLarge = frame : Glyph.glyphLarge {
+  left: 50px,
+  top: 1916px
+}
+
+@with-context(appearance="dark")
+glyphGlyphDark = frame : Glyph.glyph {
+  left: 680px,
+  top: 1866px
+}
+
+@with-context(appearance="dark")
+glyphGlyphWarningDark = frame : Glyph.glyphWarning {
+  left: 730px,
+  top: 1866px
+}
+
+@with-context(appearance="dark")
+glyphGlyphErrorDark = frame : Glyph.glyphError {
+  left: 780px,
+  top: 1866px
+}
+
+@with-context(appearance="dark")
+glyphGlyphNotificationDark = frame : Glyph.glyphNotification {
+  left: 830px,
+  top: 1866px
+}
+
+@with-context(appearance="dark")
+glyphGlyphSucceededDark = frame : Glyph.glyphSucceeded {
+  left: 880px,
+  top: 1866px
+}
+
+@with-context(appearance="dark")
+glyphGlyphCancelledDark = frame : Glyph.glyphCancelled {
+  left: 930px,
+  top: 1866px
+}
+
+@with-context(appearance="dark")
+glyphGlyphCompactDark = frame : Glyph.glyphCompact {
+  left: 680px,
+  top: 1916px
+}
+
+@with-context(appearance="dark")
+glyphGlyphLargeDark = frame : Glyph.glyphLarge {
+  left: 730px,
+  top: 1916px
+}
+
+@with-context(platform="android")
+glyphGlyphAndroid = frame : Glyph.glyph {
+  left: 0px,
+  top: 2354px
+}
+
+@with-context(platform="android")
+glyphGlyphWarningAndroid = frame : Glyph.glyphWarning {
+  left: 50px,
+  top: 2354px
+}
+
+@with-context(platform="android")
+glyphGlyphErrorAndroid = frame : Glyph.glyphError {
+  left: 100px,
+  top: 2354px
+}
+
+@with-context(platform="android")
+glyphGlyphNotificationAndroid = frame : Glyph.glyphNotification {
+  left: 150px,
+  top: 2354px
+}
+
+@with-context(platform="android")
+glyphGlyphSucceededAndroid = frame : Glyph.glyphSucceeded {
+  left: 200px,
+  top: 2354px
+}
+
+@with-context(platform="android")
+glyphGlyphCancelledAndroid = frame : Glyph.glyphCancelled {
+  left: 250px,
+  top: 2354px
+}
+
+@with-context(platform="android")
+glyphGlyphCompactAndroid = frame : Glyph.glyphCompact {
+  left: 0px,
+  top: 2404px
+}
+
+@with-context(platform="android")
+glyphGlyphLargeAndroid = frame : Glyph.glyphLarge {
+  left: 50px,
+  top: 2404px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphAndroidDark = frame : Glyph.glyph {
+  left: 680px,
+  top: 2354px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphWarningAndroidDark = frame : Glyph.glyphWarning {
+  left: 730px,
+  top: 2354px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphErrorAndroidDark = frame : Glyph.glyphError {
+  left: 780px,
+  top: 2354px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphNotificationAndroidDark = frame : Glyph.glyphNotification {
+  left: 830px,
+  top: 2354px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphSucceededAndroidDark = frame : Glyph.glyphSucceeded {
+  left: 880px,
+  top: 2354px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphCancelledAndroidDark = frame : Glyph.glyphCancelled {
+  left: 930px,
+  top: 2354px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphCompactAndroidDark = frame : Glyph.glyphCompact {
+  left: 680px,
+  top: 2404px
+}
+
+@with-context(platform="android", appearance="dark")
+glyphGlyphLargeAndroidDark = frame : Glyph.glyphLarge {
+  left: 730px,
+  top: 2404px
+}
+
+cardGlassCard = frame : Card.glassCard {
+  left: 0px,
+  top: 2842px
+}
+
+cardGlassWarning = frame : Card.glassWarning {
+  left: 0px,
+  top: 2962px
+}
+
+cardGlassError = frame : Card.glassError {
+  left: 0px,
+  top: 3082px
+}
+
+cardGlassNotification = frame : Card.glassNotification {
+  left: 0px,
+  top: 3202px
+}
+
+cardGlassCompact = frame : Card.glassCompact {
+  left: 0px,
+  top: 3342px
+}
+
+cardGlassCompactWarning = frame : Card.glassCompactWarning {
+  left: 0px,
+  top: 3482px
+}
+
+cardGlassCompactError = frame : Card.glassCompactError {
+  left: 0px,
+  top: 3622px
+}
+
+cardGlassCompactNotification = frame : Card.glassCompactNotification {
+  left: 0px,
+  top: 3762px
+}
+
+cardGlassLarge = frame : Card.glassLarge {
+  left: 0px,
+  top: 3902px
+}
+
+cardGlassLargeWarning = frame : Card.glassLargeWarning {
+  left: 0px,
+  top: 4042px
+}
+
+cardGlassLargeError = frame : Card.glassLargeError {
+  left: 0px,
+  top: 4182px
+}
+
+cardGlassLargeNotification = frame : Card.glassLargeNotification {
+  left: 0px,
+  top: 4322px
+}
+
+cardGlassLifted = frame : Card.glassLifted {
+  left: 0px,
+  top: 4482px
+}
+
+cardGlassContrast = frame : Card.glassContrast {
+  left: 0px,
+  top: 4602px
+}
+
+cardGlassOpaque = frame : Card.glassOpaque {
+  left: 0px,
+  top: 4722px
+}
+
+cardGlassTappable = frame : Card.glassTappable {
+  left: 0px,
+  top: 4842px
+}
+
+cardBrandCard = frame : Card.brandCard {
+  left: 0px,
+  top: 4962px
+}
+
+cardBrandWarning = frame : Card.brandWarning {
+  left: 0px,
+  top: 5082px
+}
+
+cardBrandError = frame : Card.brandError {
+  left: 0px,
+  top: 5202px
+}
+
+cardBrandNotification = frame : Card.brandNotification {
+  left: 0px,
+  top: 5322px
+}
+
+cardPlainCard = frame : Card.plainCard {
+  left: 0px,
+  top: 5482px
+}
+
+cardPlainTappable = frame : Card.plainTappable {
+  left: 0px,
+  top: 5572px
+}
+
+cardBannerCard = frame : Card.bannerCard {
+  left: 0px,
+  top: 5662px
+}
+
+cardBannerWarning = frame : Card.bannerWarning {
+  left: 0px,
+  top: 5752px
+}
+
+cardBannerError = frame : Card.bannerError {
+  left: 0px,
+  top: 5842px
+}
+
+cardBannerNotification = frame : Card.bannerNotification {
+  left: 0px,
+  top: 5932px
+}
+
+cardBannerTappable = frame : Card.bannerTappable {
+  left: 0px,
+  top: 6022px
+}
+
+@with-context(appearance="dark")
+cardGlassCardDark = frame : Card.glassCard {
+  left: 722px,
+  top: 2842px
+}
+
+@with-context(appearance="dark")
+cardGlassWarningDark = frame : Card.glassWarning {
+  left: 722px,
+  top: 2962px
+}
+
+@with-context(appearance="dark")
+cardGlassErrorDark = frame : Card.glassError {
+  left: 722px,
+  top: 3082px
+}
+
+@with-context(appearance="dark")
+cardGlassNotificationDark = frame : Card.glassNotification {
+  left: 722px,
+  top: 3202px
+}
+
+@with-context(appearance="dark")
+cardGlassCompactDark = frame : Card.glassCompact {
+  left: 722px,
+  top: 3342px
+}
+
+@with-context(appearance="dark")
+cardGlassCompactWarningDark = frame : Card.glassCompactWarning {
+  left: 722px,
+  top: 3482px
+}
+
+@with-context(appearance="dark")
+cardGlassCompactErrorDark = frame : Card.glassCompactError {
+  left: 722px,
+  top: 3622px
+}
+
+@with-context(appearance="dark")
+cardGlassCompactNotificationDark = frame : Card.glassCompactNotification {
+  left: 722px,
+  top: 3762px
+}
+
+@with-context(appearance="dark")
+cardGlassLargeDark = frame : Card.glassLarge {
+  left: 722px,
+  top: 3902px
+}
+
+@with-context(appearance="dark")
+cardGlassLargeWarningDark = frame : Card.glassLargeWarning {
+  left: 722px,
+  top: 4042px
+}
+
+@with-context(appearance="dark")
+cardGlassLargeErrorDark = frame : Card.glassLargeError {
+  left: 722px,
+  top: 4182px
+}
+
+@with-context(appearance="dark")
+cardGlassLargeNotificationDark = frame : Card.glassLargeNotification {
+  left: 722px,
+  top: 4322px
+}
+
+@with-context(appearance="dark")
+cardGlassLiftedDark = frame : Card.glassLifted {
+  left: 722px,
+  top: 4482px
+}
+
+@with-context(appearance="dark")
+cardGlassContrastDark = frame : Card.glassContrast {
+  left: 722px,
+  top: 4602px
+}
+
+@with-context(appearance="dark")
+cardGlassOpaqueDark = frame : Card.glassOpaque {
+  left: 722px,
+  top: 4722px
+}
+
+@with-context(appearance="dark")
+cardGlassTappableDark = frame : Card.glassTappable {
+  left: 722px,
+  top: 4842px
+}
+
+@with-context(appearance="dark")
+cardBrandCardDark = frame : Card.brandCard {
+  left: 722px,
+  top: 4962px
+}
+
+@with-context(appearance="dark")
+cardBrandWarningDark = frame : Card.brandWarning {
+  left: 722px,
+  top: 5082px
+}
+
+@with-context(appearance="dark")
+cardBrandErrorDark = frame : Card.brandError {
+  left: 722px,
+  top: 5202px
+}
+
+@with-context(appearance="dark")
+cardBrandNotificationDark = frame : Card.brandNotification {
+  left: 722px,
+  top: 5322px
+}
+
+@with-context(appearance="dark")
+cardPlainCardDark = frame : Card.plainCard {
+  left: 722px,
+  top: 5482px
+}
+
+@with-context(appearance="dark")
+cardPlainTappableDark = frame : Card.plainTappable {
+  left: 722px,
+  top: 5572px
+}
+
+@with-context(appearance="dark")
+cardBannerCardDark = frame : Card.bannerCard {
+  left: 722px,
+  top: 5662px
+}
+
+@with-context(appearance="dark")
+cardBannerWarningDark = frame : Card.bannerWarning {
+  left: 722px,
+  top: 5752px
+}
+
+@with-context(appearance="dark")
+cardBannerErrorDark = frame : Card.bannerError {
+  left: 722px,
+  top: 5842px
+}
+
+@with-context(appearance="dark")
+cardBannerNotificationDark = frame : Card.bannerNotification {
+  left: 722px,
+  top: 5932px
+}
+
+@with-context(appearance="dark")
+cardBannerTappableDark = frame : Card.bannerTappable {
+  left: 722px,
+  top: 6022px
+}
+
+@with-context(platform="android")
+cardGlassCardAndroid = frame : Card.glassCard {
+  left: 0px,
+  top: 6487px
+}
+
+@with-context(platform="android")
+cardGlassWarningAndroid = frame : Card.glassWarning {
+  left: 0px,
+  top: 6607px
+}
+
+@with-context(platform="android")
+cardGlassErrorAndroid = frame : Card.glassError {
+  left: 0px,
+  top: 6727px
+}
+
+@with-context(platform="android")
+cardGlassNotificationAndroid = frame : Card.glassNotification {
+  left: 0px,
+  top: 6847px
+}
+
+@with-context(platform="android")
+cardGlassCompactAndroid = frame : Card.glassCompact {
+  left: 0px,
+  top: 6987px
+}
+
+@with-context(platform="android")
+cardGlassCompactWarningAndroid = frame : Card.glassCompactWarning {
+  left: 0px,
+  top: 7127px
+}
+
+@with-context(platform="android")
+cardGlassCompactErrorAndroid = frame : Card.glassCompactError {
+  left: 0px,
+  top: 7267px
+}
+
+@with-context(platform="android")
+cardGlassCompactNotificationAndroid = frame : Card.glassCompactNotification {
+  left: 0px,
+  top: 7407px
+}
+
+@with-context(platform="android")
+cardGlassLargeAndroid = frame : Card.glassLarge {
+  left: 0px,
+  top: 7547px
+}
+
+@with-context(platform="android")
+cardGlassLargeWarningAndroid = frame : Card.glassLargeWarning {
+  left: 0px,
+  top: 7687px
+}
+
+@with-context(platform="android")
+cardGlassLargeErrorAndroid = frame : Card.glassLargeError {
+  left: 0px,
+  top: 7827px
+}
+
+@with-context(platform="android")
+cardGlassLargeNotificationAndroid = frame : Card.glassLargeNotification {
+  left: 0px,
+  top: 7967px
+}
+
+@with-context(platform="android")
+cardGlassLiftedAndroid = frame : Card.glassLifted {
+  left: 0px,
+  top: 8127px
+}
+
+@with-context(platform="android")
+cardGlassContrastAndroid = frame : Card.glassContrast {
+  left: 0px,
+  top: 8247px
+}
+
+@with-context(platform="android")
+cardGlassOpaqueAndroid = frame : Card.glassOpaque {
+  left: 0px,
+  top: 8367px
+}
+
+@with-context(platform="android")
+cardGlassTappableAndroid = frame : Card.glassTappable {
+  left: 0px,
+  top: 8487px
+}
+
+@with-context(platform="android")
+cardBrandCardAndroid = frame : Card.brandCard {
+  left: 0px,
+  top: 8607px
+}
+
+@with-context(platform="android")
+cardBrandWarningAndroid = frame : Card.brandWarning {
+  left: 0px,
+  top: 8727px
+}
+
+@with-context(platform="android")
+cardBrandErrorAndroid = frame : Card.brandError {
+  left: 0px,
+  top: 8847px
+}
+
+@with-context(platform="android")
+cardBrandNotificationAndroid = frame : Card.brandNotification {
+  left: 0px,
+  top: 8967px
+}
+
+@with-context(platform="android")
+cardPlainCardAndroid = frame : Card.plainCard {
+  left: 0px,
+  top: 9127px
+}
+
+@with-context(platform="android")
+cardPlainTappableAndroid = frame : Card.plainTappable {
+  left: 0px,
+  top: 9217px
+}
+
+@with-context(platform="android")
+cardBannerCardAndroid = frame : Card.bannerCard {
+  left: 0px,
+  top: 9307px
+}
+
+@with-context(platform="android")
+cardBannerWarningAndroid = frame : Card.bannerWarning {
+  left: 0px,
+  top: 9397px
+}
+
+@with-context(platform="android")
+cardBannerErrorAndroid = frame : Card.bannerError {
+  left: 0px,
+  top: 9487px
+}
+
+@with-context(platform="android")
+cardBannerNotificationAndroid = frame : Card.bannerNotification {
+  left: 0px,
+  top: 9577px
+}
+
+@with-context(platform="android")
+cardBannerTappableAndroid = frame : Card.bannerTappable {
+  left: 0px,
+  top: 9667px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassCardAndroidDark = frame : Card.glassCard {
+  left: 730px,
+  top: 6487px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassWarningAndroidDark = frame : Card.glassWarning {
+  left: 730px,
+  top: 6607px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassErrorAndroidDark = frame : Card.glassError {
+  left: 730px,
+  top: 6727px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassNotificationAndroidDark = frame : Card.glassNotification {
+  left: 730px,
+  top: 6847px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassCompactAndroidDark = frame : Card.glassCompact {
+  left: 730px,
+  top: 6987px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassCompactWarningAndroidDark = frame : Card.glassCompactWarning {
+  left: 730px,
+  top: 7127px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassCompactErrorAndroidDark = frame : Card.glassCompactError {
+  left: 730px,
+  top: 7267px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassCompactNotificationAndroidDark = frame : Card.glassCompactNotification {
+  left: 730px,
+  top: 7407px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassLargeAndroidDark = frame : Card.glassLarge {
+  left: 730px,
+  top: 7547px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassLargeWarningAndroidDark = frame : Card.glassLargeWarning {
+  left: 730px,
+  top: 7687px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassLargeErrorAndroidDark = frame : Card.glassLargeError {
+  left: 730px,
+  top: 7827px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassLargeNotificationAndroidDark = frame : Card.glassLargeNotification {
+  left: 730px,
+  top: 7967px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassLiftedAndroidDark = frame : Card.glassLifted {
+  left: 730px,
+  top: 8127px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassContrastAndroidDark = frame : Card.glassContrast {
+  left: 730px,
+  top: 8247px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassOpaqueAndroidDark = frame : Card.glassOpaque {
+  left: 730px,
+  top: 8367px
+}
+
+@with-context(platform="android", appearance="dark")
+cardGlassTappableAndroidDark = frame : Card.glassTappable {
+  left: 730px,
+  top: 8487px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBrandCardAndroidDark = frame : Card.brandCard {
+  left: 730px,
+  top: 8607px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBrandWarningAndroidDark = frame : Card.brandWarning {
+  left: 730px,
+  top: 8727px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBrandErrorAndroidDark = frame : Card.brandError {
+  left: 730px,
+  top: 8847px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBrandNotificationAndroidDark = frame : Card.brandNotification {
+  left: 730px,
+  top: 8967px
+}
+
+@with-context(platform="android", appearance="dark")
+cardPlainCardAndroidDark = frame : Card.plainCard {
+  left: 730px,
+  top: 9127px
+}
+
+@with-context(platform="android", appearance="dark")
+cardPlainTappableAndroidDark = frame : Card.plainTappable {
+  left: 730px,
+  top: 9217px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBannerCardAndroidDark = frame : Card.bannerCard {
+  left: 730px,
+  top: 9307px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBannerWarningAndroidDark = frame : Card.bannerWarning {
+  left: 730px,
+  top: 9397px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBannerErrorAndroidDark = frame : Card.bannerError {
+  left: 730px,
+  top: 9487px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBannerNotificationAndroidDark = frame : Card.bannerNotification {
+  left: 730px,
+  top: 9577px
+}
+
+@with-context(platform="android", appearance="dark")
+cardBannerTappableAndroidDark = frame : Card.bannerTappable {
+  left: 730px,
+  top: 9667px
+}
+
+progressProgressBar = frame : Progress.progressBar {
+  left: 0px,
+  top: 10131px
+}
+
+progressProgressBarIndeterminate = frame : Progress.progressBarIndeterminate {
+  left: 0px,
+  top: 10231px
+}
+
+progressProgressBarReduceMotion = frame : Progress.progressBarReduceMotion {
+  left: 0px,
+  top: 10331px
+}
+
+progressProgressBarCompact = frame : Progress.progressBarCompact {
+  left: 0px,
+  top: 10431px
+}
+
+progressProgressBarLarge = frame : Progress.progressBarLarge {
+  left: 0px,
+  top: 10531px
+}
+
+progressProgressBarAccent = frame : Progress.progressBarAccent {
+  left: 0px,
+  top: 10631px
+}
+
+progressCancelButton = frame : Progress.cancelButton {
+  left: 0px,
+  top: 10731px
+}
+
+progressRetryButton = frame : Progress.retryButton {
+  left: 0px,
+  top: 10841px
+}
+
+progressCancelArmed = frame : Progress.cancelArmed {
+  left: 0px,
+  top: 10951px
+}
+
+progressCancelWinding = frame : Progress.cancelWinding {
+  left: 0px,
+  top: 11061px
+}
+
+progressProgressCard = frame : Progress.progressCard {
+  left: 0px,
+  top: 11171px
+}
+
+progressProgressIndeterminate = frame : Progress.progressIndeterminate {
+  left: 0px,
+  top: 11371px
+}
+
+progressProgressItems = frame : Progress.progressItems {
+  left: 0px,
+  top: 11571px
+}
+
+progressProgressCancelling = frame : Progress.progressCancelling {
+  left: 0px,
+  top: 11771px
+}
+
+progressProgressConfirmCancel = frame : Progress.progressConfirmCancel {
+  left: 0px,
+  top: 11971px
+}
+
+progressProgressFailedRetry = frame : Progress.progressFailedRetry {
+  left: 0px,
+  top: 12171px
+}
+
+progressProgressCompact = frame : Progress.progressCompact {
+  left: 0px,
+  top: 12371px
+}
+
+progressProgressLarge = frame : Progress.progressLarge {
+  left: 0px,
+  top: 12571px
+}
+
+progressProgressSucceeded = frame : Progress.progressSucceeded {
+  left: 0px,
+  top: 12771px
+}
+
+progressProgressCancelled = frame : Progress.progressCancelled {
+  left: 0px,
+  top: 12971px
+}
+
+progressProgressFailed = frame : Progress.progressFailed {
+  left: 0px,
+  top: 13171px
+}
+
+@with-context(appearance="dark")
+progressProgressBarDark = frame : Progress.progressBar {
+  left: 722px,
+  top: 10131px
+}
+
+@with-context(appearance="dark")
+progressProgressBarIndeterminateDark = frame : Progress.progressBarIndeterminate {
+  left: 722px,
+  top: 10231px
+}
+
+@with-context(appearance="dark")
+progressProgressBarReduceMotionDark = frame : Progress.progressBarReduceMotion {
+  left: 722px,
+  top: 10331px
+}
+
+@with-context(appearance="dark")
+progressProgressBarCompactDark = frame : Progress.progressBarCompact {
+  left: 722px,
+  top: 10431px
+}
+
+@with-context(appearance="dark")
+progressProgressBarLargeDark = frame : Progress.progressBarLarge {
+  left: 722px,
+  top: 10531px
+}
+
+@with-context(appearance="dark")
+progressProgressBarAccentDark = frame : Progress.progressBarAccent {
+  left: 722px,
+  top: 10631px
+}
+
+@with-context(appearance="dark")
+progressCancelButtonDark = frame : Progress.cancelButton {
+  left: 722px,
+  top: 10731px
+}
+
+@with-context(appearance="dark")
+progressRetryButtonDark = frame : Progress.retryButton {
+  left: 722px,
+  top: 10841px
+}
+
+@with-context(appearance="dark")
+progressCancelArmedDark = frame : Progress.cancelArmed {
+  left: 722px,
+  top: 10951px
+}
+
+@with-context(appearance="dark")
+progressCancelWindingDark = frame : Progress.cancelWinding {
+  left: 722px,
+  top: 11061px
+}
+
+@with-context(appearance="dark")
+progressProgressCardDark = frame : Progress.progressCard {
+  left: 722px,
+  top: 11171px
+}
+
+@with-context(appearance="dark")
+progressProgressIndeterminateDark = frame : Progress.progressIndeterminate {
+  left: 722px,
+  top: 11371px
+}
+
+@with-context(appearance="dark")
+progressProgressItemsDark = frame : Progress.progressItems {
+  left: 722px,
+  top: 11571px
+}
+
+@with-context(appearance="dark")
+progressProgressCancellingDark = frame : Progress.progressCancelling {
+  left: 722px,
+  top: 11771px
+}
+
+@with-context(appearance="dark")
+progressProgressConfirmCancelDark = frame : Progress.progressConfirmCancel {
+  left: 722px,
+  top: 11971px
+}
+
+@with-context(appearance="dark")
+progressProgressFailedRetryDark = frame : Progress.progressFailedRetry {
+  left: 722px,
+  top: 12171px
+}
+
+@with-context(appearance="dark")
+progressProgressCompactDark = frame : Progress.progressCompact {
+  left: 722px,
+  top: 12371px
+}
+
+@with-context(appearance="dark")
+progressProgressLargeDark = frame : Progress.progressLarge {
+  left: 722px,
+  top: 12571px
+}
+
+@with-context(appearance="dark")
+progressProgressSucceededDark = frame : Progress.progressSucceeded {
+  left: 722px,
+  top: 12771px
+}
+
+@with-context(appearance="dark")
+progressProgressCancelledDark = frame : Progress.progressCancelled {
+  left: 722px,
+  top: 12971px
+}
+
+@with-context(appearance="dark")
+progressProgressFailedDark = frame : Progress.progressFailed {
+  left: 722px,
+  top: 13171px
+}
+
+@with-context(platform="android")
+progressProgressBarAndroid = frame : Progress.progressBar {
+  left: 0px,
+  top: 13637px
+}
+
+@with-context(platform="android")
+progressProgressBarIndeterminateAndroid = frame : Progress.progressBarIndeterminate {
+  left: 0px,
+  top: 13737px
+}
+
+@with-context(platform="android")
+progressProgressBarReduceMotionAndroid = frame : Progress.progressBarReduceMotion {
+  left: 0px,
+  top: 13837px
+}
+
+@with-context(platform="android")
+progressProgressBarCompactAndroid = frame : Progress.progressBarCompact {
+  left: 0px,
+  top: 13937px
+}
+
+@with-context(platform="android")
+progressProgressBarLargeAndroid = frame : Progress.progressBarLarge {
+  left: 0px,
+  top: 14037px
+}
+
+@with-context(platform="android")
+progressProgressBarAccentAndroid = frame : Progress.progressBarAccent {
+  left: 0px,
+  top: 14137px
+}
+
+@with-context(platform="android")
+progressCancelButtonAndroid = frame : Progress.cancelButton {
+  left: 0px,
+  top: 14237px
+}
+
+@with-context(platform="android")
+progressRetryButtonAndroid = frame : Progress.retryButton {
+  left: 0px,
+  top: 14347px
+}
+
+@with-context(platform="android")
+progressCancelArmedAndroid = frame : Progress.cancelArmed {
+  left: 0px,
+  top: 14457px
+}
+
+@with-context(platform="android")
+progressCancelWindingAndroid = frame : Progress.cancelWinding {
+  left: 0px,
+  top: 14567px
+}
+
+@with-context(platform="android")
+progressProgressCardAndroid = frame : Progress.progressCard {
+  left: 0px,
+  top: 14677px
+}
+
+@with-context(platform="android")
+progressProgressIndeterminateAndroid = frame : Progress.progressIndeterminate {
+  left: 0px,
+  top: 14877px
+}
+
+@with-context(platform="android")
+progressProgressItemsAndroid = frame : Progress.progressItems {
+  left: 0px,
+  top: 15077px
+}
+
+@with-context(platform="android")
+progressProgressCancellingAndroid = frame : Progress.progressCancelling {
+  left: 0px,
+  top: 15277px
+}
+
+@with-context(platform="android")
+progressProgressConfirmCancelAndroid = frame : Progress.progressConfirmCancel {
+  left: 0px,
+  top: 15477px
+}
+
+@with-context(platform="android")
+progressProgressFailedRetryAndroid = frame : Progress.progressFailedRetry {
+  left: 0px,
+  top: 15677px
+}
+
+@with-context(platform="android")
+progressProgressCompactAndroid = frame : Progress.progressCompact {
+  left: 0px,
+  top: 15877px
+}
+
+@with-context(platform="android")
+progressProgressLargeAndroid = frame : Progress.progressLarge {
+  left: 0px,
+  top: 16077px
+}
+
+@with-context(platform="android")
+progressProgressSucceededAndroid = frame : Progress.progressSucceeded {
+  left: 0px,
+  top: 16277px
+}
+
+@with-context(platform="android")
+progressProgressCancelledAndroid = frame : Progress.progressCancelled {
+  left: 0px,
+  top: 16477px
+}
+
+@with-context(platform="android")
+progressProgressFailedAndroid = frame : Progress.progressFailed {
+  left: 0px,
+  top: 16677px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressBarAndroidDark = frame : Progress.progressBar {
+  left: 730px,
+  top: 13637px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressBarIndeterminateAndroidDark = frame : Progress.progressBarIndeterminate {
+  left: 730px,
+  top: 13737px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressBarReduceMotionAndroidDark = frame : Progress.progressBarReduceMotion {
+  left: 730px,
+  top: 13837px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressBarCompactAndroidDark = frame : Progress.progressBarCompact {
+  left: 730px,
+  top: 13937px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressBarLargeAndroidDark = frame : Progress.progressBarLarge {
+  left: 730px,
+  top: 14037px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressBarAccentAndroidDark = frame : Progress.progressBarAccent {
+  left: 730px,
+  top: 14137px
+}
+
+@with-context(platform="android", appearance="dark")
+progressCancelButtonAndroidDark = frame : Progress.cancelButton {
+  left: 730px,
+  top: 14237px
+}
+
+@with-context(platform="android", appearance="dark")
+progressRetryButtonAndroidDark = frame : Progress.retryButton {
+  left: 730px,
+  top: 14347px
+}
+
+@with-context(platform="android", appearance="dark")
+progressCancelArmedAndroidDark = frame : Progress.cancelArmed {
+  left: 730px,
+  top: 14457px
+}
+
+@with-context(platform="android", appearance="dark")
+progressCancelWindingAndroidDark = frame : Progress.cancelWinding {
+  left: 730px,
+  top: 14567px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressCardAndroidDark = frame : Progress.progressCard {
+  left: 730px,
+  top: 14677px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressIndeterminateAndroidDark = frame : Progress.progressIndeterminate {
+  left: 730px,
+  top: 14877px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressItemsAndroidDark = frame : Progress.progressItems {
+  left: 730px,
+  top: 15077px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressCancellingAndroidDark = frame : Progress.progressCancelling {
+  left: 730px,
+  top: 15277px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressConfirmCancelAndroidDark = frame : Progress.progressConfirmCancel {
+  left: 730px,
+  top: 15477px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressFailedRetryAndroidDark = frame : Progress.progressFailedRetry {
+  left: 730px,
+  top: 15677px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressCompactAndroidDark = frame : Progress.progressCompact {
+  left: 730px,
+  top: 15877px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressLargeAndroidDark = frame : Progress.progressLarge {
+  left: 730px,
+  top: 16077px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressSucceededAndroidDark = frame : Progress.progressSucceeded {
+  left: 730px,
+  top: 16277px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressCancelledAndroidDark = frame : Progress.progressCancelled {
+  left: 730px,
+  top: 16477px
+}
+
+@with-context(platform="android", appearance="dark")
+progressProgressFailedAndroidDark = frame : Progress.progressFailed {
+  left: 730px,
+  top: 16677px
+}
+
+trackTrackResting = frame : Track.trackResting {
+  left: 0px,
+  top: 17142px
+}
+
+trackTrackArmedLeading = frame : Track.trackArmedLeading {
+  left: 0px,
+  top: 17312px
+}
+
+trackTrackArmedTrailing = frame : Track.trackArmedTrailing {
+  left: 0px,
+  top: 17482px
+}
+
+trackTrackChosen = frame : Track.trackChosen {
+  left: 0px,
+  top: 17652px
+}
+
+trackTrackTop = frame : Track.trackTop {
+  left: 0px,
+  top: 17822px
+}
+
+trackTrackCustom = frame : Track.trackCustom {
+  left: 0px,
+  top: 17992px
+}
+
+trackTrackProgress = frame : Track.trackProgress {
+  left: 0px,
+  top: 18162px
+}
+
+trackTrackVertical = frame : Track.trackVertical {
+  left: 0px,
+  top: 18332px
+}
+
+trackTrackVerticalArmed = frame : Track.trackVerticalArmed {
+  left: 0px,
+  top: 18592px
+}
+
+@with-context(appearance="dark")
+trackTrackRestingDark = frame : Track.trackResting {
+  left: 822px,
+  top: 17142px
+}
+
+@with-context(appearance="dark")
+trackTrackArmedLeadingDark = frame : Track.trackArmedLeading {
+  left: 822px,
+  top: 17312px
+}
+
+@with-context(appearance="dark")
+trackTrackArmedTrailingDark = frame : Track.trackArmedTrailing {
+  left: 822px,
+  top: 17482px
+}
+
+@with-context(appearance="dark")
+trackTrackChosenDark = frame : Track.trackChosen {
+  left: 822px,
+  top: 17652px
+}
+
+@with-context(appearance="dark")
+trackTrackTopDark = frame : Track.trackTop {
+  left: 822px,
+  top: 17822px
+}
+
+@with-context(appearance="dark")
+trackTrackCustomDark = frame : Track.trackCustom {
+  left: 822px,
+  top: 17992px
+}
+
+@with-context(appearance="dark")
+trackTrackProgressDark = frame : Track.trackProgress {
+  left: 822px,
+  top: 18162px
+}
+
+@with-context(appearance="dark")
+trackTrackVerticalDark = frame : Track.trackVertical {
+  left: 822px,
+  top: 18332px
+}
+
+@with-context(appearance="dark")
+trackTrackVerticalArmedDark = frame : Track.trackVerticalArmed {
+  left: 822px,
+  top: 18592px
+}
+
+stackStackBottom = frame : Stack.stackBottom {
+  left: 0px,
+  top: 19200px
+}
+
+stackStackTop = frame : Stack.stackTop {
+  left: 480px,
+  top: 19200px
+}
+
+stackStackLifted = frame : Stack.stackLifted {
+  left: 960px,
+  top: 19200px
+}
+
+stackStackCompact = frame : Stack.stackCompact {
+  left: 0px,
+  top: 19400px
+}
+
+stackStackLarge = frame : Stack.stackLarge {
+  left: 480px,
+  top: 19400px
+}
+
+@with-context(appearance="dark")
+stackStackBottomDark = frame : Stack.stackBottom {
+  left: 1601px,
+  top: 19200px
+}
+
+@with-context(appearance="dark")
+stackStackTopDark = frame : Stack.stackTop {
+  left: 2081px,
+  top: 19200px
+}
+
+@with-context(appearance="dark")
+stackStackLiftedDark = frame : Stack.stackLifted {
+  left: 2561px,
+  top: 19200px
+}
+
+@with-context(appearance="dark")
+stackStackCompactDark = frame : Stack.stackCompact {
+  left: 1601px,
+  top: 19400px
+}
+
+@with-context(appearance="dark")
+stackStackLargeDark = frame : Stack.stackLarge {
+  left: 2081px,
+  top: 19400px
+}
+
+@with-context(platform="android")
+stackStackBottomAndroid = frame : Stack.stackBottom {
+  left: 0px,
+  top: 19928px
+}
+
+@with-context(platform="android")
+stackStackTopAndroid = frame : Stack.stackTop {
+  left: 480px,
+  top: 19928px
+}
+
+@with-context(platform="android")
+stackStackLiftedAndroid = frame : Stack.stackLifted {
+  left: 960px,
+  top: 19928px
+}
+
+@with-context(platform="android")
+stackStackCompactAndroid = frame : Stack.stackCompact {
+  left: 0px,
+  top: 20128px
+}
+
+@with-context(platform="android")
+stackStackLargeAndroid = frame : Stack.stackLarge {
+  left: 480px,
+  top: 20128px
+}
+
+@with-context(platform="android", appearance="dark")
+stackStackBottomAndroidDark = frame : Stack.stackBottom {
+  left: 1607px,
+  top: 19928px
+}
+
+@with-context(platform="android", appearance="dark")
+stackStackTopAndroidDark = frame : Stack.stackTop {
+  left: 2087px,
+  top: 19928px
+}
+
+@with-context(platform="android", appearance="dark")
+stackStackLiftedAndroidDark = frame : Stack.stackLifted {
+  left: 2567px,
+  top: 19928px
+}
+
+@with-context(platform="android", appearance="dark")
+stackStackCompactAndroidDark = frame : Stack.stackCompact {
+  left: 1607px,
+  top: 20128px
+}
+
+@with-context(platform="android", appearance="dark")
+stackStackLargeAndroidDark = frame : Stack.stackLarge {
+  left: 2087px,
+  top: 20128px
+}
+
+removalRemovalTrail = frame : Removal.removalTrail {
+  left: 0px,
+  top: 20656px
+}
+
+removalRemovalSlide = frame : Removal.removalSlide {
+  left: 0px,
+  top: 20936px
+}
+
+removalRemovalFade = frame : Removal.removalFade {
+  left: 0px,
+  top: 21376px
+}
+
+removalSwipeFling = frame : Removal.swipeFling {
+  left: 0px,
+  top: 21136px
+}
+
+@with-context(appearance="dark")
+removalRemovalTrailDark = frame : Removal.removalTrail {
+  left: 1740px,
+  top: 20656px
+}
+
+@with-context(appearance="dark")
+removalRemovalSlideDark = frame : Removal.removalSlide {
+  left: 1740px,
+  top: 20936px
+}
+
+@with-context(appearance="dark")
+removalRemovalFadeDark = frame : Removal.removalFade {
+  left: 1740px,
+  top: 21376px
+}
+
+@with-context(appearance="dark")
+removalSwipeFlingDark = frame : Removal.swipeFling {
+  left: 1740px,
+  top: 21136px
+}
+
+@with-context(platform="android")
+removalRemovalTrailAndroid = frame : Removal.removalTrail {
+  left: 0px,
+  top: 21926px
+}
+
+@with-context(platform="android")
+removalRemovalSlideAndroid = frame : Removal.removalSlide {
+  left: 0px,
+  top: 22206px
+}
+
+@with-context(platform="android")
+removalRemovalFadeAndroid = frame : Removal.removalFade {
+  left: 0px,
+  top: 22646px
+}
+
+@with-context(platform="android")
+removalSwipeFlingAndroid = frame : Removal.swipeFling {
+  left: 0px,
+  top: 22406px
+}
+
+@with-context(platform="android", appearance="dark")
+removalRemovalTrailAndroidDark = frame : Removal.removalTrail {
+  left: 1740px,
+  top: 21926px
+}
+
+@with-context(platform="android", appearance="dark")
+removalRemovalSlideAndroidDark = frame : Removal.removalSlide {
+  left: 1740px,
+  top: 22206px
+}
+
+@with-context(platform="android", appearance="dark")
+removalRemovalFadeAndroidDark = frame : Removal.removalFade {
+  left: 1740px,
+  top: 22646px
+}
+
+@with-context(platform="android", appearance="dark")
+removalSwipeFlingAndroidDark = frame : Removal.swipeFling {
+  left: 1740px,
+  top: 22406px
+}
+
+androidTrackTrackResting = frame : AndroidTrack.trackResting {
+  left: 0px,
+  top: 23196px
+}
+
+androidTrackTrackArmedLeading = frame : AndroidTrack.trackArmedLeading {
+  left: 0px,
+  top: 23366px
+}
+
+androidTrackTrackArmedTrailing = frame : AndroidTrack.trackArmedTrailing {
+  left: 0px,
+  top: 23536px
+}
+
+androidTrackTrackChosen = frame : AndroidTrack.trackChosen {
+  left: 0px,
+  top: 23706px
+}
+
+androidTrackTrackTop = frame : AndroidTrack.trackTop {
+  left: 0px,
+  top: 23876px
+}
+
+androidTrackTrackCustom = frame : AndroidTrack.trackCustom {
+  left: 0px,
+  top: 24046px
+}
+
+androidTrackTrackProgress = frame : AndroidTrack.trackProgress {
+  left: 0px,
+  top: 24216px
+}
+
+androidTrackTrackVertical = frame : AndroidTrack.trackVertical {
+  left: 0px,
+  top: 24386px
+}
+
+androidTrackTrackVerticalArmed = frame : AndroidTrack.trackVerticalArmed {
+  left: 0px,
+  top: 24646px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackRestingDark = frame : AndroidTrack.trackResting {
+  left: 832px,
+  top: 23196px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackArmedLeadingDark = frame : AndroidTrack.trackArmedLeading {
+  left: 832px,
+  top: 23366px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackArmedTrailingDark = frame : AndroidTrack.trackArmedTrailing {
+  left: 832px,
+  top: 23536px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackChosenDark = frame : AndroidTrack.trackChosen {
+  left: 832px,
+  top: 23706px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackTopDark = frame : AndroidTrack.trackTop {
+  left: 832px,
+  top: 23876px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackCustomDark = frame : AndroidTrack.trackCustom {
+  left: 832px,
+  top: 24046px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackProgressDark = frame : AndroidTrack.trackProgress {
+  left: 832px,
+  top: 24216px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackVerticalDark = frame : AndroidTrack.trackVertical {
+  left: 832px,
+  top: 24386px
+}
+
+@with-context(appearance="dark")
+androidTrackTrackVerticalArmedDark = frame : AndroidTrack.trackVerticalArmed {
+  left: 832px,
+  top: 24646px
+}

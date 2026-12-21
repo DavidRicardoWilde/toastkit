@@ -1,0 +1,2854 @@
+import "design/android/tokens/colors.elyx" as C
+import "design/android/components/chrome.elyx" as UI
+import "design/tokens/colors.elyx" as TC
+import "design/tokens/metrics.elyx" as M
+import "design/tokens/fonts.elyx" as F
+import "design/components/card.elyx" as K
+import "design/components/progress.elyx" as PR
+import "design/components/removal.elyx" as RM
+import "design/android/components/track.elyx" as TR
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/error.svg" as errorIcon
+import "design/assets/icons/notification.svg" as notificationIcon
+import "design/assets/icons/success.svg" as successIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/event.svg" as eventIcon
+import "design/assets/icons/delete.svg" as deleteIcon
+import "design/assets/icons/upload.svg" as uploadIcon
+import "design/assets/icons/photo.svg" as photoIcon
+import "design/assets/icons/videocam.svg" as videoIcon
+import "design/assets/icons/sync.svg" as syncIcon
+import "design/assets/icons/copy.svg" as copyIcon
+import "design/assets/icons/format-size.svg" as sizeIcon
+
+@with-context(platform="android")
+file {}
+
+export playground = frame {
+  doc: "Playground after 'Burst of 4': three cards in the stack, Toast #1 waiting behind the window. Bottom placement.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/PlaygroundScreen.kt"},
+  left: 0px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, s6, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Playground"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Normal"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: infoIcon
+        }
+      }
+
+      r1 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Warning"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: warningIcon
+        }
+      }
+
+      r2 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Error"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: errorIcon
+        }
+      }
+
+      r3 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Notification"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: notificationIcon
+        }
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACKING"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 4"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent toast"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (1)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Up to three cards show; older ones peek out behind the newest. Swiping right sets a toast aside for later; postponed toasts come back when you switch tabs, or right away with the button above. The Dismissal tab has the single, group, error and trail removals."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "TAP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Toast with a tap action"
+        }
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE, PRESS AND HOLD"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Custom swipe actions"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Snooze to the right"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe up or down"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe all four ways"
+        }
+      }
+
+      r4 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "No swiping"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Press and hold a card to lift it onto a track with its actions, then carry it to one end. With immediate swipe hints the track appears as soon as a swipe starts."
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE HINTS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Show the track as a swipe starts"
+        }
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PLACEMENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0)],
+
+          seg0 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Top"
+            }
+          }
+          seg1 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  s6 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RECENT ACTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Archive — New message"
+        }
+      }
+
+      r1 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Delete — Toast #3"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Clear"
+        }
+      }
+    }
+  }
+
+  toasts = frame {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px,
+    width: 247px,
+    height: 101.8px,
+    children: [depth2, depth1, front],
+
+    depth2 = frame : K.glassWarning {
+      left: 12.35px,
+      top: 0px,
+      opacity: M.stack.depth2-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.9, 0, 0, 0, 0.9, 0]
+
+      content {
+        title {
+          contents: "Toast #2"
+        }
+
+        message {
+          contents: "Only the front card counts down."
+        }
+      }
+    }
+
+    depth1 = frame : K.glassError {
+      left: 6.18px,
+      top: 9.9px,
+      opacity: M.stack.depth1-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.95, 0, 0, 0, 0.95, 0]
+
+      content {
+        title {
+          contents: "Toast #3"
+        }
+
+        message {
+          contents: "Only the front card counts down."
+        }
+      }
+    }
+
+    front = frame : K.glassNotification {
+      left: 0px,
+      top: 19.8px
+
+      content {
+        title {
+          contents: "Toast #4"
+        }
+
+        message {
+          contents: "Only the front card counts down."
+        }
+      }
+    }
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}
+
+export playgroundTop = frame {
+  doc: "Placement Top: the stack hangs from the top of the safe area, below the navigation bar, and buried cards peek out underneath.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/PlaygroundScreen.kt"},
+  left: 812px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, s6, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Playground"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Normal"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: infoIcon
+        }
+      }
+
+      r1 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Warning"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: warningIcon
+        }
+      }
+
+      r2 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Error"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: errorIcon
+        }
+      }
+
+      r3 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Notification"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: notificationIcon
+        }
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACKING"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 4"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent toast"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (1)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Up to three cards show; older ones peek out behind the newest. Swiping right sets a toast aside for later; postponed toasts come back when you switch tabs, or right away with the button above. The Dismissal tab has the single, group, error and trail removals."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "TAP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Toast with a tap action"
+        }
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE, PRESS AND HOLD"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Custom swipe actions"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Snooze to the right"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe up or down"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe all four ways"
+        }
+      }
+
+      r4 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "No swiping"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Press and hold a card to lift it onto a track with its actions, then carry it to one end. With immediate swipe hints the track appears as soon as a swipe starts."
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE HINTS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Show the track as a swipe starts"
+        }
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PLACEMENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0)],
+
+          seg0 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Top"
+            }
+          }
+          seg1 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  s6 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RECENT ACTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Archive — New message"
+        }
+      }
+
+      r1 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Delete — Toast #3"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Clear"
+        }
+      }
+    }
+  }
+
+  toasts = frame {
+    ignore-stack: .true,
+    left: 82.5px,
+    top: 112px,
+    width: 247px,
+    height: 101.8px,
+    children: [depth2, depth1, front],
+
+    depth2 = frame : K.glassWarning {
+      left: 12.35px,
+      top: 28px,
+      opacity: M.stack.depth2-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.9, 0, 0, 0, 0.9, 0]
+
+      content {
+        title {
+          contents: "Toast #2"
+        }
+
+        message {
+          contents: "Only the front card counts down."
+        }
+      }
+    }
+
+    depth1 = frame : K.glassError {
+      left: 6.18px,
+      top: 14px,
+      opacity: M.stack.depth1-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.95, 0, 0, 0, 0.95, 0]
+
+      content {
+        title {
+          contents: "Toast #3"
+        }
+
+        message {
+          contents: "Only the front card counts down."
+        }
+      }
+    }
+
+    front = frame : K.glassNotification {
+      left: 0px,
+      top: 0px
+
+      content {
+        title {
+          contents: "Toast #4"
+        }
+
+        message {
+          contents: "Only the front card counts down."
+        }
+      }
+    }
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}
+
+export playgroundHold = frame {
+  doc: "'Custom swipe actions' held: the card lifts to half size onto its track, Delete (Gone for good) to the left and Archive (Keeps a copy) to the right. The cards behind fade out while it rides.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/PlaygroundScreen.kt"},
+  left: 1624px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, s6, track, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Playground"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Normal"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: infoIcon
+        }
+      }
+
+      r1 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Warning"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: warningIcon
+        }
+      }
+
+      r2 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Error"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: errorIcon
+        }
+      }
+
+      r3 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Notification"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: notificationIcon
+        }
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACKING"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 4"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent toast"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (1)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Up to three cards show; older ones peek out behind the newest. Swiping right sets a toast aside for later; postponed toasts come back when you switch tabs, or right away with the button above. The Dismissal tab has the single, group, error and trail removals."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "TAP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Toast with a tap action"
+        }
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE, PRESS AND HOLD"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Custom swipe actions"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Snooze to the right"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe up or down"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe all four ways"
+        }
+      }
+
+      r4 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "No swiping"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Press and hold a card to lift it onto a track with its actions, then carry it to one end. With immediate swipe hints the track appears as soon as a swipe starts."
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE HINTS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Show the track as a swipe starts"
+        }
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PLACEMENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0)],
+
+          seg0 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Top"
+            }
+          }
+          seg1 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  s6 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RECENT ACTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Archive — New message"
+        }
+      }
+
+      r1 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Delete — Toast #3"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Clear"
+        }
+      }
+    }
+  }
+
+  track = frame : TR.trackCustom {
+    ignore-stack: .true,
+    left: -10px,
+    bottom: 127px,
+
+    card {
+      glyph {
+        symbol {
+          contents: mailIcon
+        }
+      }
+
+      content {
+        title {
+          contents: "New message"
+        }
+      }
+    }
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}
+
+export playgroundArmed = frame {
+  doc: "Carried toward Delete: the leading end arms. Releasing here deletes the toast and the label reads 'Deleted'.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/PlaygroundScreen.kt"},
+  left: 2436px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, s6, track, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Playground"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Normal"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: infoIcon
+        }
+      }
+
+      r1 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Warning"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: warningIcon
+        }
+      }
+
+      r2 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Error"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: errorIcon
+        }
+      }
+
+      r3 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Notification"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: notificationIcon
+        }
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACKING"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 4"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent toast"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (1)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Up to three cards show; older ones peek out behind the newest. Swiping right sets a toast aside for later; postponed toasts come back when you switch tabs, or right away with the button above. The Dismissal tab has the single, group, error and trail removals."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "TAP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Toast with a tap action"
+        }
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE, PRESS AND HOLD"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Custom swipe actions"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Snooze to the right"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe up or down"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe all four ways"
+        }
+      }
+
+      r4 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "No swiping"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Press and hold a card to lift it onto a track with its actions, then carry it to one end. With immediate swipe hints the track appears as soon as a swipe starts."
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE HINTS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Show the track as a swipe starts"
+        }
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PLACEMENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0)],
+
+          seg0 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Top"
+            }
+          }
+          seg1 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  s6 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RECENT ACTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Archive — New message"
+        }
+      }
+
+      r1 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Delete — Toast #3"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Clear"
+        }
+      }
+    }
+  }
+
+  track = frame : TR.trackArmedLeading {
+    ignore-stack: .true,
+    left: -10px,
+    bottom: 127px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}
+
+export playgroundVertical = frame {
+  doc: "'Swipe up or down' held: a vertical band through the lifted card, Snooze above and Dismiss below, labels on the leading side.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/PlaygroundScreen.kt"},
+  left: 3248px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, s6, track, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Playground"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Normal"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: infoIcon
+        }
+      }
+
+      r1 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Warning"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: warningIcon
+        }
+      }
+
+      r2 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Error"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: errorIcon
+        }
+      }
+
+      r3 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Notification"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: notificationIcon
+        }
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACKING"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 4"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent toast"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (1)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Up to three cards show; older ones peek out behind the newest. Swiping right sets a toast aside for later; postponed toasts come back when you switch tabs, or right away with the button above. The Dismissal tab has the single, group, error and trail removals."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "TAP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Toast with a tap action"
+        }
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE, PRESS AND HOLD"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Custom swipe actions"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Snooze to the right"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe up or down"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe all four ways"
+        }
+      }
+
+      r4 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "No swiping"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Press and hold a card to lift it onto a track with its actions, then carry it to one end. With immediate swipe hints the track appears as soon as a swipe starts."
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE HINTS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Show the track as a swipe starts"
+        }
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PLACEMENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0)],
+
+          seg0 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Top"
+            }
+          }
+          seg1 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  s6 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RECENT ACTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Archive — New message"
+        }
+      }
+
+      r1 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Delete — Toast #3"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Clear"
+        }
+      }
+    }
+  }
+
+  track = frame : TR.trackVertical {
+    ignore-stack: .true,
+    left: -10px,
+    bottom: 93px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}
+
+export playgroundTap = frame {
+  doc: "'Toast with a tap action': Moved to Trash, tap to undo. Tapping runs the Undo handler and logs it under Recent actions.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/PlaygroundScreen.kt"},
+  left: 4060px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, s6, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Playground"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Normal"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: infoIcon
+        }
+      }
+
+      r1 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Warning"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: warningIcon
+        }
+      }
+
+      r2 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Error"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: errorIcon
+        }
+      }
+
+      r3 = frame : UI.rowButtonIcon {
+        width: 100%,
+
+        title {
+          contents: "Notification"
+        }
+
+        UI.rowButtonIcon.glyph {
+          contents: notificationIcon
+        }
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "STACKING"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Burst of 4"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent toast"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (1)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Up to three cards show; older ones peek out behind the newest. Swiping right sets a toast aside for later; postponed toasts come back when you switch tabs, or right away with the button above. The Dismissal tab has the single, group, error and trail removals."
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "TAP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Toast with a tap action"
+        }
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE, PRESS AND HOLD"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Custom swipe actions"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Snooze to the right"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe up or down"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Swipe all four ways"
+        }
+      }
+
+      r4 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "No swiping"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Press and hold a card to lift it onto a track with its actions, then carry it to one end. With immediate swipe hints the track appears as soon as a swipe starts."
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SWIPE HINTS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowToggle {
+        width: 100%,
+
+        title {
+          contents: "Show the track as a swipe starts"
+        }
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PLACEMENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0)],
+
+          seg0 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Top"
+            }
+          }
+          seg1 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  s6 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "RECENT ACTIONS"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Archive — New message"
+        }
+      }
+
+      r1 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Delete — Toast #3"
+        }
+      }
+
+      r2 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Clear"
+        }
+      }
+    }
+  }
+
+  toasts = frame : K.glassTappable {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+import "./widths.elyx" as base
+
+@context(platform="android")
+file {}
+
+export widthsAndroid = tokens : base.widths {
+  screen: 412px,
+  regular: 247px,
+  compact: 206px,
+  large: 330px,
+  explicit90: 371px
+}

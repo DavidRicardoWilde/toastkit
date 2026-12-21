@@ -1,0 +1,9 @@
+import "./fonts.elyx" as base
+
+@context(platform="android")
+file {}
+
+export fontsAndroid = tokens : base.fonts {
+  text: "Roboto",
+  semibold: "SemiBold"
+}

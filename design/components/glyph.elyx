@@ -1,0 +1,126 @@
+import "../tokens/colors.elyx" as C
+import "../tokens/metrics.elyx" as M
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/error.svg" as errorIcon
+import "design/assets/icons/notification.svg" as notificationIcon
+import "design/assets/icons/success.svg" as successIcon
+import "design/assets/icons/cancel.svg" as cancelIcon
+
+// ToastGlyph: the status symbol on a tinted chip. Fill: tint 18%; ring: tint 30%, 0.8 pt.
+// The symbol is semibold at side × 0.52. Icons are Material stand-ins for the SF Symbols
+// iOS draws (info.circle.fill, exclamationmark.triangle.fill, xmark.octagon.fill,
+// bell.badge.fill) and the exact paths Android draws (ToastSymbols.kt).
+@variants(
+  glyphWarning,
+  glyphError,
+  glyphNotification,
+  glyphSucceeded,
+  glyphCancelled,
+  glyphCompact,
+  glyphLarge
+)
+export glyph = frame {
+  doc: "Normal status, regular preset (30 pt).",
+  left: 0px,
+  top: 0px,
+  width: M.regular.glyph,
+  height: M.regular.glyph,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: opacity(C.toast.tint-normal, 18%),
+  border: {color: opacity(C.toast.tint-normal, 30%), width: 0.8px},
+  corner-radius: 100px,
+  children: symbol,
+
+  symbol = asset {
+    width: M.regular.glyph-symbol,
+    height: M.regular.glyph-symbol,
+    fill: C.toast.tint-normal,
+    contents: infoIcon
+  }
+}
+
+export glyphWarning = frame : glyph {
+  doc: "Warning: orange.",
+  top: 0px,
+  left: 50px,
+  fill[0].color: opacity(C.toast.tint-warning, 18%),
+  border[0].color: opacity(C.toast.tint-warning, 30%),
+
+  symbol {
+    fill[0].color: C.toast.tint-warning,
+    contents: warningIcon
+  }
+}
+
+export glyphError = frame : glyph {
+  doc: "Error: red.",
+  top: 0px,
+  left: 100px,
+  fill[0].color: opacity(C.toast.tint-error, 18%),
+  border[0].color: opacity(C.toast.tint-error, 30%),
+
+  symbol {
+    fill[0].color: C.toast.tint-error,
+    contents: errorIcon
+  }
+}
+
+export glyphNotification = frame : glyph {
+  doc: "Notification: the accent colour.",
+  top: 0px,
+  left: 150px,
+  fill[0].color: opacity(C.toast.tint-notification, 18%),
+  border[0].color: opacity(C.toast.tint-notification, 30%),
+
+  symbol {
+    fill[0].color: C.toast.tint-notification,
+    contents: notificationIcon
+  }
+}
+
+export glyphSucceeded = frame : glyph {
+  doc: "A finished progress toast: checkmark.circle.fill on the normal tint.",
+  top: 0px,
+  left: 200px,
+
+  symbol {
+    contents: successIcon
+  }
+}
+
+export glyphCancelled = frame : glyph {
+  doc: "A cancelled progress toast: xmark.circle.fill on the normal tint.",
+  top: 0px,
+  left: 250px,
+
+  symbol {
+    contents: cancelIcon
+  }
+}
+
+export glyphCompact = frame : glyph {
+  doc: "Compact preset: 24 pt.",
+  left: 0px,
+  top: 50px,
+  width: M.compact.glyph,
+  height: M.compact.glyph,
+
+  symbol {
+    width: M.compact.glyph-symbol,
+    height: M.compact.glyph-symbol
+  }
+}
+
+export glyphLarge = frame : glyph {
+  doc: "Large preset: 38 pt.",
+  left: 50px,
+  top: 50px,
+  width: M.large.glyph,
+  height: M.large.glyph,
+
+  symbol {
+    width: M.large.glyph-symbol,
+    height: M.large.glyph-symbol
+  }
+}

@@ -1,0 +1,27 @@
+import "./colors.elyx" as base
+
+@context(appearance="dark")
+file {}
+
+export iosDark = tokens : base.ios {
+  grouped-background: #000000,
+  cell: #1c1c1e,
+  label: #ffffff,
+  secondary-label: #ebebf599,
+  tertiary-label: #ebebf54d,
+  separator: #54545899,
+  accent: #0a84ff,
+  destructive: #ff453a,
+  segmented-track: #7676803d,
+  segmented-thumb: #636366,
+  switch-on: #30d158,
+  switch-off: #78788052,
+  switch-knob: #ffffff,
+  tab-glass: #2c2c2ecc,
+  tab-glass-stroke: #ffffff26,
+  tab-selected: #ffffff1f,
+  tab-unselected: #f2f2f7,
+  quaternary-fill: #7676802e,
+  bordered-button: #7878803d,
+  home-indicator: #ffffff
+}

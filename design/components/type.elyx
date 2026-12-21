@@ -1,0 +1,141 @@
+use "design/assets/fonts/roboto/Roboto_400Regular.ttf"
+use "design/assets/fonts/roboto/Roboto_500Medium.ttf"
+use "design/assets/fonts/roboto/Roboto_600SemiBold.ttf"
+use "design/assets/fonts/roboto/Roboto_700Bold.ttf"
+
+import "../tokens/colors.elyx" as C
+import "../tokens/fonts.elyx" as F
+import "../tokens/metrics.elyx" as M
+
+// Text styles of the glass card. Sizes come from the ToastMetrics preset; the family
+// follows the platform context (SF Pro on iOS, Roboto on Android).
+@variants(
+  message,
+  compactTitle,
+  largeTitle,
+  brandTitle,
+  actionTitle,
+  confirmCancel
+)
+export title = text {
+  doc: "Regular preset title: .callout medium (16), textPrimary, up to 2 lines.",
+  left: 0px,
+  top: 0px,
+  fill: C.toast.text-primary,
+  contents: "Changes saved",
+  font-size: M.regularType.title,
+  font-family: F.fonts.text,
+  font-style: F.fonts.medium
+}
+
+@variants(percent)
+export message = text : title {
+  doc: "Regular preset message: .footnote (13), textSecondary, up to 2 lines.",
+  left: 0px,
+  top: 40px,
+  fill[0].color: C.toast.text-secondary,
+  contents: "Your work is safe and sound.",
+  font-size: M.regularType.message,
+  font-style: F.fonts.regular
+}
+
+@variants(detail, compactMessage, largeMessage)
+export percent = text : message {
+  doc: "Percent beside a progress title: message font, monospaced digits.",
+  left: 0px,
+  top: 80px,
+  contents: "42%",
+  font-features: ["tnum"]
+}
+
+export detail = text : percent {
+  doc: "Detail line under a running progress toast (bytes or items), monospaced digits.",
+  left: 0px,
+  top: 120px,
+  contents: "4.2 MB of 10 MB"
+}
+
+export compactMessage = text : percent {
+  doc: "Compact preset message: .caption (12).",
+  left: 0px,
+  top: 160px,
+  contents: "Width, padding and type follow the preset.",
+  font-size: M.compactType.message,
+  font-features: []
+}
+
+export largeMessage = text : percent {
+  doc: "Large preset message: .subheadline (15).",
+  left: 0px,
+  top: 200px,
+  contents: "Width, padding and type follow the preset.",
+  font-size: M.largeType.message,
+  font-features: []
+}
+
+export compactTitle = text : title {
+  doc: "Compact preset title: .footnote medium (13).",
+  left: 0px,
+  top: 240px,
+  contents: "Compact toast",
+  font-size: M.compactType.title
+}
+
+export largeTitle = text : title {
+  doc: "Large preset title: .body semibold (17).",
+  left: 0px,
+  top: 280px,
+  contents: "Large toast",
+  font-size: M.largeType.title,
+  font-style: F.fonts.semibold
+}
+
+export brandTitle = text : title {
+  doc: "The demo's Brand theme sets titleFont to .headline (17 semibold).",
+  left: 0px,
+  top: 320px,
+  contents: "Brand theme",
+  font-size: 17,
+  font-style: F.fonts.semibold
+}
+
+@variants(actionSubtitle, compactActionTitle, largeActionTitle)
+export actionTitle = text : title {
+  doc: "Track label: .caption bold (12). Coloured by the action's role, darkened 35% until lit.",
+  left: 0px,
+  top: 360px,
+  contents: "Delete",
+  font-size: M.regularType.action-title,
+  font-style: F.fonts.bold
+}
+
+export actionSubtitle = text : actionTitle {
+  doc: "Track label subtitle: .caption2 medium (11) at 80% opacity.",
+  left: 0px,
+  top: 400px,
+  contents: "Next visit",
+  font-size: M.regularType.action-subtitle,
+  font-style: F.fonts.medium,
+  opacity: 0.8
+}
+
+export compactActionTitle = text : actionTitle {
+  left: 0px,
+  top: 440px,
+  font-size: M.compactType.action-title
+}
+
+export largeActionTitle = text : actionTitle {
+  left: 0px,
+  top: 480px,
+  font-size: M.largeType.action-title
+}
+
+export confirmCancel = text : title {
+  doc: "The armed Cancel button: .caption2 semibold (11), tinted.",
+  left: 0px,
+  top: 520px,
+  contents: "Tap again to cancel",
+  font-size: 11,
+  font-style: F.fonts.semibold
+}

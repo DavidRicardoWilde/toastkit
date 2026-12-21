@@ -1,0 +1,1121 @@
+import "design/android/tokens/colors.elyx" as C
+import "design/android/components/chrome.elyx" as UI
+import "design/tokens/colors.elyx" as TC
+import "design/tokens/metrics.elyx" as M
+import "design/tokens/fonts.elyx" as F
+import "design/components/card.elyx" as K
+import "design/components/progress.elyx" as PR
+import "design/components/removal.elyx" as RM
+import "design/android/components/track.elyx" as TR
+import "design/assets/icons/info.svg" as infoIcon
+import "design/assets/icons/warning.svg" as warningIcon
+import "design/assets/icons/error.svg" as errorIcon
+import "design/assets/icons/notification.svg" as notificationIcon
+import "design/assets/icons/success.svg" as successIcon
+import "design/assets/icons/mail.svg" as mailIcon
+import "design/assets/icons/event.svg" as eventIcon
+import "design/assets/icons/delete.svg" as deleteIcon
+import "design/assets/icons/upload.svg" as uploadIcon
+import "design/assets/icons/photo.svg" as photoIcon
+import "design/assets/icons/videocam.svg" as videoIcon
+import "design/assets/icons/sync.svg" as syncIcon
+import "design/assets/icons/copy.svg" as copyIcon
+import "design/assets/icons/format-size.svg" as sizeIcon
+
+@with-context(platform="android")
+file {}
+
+export dismissal = frame {
+  doc: "After 'Uploads ×3' and 'Persistent error': the error in front, the uploads (group \"upload\") behind. All persistent, so every removal has something to remove.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/DismissalScreen.kt"},
+  left: 0px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, toasts, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Dismissal"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Present a toast"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Uploads ×3"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent error"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Postpone front toast"
+        }
+      }
+
+      r4 = frame : UI.rowDisabled {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (0)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Persistent toasts never time out, so every removal below has something to remove."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SINGLE"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss the last one presented"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss front toast"
+        }
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "GROUP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss uploads (trail)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Postponed members of the group go too."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "WHERE"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss errors (slide)"
+        }
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "ALL"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0), insert(seg2, after = seg1)],
+
+          seg0 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "On screen"
+            }
+          }
+          seg1 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+
+            label {
+              contents: "Postponed"
+            }
+          }
+          seg2 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Everywhere"
+            }
+          }
+        }
+      }
+
+      r1 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all in scope"
+        }
+      }
+
+      r2 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Removed 4, postponed ones included."
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Uses the removal style below. The postponed scope leaves the cards on screen alone."
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "FADE, SLIDE OR TRAIL"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3), insert(r5, after = r4), insert(r6, after = r5), insert(r7, after = r6)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0), insert(seg2, after = seg1)],
+
+          seg0 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Fade"
+            }
+          }
+          seg1 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+
+            label {
+              contents: "Slide"
+            }
+          }
+          seg2 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Trail"
+            }
+          }
+        }
+      }
+
+      r1 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Toward edge"
+        }
+
+        check {
+          display: .visible
+        }
+      }
+
+      r2 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Away from edge"
+        }
+      }
+
+      r3 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Up"
+        }
+      }
+
+      r4 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Down"
+        }
+      }
+
+      r5 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Leading"
+        }
+      }
+
+      r6 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Trailing"
+        }
+      }
+
+      r7 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Up and right"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The removal applies to toasts that expire and to Dismiss front toast. The group and error buttons always use a trail or slide in the chosen direction. With animations turned off in the system settings, every removal is a cross-fade."
+      }
+    }
+  }
+
+  toasts = frame {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px,
+    width: 247px,
+    height: 87.4px,
+    children: [depth2, depth1, front],
+
+    depth2 = frame : K.glassCard {
+      left: 12.35px,
+      top: 0px,
+      opacity: M.stack.depth2-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.9, 0, 0, 0, 0.9, 0]
+
+      glyph {
+        symbol {
+          contents: uploadIcon
+        }
+      }
+
+      content {
+        title {
+          contents: "Uploading photo 2 of 3"
+        }
+
+        message {
+          contents: "Dismiss them together below."
+        }
+      }
+    }
+
+    depth1 = frame : K.glassCard {
+      left: 6.18px,
+      top: 10.7px,
+      opacity: M.stack.depth1-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.95, 0, 0, 0, 0.95, 0]
+
+      glyph {
+        symbol {
+          contents: uploadIcon
+        }
+      }
+
+      content {
+        title {
+          contents: "Uploading photo 3 of 3"
+        }
+
+        message {
+          contents: "Dismiss them together below."
+        }
+      }
+    }
+
+    front = frame : K.glassError {
+      left: 0px,
+      top: 21.4px
+
+      content {
+        title {
+          contents: "Sync failed"
+        }
+
+        message {
+          contents: "Stays until dismissed."
+        }
+      }
+    }
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}
+
+export dismissalSlide = frame {
+  doc: "'Dismiss errors (slide)': the error slides toward the trailing edge while fading; the uploads close up behind it.",
+  meta: {code: "android/demo/src/main/kotlin/io/github/davidricardowilde/toastkit/demo/DismissalScreen.kt"},
+  left: 812px,
+  top: 0px,
+  width: 412px,
+  layout: {stack: {direction: .column}},
+  fill: C.material.surface,
+  corner-radius: 28px,
+  overflow: .clip,
+  padding: [0px, 0px, 140px],
+  children: [statusBar, topAppBar, s0, s1, s2, s3, s4, s5, toasts, leaving, navBar],
+
+  statusBar = frame : UI.statusBar {}
+
+  topAppBar = frame : UI.topAppBar {
+    title {
+      contents: "Dismissal"
+    }
+  }
+
+  s0 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "PRESENT"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Present a toast"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Uploads ×3"
+        }
+      }
+
+      r2 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Persistent error"
+        }
+      }
+
+      r3 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Postpone front toast"
+        }
+      }
+
+      r4 = frame : UI.rowDisabled {
+        width: 100%,
+
+        title {
+          contents: "Bring back postponed (0)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Persistent toasts never time out, so every removal below has something to remove."
+      }
+    }
+  }
+
+  s1 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "SINGLE"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss the last one presented"
+        }
+      }
+
+      r1 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss front toast"
+        }
+      }
+    }
+  }
+
+  s2 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "GROUP"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss uploads (trail)"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Postponed members of the group go too."
+      }
+    }
+  }
+
+  s3 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "WHERE"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil)],
+
+      r0 = frame : UI.rowButton {
+        width: 100%,
+
+        title {
+          contents: "Dismiss errors (slide)"
+        }
+      }
+    }
+  }
+
+  s4 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "ALL"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0), insert(seg2, after = seg1)],
+
+          seg0 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "On screen"
+            }
+          }
+          seg1 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+
+            label {
+              contents: "Postponed"
+            }
+          }
+          seg2 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Everywhere"
+            }
+          }
+        }
+      }
+
+      r1 = frame : UI.rowDestructive {
+        width: 100%,
+
+        title {
+          contents: "Dismiss all in scope"
+        }
+      }
+
+      r2 = frame : UI.rowText {
+        width: 100%,
+
+        title {
+          contents: "Removed 4, postponed ones included."
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "Uses the removal style below. The postponed scope leaves the cards on screen alone."
+      }
+    }
+  }
+
+  s5 = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [8px, 16px],
+    children: [header, cells, footer],
+
+    header = frame : UI.sectionHeader {
+      width: 100%,
+
+      label {
+        contents: "FADE, SLIDE OR TRAIL"
+      }
+    }
+
+    cells = frame : UI.card {
+      width: 100%,
+      overrides: [insert(r0, after = .nil), insert(r1, after = r0), insert(r2, after = r1), insert(r3, after = r2), insert(r4, after = r3), insert(r5, after = r4), insert(r6, after = r5), insert(r7, after = r6)],
+
+      r0 = frame : UI.segmented {
+        width: 100%,
+
+        row {
+          overrides: [insert(seg0, after = .nil), insert(seg1, after = seg0), insert(seg2, after = seg1)],
+
+          seg0 = frame : UI.segmentSelected {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [100px, 0px, 0px, 100px],
+
+            label {
+              contents: "Fade"
+            }
+          }
+          seg1 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+
+            label {
+              contents: "Slide"
+            }
+          }
+          seg2 = frame : UI.segment {
+            left: 0px,
+            top: 0px,
+            width: 100%,
+            corner-radius: [0px, 100px, 100px, 0px],
+
+            label {
+              contents: "Trail"
+            }
+          }
+        }
+      }
+
+      r1 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Toward edge"
+        }
+
+        check {
+          display: .visible
+        }
+      }
+
+      r2 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Away from edge"
+        }
+      }
+
+      r3 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Up"
+        }
+      }
+
+      r4 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Down"
+        }
+      }
+
+      r5 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Leading"
+        }
+      }
+
+      r6 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Trailing"
+        }
+      }
+
+      r7 = frame : UI.rowChoice {
+        width: 100%,
+
+        title {
+          contents: "Up and right"
+        }
+      }
+    }
+
+    footer = frame : UI.sectionFooter {
+      width: 100%,
+
+      label {
+        contents: "The removal applies to toasts that expire and to Dismiss front toast. The group and error buttons always use a trail or slide in the chosen direction. With animations turned off in the system settings, every removal is a cross-fade."
+      }
+    }
+  }
+
+  toasts = frame {
+    ignore-stack: .true,
+    left: 82.5px,
+    bottom: 112px,
+    width: 247px,
+    height: 76.7px,
+    children: [depth1, front],
+
+    depth1 = frame : K.glassCard {
+      left: 6.18px,
+      top: -0px,
+      opacity: M.stack.depth1-opacity,
+      filter: {type: .gaussian-blur, radius: M.stack.buried-blur},
+      transform: [0.95, 0, 0, 0, 0.95, 0]
+
+      glyph {
+        symbol {
+          contents: uploadIcon
+        }
+      }
+
+      content {
+        title {
+          contents: "Uploading photo 2 of 3"
+        }
+
+        message {
+          contents: "Dismiss them together below."
+        }
+      }
+    }
+
+    front = frame : K.glassCard {
+      left: 0px,
+      top: 10.7px
+
+      glyph {
+        symbol {
+          contents: uploadIcon
+        }
+      }
+
+      content {
+        title {
+          contents: "Uploading photo 3 of 3"
+        }
+
+        message {
+          contents: "Dismiss them together below."
+        }
+      }
+    }
+  }
+
+  leaving = frame : K.glassError {
+    ignore-stack: .true,
+    left: 192.5px,
+    bottom: 112px,
+    opacity: 0.5,
+
+    content {
+      title {
+        contents: "Sync failed"
+      }
+
+      message {
+        contents: "Stays until dismissed."
+      }
+    }
+  }
+
+  navBar = frame : UI.navBar {
+    ignore-stack: .true,
+    left: 0px,
+    bottom: 0px,
+
+    items {
+      playground {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  styles {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  sizes {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+
+  dismissal {
+        indicator {
+          fill: C.material.secondary-container,
+
+          glyph {
+            fill[0].color: C.material.on-secondary-container
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface
+        }
+      }
+
+  progress {
+        indicator {
+          fill: #00000000,
+
+          glyph {
+            fill[0].color: C.material.on-surface-variant
+          }
+        }
+
+        name {
+          fill[0].color: C.material.on-surface-variant
+        }
+      }
+    }
+  }
+}

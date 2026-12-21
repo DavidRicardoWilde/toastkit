@@ -1,0 +1,14 @@
+import "./widths-android.elyx" as android
+
+// Card widths on a phone in portrait: ToastWidth fractions of the safe area width.
+// iPhone 17 Pro is 402 pt wide; the Android canvas uses a 412 dp phone.
+// regular .fraction(0.6), compact .fraction(0.5), large .fraction(0.8).
+@variants(android.widthsAndroid)
+export widths = tokens {
+  screen: 402px,
+  regular: 241px,
+  compact: 201px,
+  large: 322px,
+  // An explicit toasts(_:width: .fraction(0.9)), as on the Sizes demo.
+  explicit90: 362px
+}
