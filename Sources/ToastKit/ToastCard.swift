@@ -179,11 +179,13 @@ public struct ToastCard: View {
             // Past the limit toast content stops growing, track labels included.
             .dynamicTypeSize(...metrics.maximumDynamicTypeSize)
             .contentShape(Rectangle())
+            // Before the lift: outside it, the lift's long press keeps the tap from ever
+            // firing, even while `canLift` is false. Safe alongside the drag:
+            // `minimumDistance: 8` means a tap never starts the drag, and a drag past 8pt
+            // never resolves as a tap.
+            .modifier(ToastTapGesture(action: tapHandler))
             .gesture(dragGesture, including: isInteractive ? .all : .subviews)
             .simultaneousGesture(liftGesture, including: canLift ? .all : .subviews)
-            // Safe alongside the drag: `minimumDistance: 8` means a tap never starts
-            // the drag, and a drag past 8pt never resolves as a tap.
-            .modifier(ToastTapGesture(action: tapHandler))
             // A drag can end without `onEnded`: the system cancels it, a new arrival
             // buries this card, or the card is removed. Each would leave the countdown
             // paused for good, so each settles the drag here instead.

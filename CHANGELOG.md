@@ -2,6 +2,11 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/toastkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/toastkit/releases) for the canonical release history.
 
+## [v0.3.1](https://github.com/DavidRicardoWilde/toastkit/tree/v0.3.1)
+
+- Swift: tapping a toast runs its tap action again on iOS 27. The long-press gesture kept the tap from firing, for a `tapAction` and for the stack's `onTap`.
+- Swift Package Manager installs should now use `.upToNextMinor(from: "0.3.1")`; a range from 0.2.0 stops before 0.3 and misses this fix. No Android changes since v0.3.0.
+
 ## [v0.3.0](https://github.com/DavidRicardoWilde/toastkit/tree/v0.3.0)
 
 - First stable Android release, on JitPack as `com.github.DavidRicardoWilde:toastkit:v0.3.0`. Same code as v0.3.0-beta.1. No Swift changes since v0.2.0.
