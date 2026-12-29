@@ -76,7 +76,7 @@ Add the package with Swift Package Manager and depend on the `ToastKit` product:
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/toastkit.git", .upToNextMinor(from: "0.2.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/toastkit.git", .upToNextMinor(from: "0.3.1"))
 ],
 targets: [
     .target(
